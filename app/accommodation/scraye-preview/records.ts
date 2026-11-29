@@ -1,3 +1,4 @@
+import { scrayePreviewEnabled } from '@/lib/scraye-preview'
 import 'server-only'
 import type { AccommodationListingRecord, AccommodationRoomRecord, PartnerRent } from '../listing-data'
 import { sourceRentDisplay } from '../presentation'
@@ -12,7 +13,7 @@ const reviewedCovers: Record<string, string> = {
 }
 
 export function pilotEnabled() {
-  return process.env.VERCEL_ENV === 'preview' || process.env.NODE_ENV === 'development'
+  return scrayePreviewEnabled
 }
 
 export function pilotProperties(): AccommodationListingRecord[] {

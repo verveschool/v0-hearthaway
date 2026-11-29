@@ -1,5 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  env: {
+    NEXT_PUBLIC_SCRAYE_PREVIEW: String(process.env.VERCEL_ENV === 'preview' || process.env.NODE_ENV === 'development'),
+  },
   // Bypasses all strict TypeScript compilation and type errors during build
   typescript: {
     ignoreBuildErrors: true

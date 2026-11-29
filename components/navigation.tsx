@@ -1,6 +1,7 @@
 
 'use client'
 
+import { scrayePreviewLinks } from '@/lib/scraye-preview'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useState, useEffect, useCallback, useRef } from 'react'
@@ -46,6 +47,7 @@ const navLinks: NavLink[] = [
       { label: 'STACEY', href: '/accommodation?provider=stacey' },
       { label: 'Iglu', href: '/accommodation?provider=iglu' },
       { label: 'Neon Wood', href: '/accommodation?provider=neon-wood' },  { label: 'Study Inn', href: '/accommodation?provider=study-inn' },
+      ...scrayePreviewLinks,
     ],
   },
   {

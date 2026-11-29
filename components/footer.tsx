@@ -1,4 +1,5 @@
 
+import { scrayePreviewLinks } from '@/lib/scraye-preview'
 import Image from 'next/image'
 import Link from 'next/link'
 import ReviewCollector from '@/components/home/review-collector'
@@ -28,6 +29,7 @@ const accommodationLinks = [
   { label: 'STACEY', href: '/accommodation?provider=stacey' },
   { label: 'Iglu', href: '/accommodation?provider=iglu' },
   { label: 'Neon Wood', href: '/accommodation?provider=neon-wood' },  { label: 'Study Inn', href: '/accommodation?provider=study-inn' },
+  ...scrayePreviewLinks,
 ]
 
 const resourceLinks = [

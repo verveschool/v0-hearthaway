@@ -1,3 +1,4 @@
+import { scrayePreviewEnabled } from '@/lib/scraye-preview'
 import { catalogueDatabaseEnabled, cataloguePageSize, cataloguePropertyPage, catalogueSearchParam, type CatalogueSearchParams } from './catalogue-server'
 
 import type { Metadata } from 'next'
@@ -101,7 +102,7 @@ export default async function AccommodationPage({
   return (
     <>
       <Navigation />
-      {(process.env.VERCEL_ENV === 'preview' || process.env.NODE_ENV === 'development') && (
+      {(scrayePreviewEnabled) && (
         <div className="bg-[#F7F6F3] px-5 py-4 text-center">
           <Link href="/accommodation/scraye-preview" className="font-semibold text-[#00319D] underline">
             View the five Scraye properties
