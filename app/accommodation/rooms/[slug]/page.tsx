@@ -1,3 +1,4 @@
+import { pilotRoom } from '../../scraye-preview/records'
 import RoomTerms from '@/components/accommodation/room-terms'
 import { catalogueDatabaseEnabled, catalogueRoom } from '../../catalogue-server'
 import CatalogueImage from '@/components/accommodation/catalogue-image'
@@ -16,9 +17,14 @@ type RoomPageProps = {
   params: Promise<{ slug: string }>
 }
 
+async function resolveRoom(slug: string) {
+  if (slug.startsWith('scraye-review-')) return pilotRoom(slug)
+  return catalogueDatabaseEnabled() ? catalogueRoom(slug) : getAccommodationRoomBySlug(slug)
+}
+
 export async function generateMetadata({ params }: RoomPageProps): Promise<Metadata> {
   const { slug } = await params
-  const entry = catalogueDatabaseEnabled() ? await catalogueRoom(slug) : getAccommodationRoomBySlug(slug)
+  const entry = await resolveRoom(slug)
   if (!entry) return { title: 'Room type not found | HearthAway' }
   const title = `${entry.room.name} at ${entry.property.name} | HearthAway`
   return {
@@ -30,7 +36,7 @@ export async function generateMetadata({ params }: RoomPageProps): Promise<Metad
 
 export default async function RoomDetailPage({ params }: RoomPageProps) {
   const { slug } = await params
-  const entry = catalogueDatabaseEnabled() ? await catalogueRoom(slug) : getAccommodationRoomBySlug(slug)
+  const entry = await resolveRoom(slug)
   if (!entry) notFound()
   const { property, room } = entry
   const featureGroups: Array<{ label: string; values?: string[] }> = [
@@ -42,8 +48,8 @@ export default async function RoomDetailPage({ params }: RoomPageProps) {
     { label: 'Storage', values: room.storage },
     { label: 'Study facilities', values: room.studyFacilities },
   ].filter((group) => Boolean(group.values?.length))
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const preview = slug.startsWith('scraye-review-')
+  const user = preview ? null : (await (await createClient()).auth.getUser()).data.user
 
   return (
     <>
@@ -87,7 +93,7 @@ export default async function RoomDetailPage({ params }: RoomPageProps) {
                 {!featureGroups.length && !room.features?.length && !room.description ? <p className="mt-4 text-sm text-[#6B6860]">Ask an advisor to confirm the layout and features of this room.</p> : null}
                 {featureGroups.length || room.features?.length ? <div className="mt-7 border-t border-[#E8E6E1] pt-6"><h2 className="font-heading text-xl font-extrabold text-[#1A1A1A]">Room features</h2>{featureGroups.length ? <div className="mt-4 grid gap-5 sm:grid-cols-2">{featureGroups.map((group) => <div key={group.label}><h3 className="text-sm font-bold text-[#1A1A1A]">{group.label}</h3><ul className="mt-2 space-y-2">{group.values?.map((feature) => <li key={feature} className="flex items-start gap-2 text-sm text-[#4C4A45]"><span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-[#C9783E]" />{feature}</li>)}</ul></div>)}</div> : <ul className="mt-3 grid gap-2 sm:grid-cols-2">{room.features?.map((feature) => <li key={feature} className="flex items-start gap-2 text-sm text-[#4C4A45]"><span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-[#C9783E]" />{feature}</li>)}</ul>}</div> : null}
               </div>
-              <div className="mt-5"><SaveRoomButton roomSlug={slug} isAuthenticated={Boolean(user)} /></div>
+              {!preview && <div className="mt-5"><SaveRoomButton roomSlug={slug} isAuthenticated={Boolean(user)} /></div>}
               <Link href={`/get-matched?room=${encodeURIComponent(slug)}#matching-form`} className="mt-6 inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-[#00319D] px-5 py-3 text-sm font-bold text-white hover:bg-[#00277D]">Ask HearthAway about this room</Link>
             </aside>
           </div>

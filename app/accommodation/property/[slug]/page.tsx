@@ -1,3 +1,4 @@
+import { pilotProperties } from '../../scraye-preview/records'
 import RoomTerms from '@/components/accommodation/room-terms'
 import { catalogueDatabaseEnabled, catalogueProperty } from '../../catalogue-server'
 
@@ -25,6 +26,7 @@ type PropertyPageProps = {
 }
 
 async function getProperty(slug: string) {
+  if (slug.startsWith('scraye-review-')) return pilotProperties().find(property => property.slug === slug)
   if (catalogueDatabaseEnabled()) return catalogueProperty(slug)
   return accommodationListings.find((property) => property.slug === slug)
 }
@@ -211,7 +213,7 @@ export default async function PropertyDetailPage({
 
           {/* Back navigation */}
           <Link
-            href="/accommodation"
+            href={slug.startsWith('scraye-review-') ? '/accommodation/scraye-preview' : '/accommodation'}
             className="inline-flex min-h-10 w-fit items-center gap-2 text-sm font-bold text-[#00319D] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00319D]"
           >
             <ArrowLeft aria-hidden="true" className="size-4" />

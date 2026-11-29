@@ -19,7 +19,7 @@ type AccommodationListingsProps = {
   serverPage?: { total: number; next?: string; previous?: string }
 }
 
-function PropertyCard({ listing, filters }: { listing: AccommodationListingRecord; filters: PropertyFilters }) {
+export function PropertyCard({ listing, filters }: { listing: AccommodationListingRecord; filters: PropertyFilters }) {
   const previewRoom = listing.roomTypes.find((room) => room.image || room.images.length > 0)
   const previewImage = listing.coverImage ?? previewRoom?.image ?? previewRoom?.images[0] ?? listing.gallery[0] ?? null
   const previewImageRoom = previewImage
