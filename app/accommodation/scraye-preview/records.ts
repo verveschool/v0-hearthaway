@@ -15,26 +15,86 @@ const reviewedCovers: Record<string, string> = {
 
 type SourceListing = (typeof snapshot)[number]
 
-const pilotBuildings = [
+type PilotBuilding = Pick<AccommodationListingRecord,
+  'name' | 'description' | 'facilities' | 'inclusions' | 'policies' | 'transportConnections' | 'landmarks'
+> & { units: string[] }
+
+const pilotBuildings: PilotBuilding[] = [
   {
     name: 'Olympic Way',
-    description: 'A furnished studio in Wembley Park, near Wembley Park station.',
-    facilities: ['Concierge', 'Coworking space', 'Gym and yoga studio', 'Cinema', 'Games room', 'Covered bike storage'],
+    description: 'A furnished studio on Olympic Way in Wembley Park, close to the Underground, shops and restaurants.',
+    facilities: ['Concierge', 'Coworking space', 'Gym and yoga studio', 'Cinema', 'Games room', 'Residents’ lounge', 'Covered bike storage', 'Playground', 'Lift'],
+    inclusions: [],
+    policies: ['Pets allowed', 'Scraye lists a deposit-free option. Ask an advisor to confirm the terms.'],
+    transportConnections: ['Wembley Park Underground station', 'Local bus routes'],
+    landmarks: ['London Designer Outlet', 'BOXPARK Wembley'],
     units: ['6ab69de5c949357d57baca16'],
   },
   {
     name: 'Unity Street',
-    description: 'A furnished studio in Old Market, Bristol.',
-    facilities: ['On-site team', 'Laundry facilities', 'Rooftop terrace', 'Residents’ lounge', 'Coworking space', 'Gym', 'Bike storage'],
+    description: 'A furnished studio in Old Market, Bristol, near Temple Meads and local shops and restaurants.',
+    facilities: ['Laundry facilities', 'Rooftop terrace', 'Residents’ lounges', 'Coworking space', 'Gym', 'Private dining space', 'Secure bike storage', 'Lift'],
+    inclusions: ['The required bills and amenities package covers utilities, Wi-Fi, shared facilities, laundry, the 24/7 on-site team and parcel collection.'],
+    transportConnections: ['Bristol Temple Meads railway station', 'Local bus routes'],
     units: ['6ad5c31b57e1436a91c5ab56'],
   },
   {
     name: 'Goldwynn Quay',
-    description: 'Furnished co-living studios on Selsdon Way in Canary Wharf.',
-    facilities: ['Concierge', 'Gym', 'Lift'],
+    description: 'Furnished co-living studios on Selsdon Way in Canary Wharf, with a rooftop terrace and a waterfront residents’ garden.',
+    facilities: ['Concierge', 'Gym', 'Lift', 'Coworking space', 'Residents’ lounge', 'Rooftop terrace', 'Waterfront garden', 'Parcel storage'],
+    inclusions: ['Utilities and Wi-Fi included in the advertised rent'],
+    policies: ['Pet-friendly building', 'Scraye lists a zero-deposit option. Ask an advisor to confirm the terms.'],
+    transportConnections: ['Crossharbour DLR (2-minute walk, per Scraye)', 'Jubilee and Elizabeth lines at Canary Wharf'],
+    landmarks: ['Canary Wharf Shopping Centre', 'Jubilee Park', 'Thames Path', 'South Dock Marina'],
     units: ['6af4aec2b9b4244b9278279b', '6afac01ffe9940ec1ffcf10b', '6afff83e926396f0cfea9030'],
   },
 ]
+
+type StudioDetails = Pick<AccommodationRoomRecord,
+  'description' | 'features' | 'kitchenFeatures' | 'bathroomFeatures' | 'appliances' | 'storage'
+> & {
+  conditions?: string[]
+}
+
+const goldwynnStudio = {
+  kitchenFeatures: ['Fitted kitchen with an induction hob and oven'],
+  bathroomFeatures: ['Walk-in shower'],
+  appliances: ['Washer-dryer'],
+  storage: ['Built-in storage'],
+}
+
+const studioDetails: Record<string, StudioDetails> = {
+  '6ab69de5c949357d57baca16': {
+    description: 'Second-floor studio with large windows, high ceilings and an open-plan kitchen.',
+    features: ['Open-plan kitchen', 'Washing machine'],
+    kitchenFeatures: ['Open-plan kitchen with integrated appliances'],
+    appliances: ['Washing machine', 'Freezer'],
+    conditions: ['Utilities and council tax are extra.'],
+  },
+  '6ad5c31b57e1436a91c5ab56': {
+    description: 'Furnished studio with large windows, built-in storage and space for dining.',
+    features: ['Built-in storage', 'Open-plan kitchen'],
+    kitchenFeatures: ['Open-plan kitchen with hob and oven'],
+    appliances: ['Fridge-freezer', 'Microwave', 'Dishwasher'],
+    storage: ['Built-in storage'],
+    conditions: ['Required bills and amenities package of £150 per month, in addition to rent. Council tax and TV licence are separate.', 'A surcharge applies for dual occupancy.'],
+  },
+  '6af4aec2b9b4244b9278279b': {
+    ...goldwynnStudio,
+    description: 'First-floor studio with a fold-away bed and a street-facing Juliet balcony.',
+    features: ['Juliet balcony', 'Washer-dryer'],
+  },
+  '6afac01ffe9940ec1ffcf10b': {
+    ...goldwynnStudio,
+    description: 'Third-floor studio with a fold-away bed and a private, street-facing balcony.',
+    features: ['Private balcony', 'Washer-dryer'],
+  },
+  '6afff83e926396f0cfea9030': {
+    ...goldwynnStudio,
+    description: 'Eighth-floor studio with a fold-away bed and a street-facing Juliet balcony.',
+    features: ['Juliet balcony', 'Washer-dryer'],
+  },
+}
 
 function studioRecord(item: SourceListing): AccommodationRoomRecord {
   const rent: PartnerRent = {
@@ -47,13 +107,13 @@ function studioRecord(item: SourceListing): AccommodationRoomRecord {
   const summary = lines.find(line => line.includes(' | ') && line.includes('sq. ft.')) ?? ''
   const floor = summary.match(/\b\d+(?:st|nd|rd|th) floor\b/i)?.[0]
   const area = summary.match(/(\d+) sq\. ft\./i)?.[1]
-  const roomDescription = lines.find(line => /^(the (studio flat|studio|flat) is) (currently )?fully furnished/i.test(line))
+  const { conditions = [], ...details } = studioDetails[item.id] ?? {}
   const moveIn = item.offer.status === '7 Jan 2027' ? '2027-01-07' : null
   return {
+    ...details,
     catalogueSlug: 'scraye-review-' + item.id + '-studio',
     sourceId: item.id,
     name: floor ? 'Studio · ' + floor : 'Studio',
-    description: roomDescription ?? null,
     accommodationFormat: 'Entire studio flat',
     image: cover, images: cover ? [cover] : [],
     sourceRent: rent, priceLabel: sourceRentDisplay(rent)?.label ?? null,
@@ -64,27 +124,27 @@ function studioRecord(item: SourceListing): AccommodationRoomRecord {
     partnerOffers: [{
       id: item.offer.external_id, rent,
       availability: item.offer.status === 'now' ? 'Available at time of capture' : null,
-      conditions: item.charges, startDate: moveIn, endDate: null,
+      conditions: [...conditions, ...item.charges], startDate: moveIn, endDate: null,
     }],
   }
 }
 
 export function pilotProperties(): AccommodationListingRecord[] {
   if (!scrayePreviewEnabled) return []
-  return pilotBuildings.flatMap(building => {
-    const units = snapshot.filter(item => building.units.includes(item.id))
+  return pilotBuildings.flatMap(({ units: unitIds, ...building }) => {
+    const units = snapshot.filter(item => unitIds.includes(item.id))
     const first = units[0]
     if (!first) return []
     const slug = 'scraye-review-' + first.id
     const roomTypes = units.map(studioRecord)
     return [{
+      ...building,
       slug, key: slug, sourceId: first.id, provider: 'scraye',
-      name: building.name, city: first.city, country: 'UK',
-      address: first.address + ', ' + first.postcode, description: building.description,
+      city: first.city, country: 'United Kingdom',
+      address: first.address + ', ' + first.postcode,
       buildings: [], coverImage: roomTypes[0]?.image ?? null, gallery: [],
       photoSourceUrl: null, mediaDisclaimer: first.disclaimer,
-      amenities: building.facilities, facilities: building.facilities,
-      inclusions: [], roomFeatures: [], contractTerms: [],
+      amenities: building.facilities ?? [], roomFeatures: [], contractTerms: [],
       depositNote: null, distance: null, universities: [], roomTypes,
     }]
   })
