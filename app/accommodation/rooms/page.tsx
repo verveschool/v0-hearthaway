@@ -1,3 +1,6 @@
+import { notFound } from 'next/navigation'
+import { scrayePreviewEnabled } from '@/lib/scraye-preview'
+import { pilotRooms } from '../scraye-preview/records'
 import { catalogueDatabaseEnabled, cataloguePageSize, catalogueRoomPage, catalogueSearchParam, type CatalogueSearchParams } from '../catalogue-server'
 
 import CatalogueImage from '@/components/accommodation/catalogue-image'
@@ -25,6 +28,8 @@ type RoomsPageProps = {
 
 export default async function RoomsPage({ searchParams }: RoomsPageProps) {
   const params = await searchParams
+  const scraye = catalogueSearchParam(params.provider) === 'scraye'
+  if (scraye && !scrayePreviewEnabled) notFound()
   const city = catalogueSearchParam(params.city) ?? ''
   const query = catalogueSearchParam(params.query)?.trim().slice(0, 100) ?? ''
   const page = catalogueSearchParam(params.page) ?? '1'
@@ -33,8 +38,8 @@ export default async function RoomsPage({ searchParams }: RoomsPageProps) {
   const requestedCity = city.trim().slice(0, 120)
   const selectedCity = accommodationCities.find((item) => item.toLowerCase() === requestedCity.toLowerCase()) ?? requestedCity
 
-  const result = catalogueDatabaseEnabled() ? await catalogueRoomPage({ city: selectedCity, query: normalizedQuery, page }) : null
-  const rooms = result?.listings ?? accommodationRoomListings.filter(({ property, room }) => {
+  const result = !scraye && catalogueDatabaseEnabled() ? await catalogueRoomPage({ city: selectedCity, query: normalizedQuery, page }) : null
+  const rooms = result?.listings ?? (scraye ? pilotRooms() : accommodationRoomListings).filter(({ property, room }) => {
     if (selectedCity && property.city !== selectedCity) return false
     if (!normalizedQuery) return true
 
@@ -55,6 +60,7 @@ export default async function RoomsPage({ searchParams }: RoomsPageProps) {
   const currentPage = result?.current ?? (Number.isSafeInteger(requestedPage) ? Math.min(pageCount, Math.max(1, requestedPage)) : 1)
   const pageUrl = (target: number) => {
     const params = new URLSearchParams()
+    if (scraye) params.set('provider', 'scraye')
     if (selectedCity) params.set('city', selectedCity)
     if (query) params.set('query', query)
     if (target > 1) params.set('page', String(target))
@@ -68,10 +74,10 @@ export default async function RoomsPage({ searchParams }: RoomsPageProps) {
 
       <main className="min-h-screen bg-[#F7F6F3] pb-16">
         <PageBanner
-          title="Find your kind of room"
+          title={scraye ? 'Scraye rooms' : 'Find your kind of room'}
           action={{
             label: 'Browse properties',
-            href: selectedCity ? `/accommodation?city=${encodeURIComponent(selectedCity)}` : '/accommodation',
+            href: scraye ? '/accommodation/scraye-preview' : selectedCity ? `/accommodation?city=${encodeURIComponent(selectedCity)}` : '/accommodation',
           }}
         />
 
@@ -84,6 +90,7 @@ export default async function RoomsPage({ searchParams }: RoomsPageProps) {
             method="get"
             className="grid gap-3 rounded-2xl border border-[#E8E6E1] bg-white p-4 sm:grid-cols-[minmax(0,1fr)_220px_auto] sm:items-end sm:p-5"
           >
+            {scraye && <input type="hidden" name="provider" value="scraye" />}
             <label className="flex flex-col gap-2 text-sm font-semibold text-[#333333]">
               <span>Search rooms</span>
               <input
@@ -120,7 +127,7 @@ export default async function RoomsPage({ searchParams }: RoomsPageProps) {
               </button>
 
               <Link
-                href="/accommodation/rooms"
+                href={scraye ? '/accommodation/rooms?provider=scraye' : '/accommodation/rooms'}
                 className="inline-flex min-h-11 items-center rounded-xl border border-[#D8D5CE] px-4 py-2 text-sm font-semibold text-[#00319D] hover:bg-[#F7F6F3]"
               >
                 Clear

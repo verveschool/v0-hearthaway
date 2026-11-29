@@ -1,4 +1,4 @@
-import { pilotProperties } from '../../scraye-preview/records'
+import { pilotProperty } from '../../scraye-preview/records'
 import RoomTerms from '@/components/accommodation/room-terms'
 import { catalogueDatabaseEnabled, catalogueProperty } from '../../catalogue-server'
 
@@ -26,7 +26,7 @@ type PropertyPageProps = {
 }
 
 async function getProperty(slug: string) {
-  if (slug.startsWith('scraye-review-')) return pilotProperties().find(property => property.slug === slug)
+  if (slug.startsWith('scraye-review-')) return pilotProperty(slug)
   if (catalogueDatabaseEnabled()) return catalogueProperty(slug)
   return accommodationListings.find((property) => property.slug === slug)
 }
@@ -339,7 +339,7 @@ export default async function PropertyDetailPage({
                           {room.image ? (
                             <CatalogueImage
                               src={room.image}
-                              alt={`${room.name} sample suite at ${property.name}`}
+                              alt={property.mediaDisclaimer ?? `${room.name} at ${property.name}`}
                               className="aspect-[16/10] w-full bg-[#F7F6F3] object-cover"
                               loading="lazy"
                               decoding="async"
@@ -350,6 +350,7 @@ export default async function PropertyDetailPage({
                             </div>
                           )}
 
+                          {room.image && property.mediaDisclaimer ? <p className="px-5 pt-3 text-sm">{property.mediaDisclaimer}</p> : null}
                           <div className="p-5">
                             <h3 className="font-heading text-lg font-extrabold text-[#1A1A1A]">
                               {room.name}

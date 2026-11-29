@@ -1,4 +1,4 @@
-import { pilotRoom } from '../../scraye-preview/records'
+import { pilotRooms } from '../../scraye-preview/records'
 import RoomTerms from '@/components/accommodation/room-terms'
 import { catalogueDatabaseEnabled, catalogueRoom } from '../../catalogue-server'
 import CatalogueImage from '@/components/accommodation/catalogue-image'
@@ -18,7 +18,7 @@ type RoomPageProps = {
 }
 
 async function resolveRoom(slug: string) {
-  if (slug.startsWith('scraye-review-')) return pilotRoom(slug)
+  if (slug.startsWith('scraye-review-')) return pilotRooms().find(room => room.slug === slug)
   return catalogueDatabaseEnabled() ? catalogueRoom(slug) : getAccommodationRoomBySlug(slug)
 }
 
@@ -60,7 +60,7 @@ export default async function RoomDetailPage({ params }: RoomPageProps) {
           action={{ label: 'See the property', href: `/accommodation/property/${property.slug}` }}
         />
         <div className="mx-auto max-w-7xl px-5 pt-8 sm:px-8">
-          <Link href="/accommodation/rooms" className="inline-flex items-center gap-2 text-sm font-bold text-[#00319D] underline-offset-4 hover:underline">All room types</Link>
+          <Link href={preview ? '/accommodation/rooms?provider=scraye' : '/accommodation/rooms'} className="inline-flex items-center gap-2 text-sm font-bold text-[#00319D] underline-offset-4 hover:underline">All room types</Link>
           <div className="mt-5 grid gap-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(320px,0.7fr)]">
             <section className="overflow-hidden rounded-3xl border border-[#E8E6E1] bg-white">
               {room.image ? <CatalogueImage src={room.image} alt={property.mediaDisclaimer ?? `${room.name} room at ${property.name}`} className="aspect-[16/9] w-full bg-[#F1F0EC] object-cover" fetchPriority="high" decoding="async" /> : property.coverImage ? <CatalogueImage src={property.coverImage} alt={property.mediaDisclaimer ?? `${property.name} student property`} className="aspect-[16/9] w-full bg-[#F1F0EC] object-cover" fetchPriority="high" decoding="async" /> : <div aria-hidden="true" className="aspect-[16/9] bg-[#F1F0EC]" />}
