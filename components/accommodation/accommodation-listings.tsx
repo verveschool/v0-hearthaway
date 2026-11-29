@@ -19,9 +19,15 @@ type AccommodationListingsProps = {
   serverPage?: { total: number; next?: string; previous?: string }
 }
 
-export function PropertyCard({ listing, filters }: { listing: AccommodationListingRecord; filters: PropertyFilters }) {
+export function PropertyCard({ listing, filters, compact = false }: {
+  listing: AccommodationListingRecord
+  filters: PropertyFilters
+  compact?: boolean
+}) {
   const previewRoom = listing.roomTypes.find((room) => room.image || room.images.length > 0)
-  const previewImage = listing.coverImage ?? previewRoom?.image ?? previewRoom?.images[0] ?? listing.gallery[0] ?? null
+  const previewImage = compact && listing.mediaDisclaimer
+    ? null
+    : listing.coverImage ?? previewRoom?.image ?? previewRoom?.images[0] ?? listing.gallery[0] ?? null
   const previewImageRoom = previewImage
     ? listing.roomTypes.find((room) => room.images.includes(previewImage))?.name ?? null
     : null
@@ -41,7 +47,7 @@ export function PropertyCard({ listing, filters }: { listing: AccommodationListi
     <Link
       href={`/accommodation/property/${listing.slug}`}
       aria-label={`View ${listing.name} student property in ${listing.city}`}
-      className="group flex flex-col overflow-hidden rounded-2xl border border-[#E8E6E1] bg-white transition-shadow hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00319D] focus-visible:ring-offset-2"
+      className="group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-[#E8E6E1] bg-white transition-shadow hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00319D] focus-visible:ring-offset-2"
     >
       <div className="relative aspect-[4/3] overflow-hidden bg-[#F1F0EC]">
         {previewImage ? (
@@ -57,7 +63,7 @@ export function PropertyCard({ listing, filters }: { listing: AccommodationListi
         ) : (
           <div className="flex h-full flex-col items-center justify-center gap-3 text-[#6B6860]">
             <Building2 aria-hidden="true" className="size-10" />
-            <span className="text-sm font-semibold">Property photos coming soon</span>
+            <span className="text-sm font-semibold">{compact && listing.mediaDisclaimer ? 'Photos on property page' : 'Property photos coming soon'}</span>
           </div>
         )}
         <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1.5 text-xs font-bold text-[#00319D] shadow-sm">
@@ -84,10 +90,10 @@ export function PropertyCard({ listing, filters }: { listing: AccommodationListi
         <div className="mt-auto flex items-center justify-between gap-3 border-t border-[#E8E6E1] pt-4">
           <div className="text-sm font-semibold text-[#1A1A1A]">
             <p className="text-[#00319D]">{mixedUnits ? 'See room prices' : startingRoom?.priceLabel || (filters.roomType ? '' : listing.propertyPriceLabel) ? `From ${startingRoom?.priceLabel || listing.propertyPriceLabel}` : 'Ask for a quote'}</p>
-            <p className="mt-1 max-w-[260px] text-xs font-normal leading-relaxed text-[#6B6860]">{PRICE_AVAILABILITY_NOTICE}</p>
+            {!compact && <p className="mt-1 max-w-[260px] text-xs font-normal leading-relaxed text-[#6B6860]">{PRICE_AVAILABILITY_NOTICE}</p>}
           </div>
           <span className="inline-flex items-center gap-2 text-sm font-bold text-[#00319D]">
-            View property <ArrowRight aria-hidden="true" className="size-4 transition-transform group-hover:translate-x-1" />
+            {!compact && 'View property'} <ArrowRight aria-hidden="true" className="size-4 transition-transform group-hover:translate-x-1" />
           </span>
         </div>
       </div>

@@ -148,9 +148,9 @@ export default async function RoomsPage({ searchParams }: RoomsPageProps) {
                 >
                   <Link
                     href={`/accommodation/rooms/${slug}`}
-                    className="group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#00319D]"
+                    className="group block h-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#00319D]"
                   >
-                    {room.image || property.coverImage ? (
+                    {(room.image || property.coverImage) && !(scraye && property.mediaDisclaimer) ? (
                       <CatalogueImage
                         card
                         src={room.image ?? property.coverImage ?? ''}
@@ -167,7 +167,7 @@ export default async function RoomsPage({ searchParams }: RoomsPageProps) {
                       />
                     )}
 
-                    {property.mediaDisclaimer ? <p className="px-5 pt-3 text-sm">{property.mediaDisclaimer}</p> : null}
+                    {!scraye && property.mediaDisclaimer ? <p className="px-5 pt-3 text-sm">{property.mediaDisclaimer}</p> : null}
                     <div className="p-5">
                       <div className="flex items-center justify-between gap-3">
                         <span className="rounded-full bg-[#F7F6F3] px-3 py-1 text-[11px] font-bold tracking-wide text-[#00319D]">
@@ -197,11 +197,11 @@ export default async function RoomsPage({ searchParams }: RoomsPageProps) {
                           </p>
                         </div>
 
-                        <div className="text-right">
+                        {!scraye && <div className="text-right">
                           <p className="mt-2 rounded-lg bg-[#F7F6F3] p-3 text-left text-xs leading-relaxed text-[#6B6860]">
                             {PRICE_AVAILABILITY_NOTICE}
                           </p>
-                        </div>
+                        </div>}
                       </div>
                     </div>
                   </Link>
