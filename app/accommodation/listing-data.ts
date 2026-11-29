@@ -19,6 +19,7 @@ export type AccommodationRoomRecord = {
   partnerOffers?: Array<{
     id: string
     rent: PartnerRent | null
+    displayRent?: PartnerRent
     conditions: string[]
     startDate: string | null
     endDate: string | null

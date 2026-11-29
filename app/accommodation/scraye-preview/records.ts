@@ -102,6 +102,8 @@ function studioRecord(item: SourceListing): AccommodationRoomRecord {
     currency: item.offer.currency,
     period: 'month',
   }
+  const weeklyPounds = Math.round((rent.amountMinor / 100) * 12 / 52 / 10) * 10
+  const weeklyRent: PartnerRent = { ...rent, amountMinor: weeklyPounds * 100, period: 'week' }
   const cover = reviewedCovers[item.id] ?? null
   const lines = item.description.split('\n')
   const summary = lines.find(line => line.includes(' | ') && line.includes('sq. ft.')) ?? ''
@@ -116,13 +118,13 @@ function studioRecord(item: SourceListing): AccommodationRoomRecord {
     name: floor ? 'Studio · ' + floor : 'Studio',
     accommodationFormat: 'Entire studio flat',
     image: cover, images: cover ? [cover] : [],
-    sourceRent: rent, priceLabel: sourceRentDisplay(rent)?.label ?? null,
-    priceFrom: rent.amountMinor / 100, pricePerNight: null, available: null,
+    sourceRent: rent, priceLabel: sourceRentDisplay(weeklyRent)?.label ?? null,
+    priceFrom: weeklyPounds, pricePerNight: null, available: null,
     status: item.offer.status, minimumOccupancy: null, maximumOccupancy: null, academicYear: null,
     publishedAreaSqm: area ? Math.round(Number(area) * 0.092903 * 10) / 10 : null,
     furnishings: ['Fully furnished'],
     partnerOffers: [{
-      id: item.offer.external_id, rent,
+      id: item.offer.external_id, rent, displayRent: weeklyRent,
       availability: item.offer.status === 'now' ? 'Available at time of capture' : null,
       conditions: [...conditions, ...item.charges], startDate: moveIn, endDate: null,
     }],
