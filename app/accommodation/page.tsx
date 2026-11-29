@@ -101,6 +101,13 @@ export default async function AccommodationPage({
   return (
     <>
       <Navigation />
+      {(process.env.VERCEL_ENV === 'preview' || process.env.NODE_ENV === 'development') && (
+        <div className="bg-[#F7F6F3] px-5 py-4 text-center">
+          <Link href="/accommodation/scraye-preview" className="font-semibold text-[#00319D] underline">
+            View the five Scraye properties
+          </Link>
+        </div>
+      )}
 
       <main>
         <PageBanner
