@@ -3,8 +3,8 @@ import { readFile, mkdir, writeFile, chmod } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { randomUUID } from 'node:crypto'
-import { auditManifest, validPartnerSlug } from './core.mjs'
-import { stageImages } from './media.mjs'
+import { auditManifest, validPartnerSlug, canonicalHash } from './core.mjs'
+import { stageImages, downloadImage } from './media.mjs'
 
 const directory = dirname(fileURLToPath(import.meta.url))
 const MAX_JSON_BYTES = 32 * 1024 * 1024
@@ -14,7 +14,7 @@ const STALE_LEASE_MS = 30 * 60 * 1000
 export function parseArguments(argv) {
   const command = argv[0] ?? 'help'
   const options = {}
-  const flags = new Set(['resume'])
+  const flags = new Set(['resume', 'partner-images'])
   const valued = new Set(['input', 'config', 'baseline', 'out'])
   for (let i = 1; i < argv.length; i++) {
     const name = argv[i].replace(/^--/, '')
@@ -120,11 +120,11 @@ export function configFromRow(row) {
   }
 }
 
-export function requireStagingPermission(manifest, config) {
+export function requireStagingPermission(manifest, config, partnerImages = false) {
   if (manifest.synthetic === true) throw new Error('Synthetic fixtures cannot be uploaded or staged')
   if (manifest.partner !== config.slug) throw new Error('Manifest partner does not match configuration')
   if (config.active !== true || typeof config.permission?.reference !== 'string' || !config.permission.reference.trim() ||
-    config.permission.can_import !== true || config.permission.can_copy_images !== true) {
+    config.permission.can_import !== true || (partnerImages ? config.permission.can_republish !== true : config.permission.can_copy_images !== true)) {
     throw new Error('Partner import and image-copy permissions must be recorded before staging')
   }
   if (!Array.isArray(config.image_hosts) || !config.image_hosts.length) {
@@ -256,18 +256,44 @@ function imageEntries(property) {
   ]
 }
 
-export async function stageManifest(manifest, baseline, localConfig, options, rest, settings, mediaWorker = stageImages, leaseOptions = {}) {
+// Verify each source image without copying it to Storage. Results retain ordering.
+export async function verifyPartnerImages(entries, { allowedHosts, signal }, fetchImage = downloadImage) {
+  const results = new Array(entries.length)
+  let next = 0
+  async function worker() {
+    while (next < entries.length) {
+      if (signal?.aborted) throw new Error('Import lease lost')
+      const index = next++
+      const sourceUrl = entries[index].url
+      try {
+        const image = await fetchImage(sourceUrl, { allowedHosts, signal })
+        results[index] = { asset: { index, sourceUrl, hosting: 'partner', sha256: image.sha256,
+          contentType: image.contentType, byteLength: image.bytes.length, status: 'verified' } }
+      } catch (error) {
+        if (signal?.aborted) throw error
+        results[index] = { failure: { index, code: error?.code ?? 'IMAGE_VERIFICATION_FAILED' } }
+      }
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(4, entries.length) }, worker))
+  return { assets: results.filter(row => row.asset).map(row => row.asset),
+    failures: results.filter(row => row.failure).map(row => row.failure) }
+}
+
+export async function stageManifest(manifest, baseline, localConfig, options, rest, settings, mediaWorker = stageImages, leaseOptions = {}, partnerMediaWorker = verifyPartnerImages) {
   if (manifest?.synthetic === true) throw new Error('Synthetic fixtures cannot be uploaded or staged')
   if (!validPartnerSlug(localConfig?.slug) || manifest?.partner !== localConfig.slug) throw new Error('Manifest partner must exactly match the selected supported partner configuration')
   if (!Array.isArray(baseline?.properties)) throw new Error('Staging requires a catalogue baseline export')
   const rows = await rest(`/rest/v1/ha_import_partners?select=*&slug=eq.${filter(localConfig.slug)}`)
   if (!Array.isArray(rows) || rows.length !== 1 || rows[0].slug !== localConfig.slug) throw new Error('Partner is not registered in import staging')
   const config = configFromRow(rows[0])
-  requireStagingPermission(manifest, config)
+  const partnerImages = options['partner-images'] === true
+  requireStagingPermission(manifest, config, partnerImages)
   const report = auditManifest(manifest, { config, baseline })
   if (report.errors?.length || report.items.some(item => item.status !== 'ready')) {
     throw new Error('Batch validation failed; run dry-run and resolve the reported exceptions')
   }
+  if (partnerImages) report.manifest_hash = canonicalHash({ manifest_hash: report.manifest_hash, image_hosting: 'partner' })
   const acquired = await acquireRun(rest, config.slug, report, options.resume)
   if (acquired.completed) return { run_id: acquired.run.id, status: acquired.run.status, reused: true, counts: acquired.run.counts }
   const run = acquired.run
@@ -299,7 +325,7 @@ export async function stageManifest(manifest, baseline, localConfig, options, re
     for (const item of pending) {
       if (lease.signal.aborted) throw new Error('Import lease lost; stop this worker')
       const entries = imageEntries(item.normalized)
-      const media = await mediaWorker(entries, {
+      const media = await (partnerImages ? partnerMediaWorker : mediaWorker)(entries, {
         partner: config.slug, allowedHosts: config.image_hosts,
         supabaseUrl: settings.url, serverKey: settings.key, bucket: BUCKET, concurrency: 4, signal: lease.signal,
         checkpoint: async asset => {
@@ -367,7 +393,7 @@ export async function main(argv, env = process.env) {
     console.log(`HearthAway partner import\n\n` +
       `partners\n` +
       `dry-run --input manifest.json --config partner.json [--baseline catalogue.json] [--out report.json]\n` +
-      `stage --input manifest.json --config partner.json --baseline catalogue.json [--resume] [--out report.json]\n` +
+      `stage --input manifest.json --config partner.json --baseline catalogue.json [--resume] [--partner-images] [--out report.json]\n` +
       `register --config partner.json\n` +
       `setup-storage\n\n` +
       `Dry runs are offline. Register creates inactive partner settings. Stage requires recorded backend permissions.\n` +

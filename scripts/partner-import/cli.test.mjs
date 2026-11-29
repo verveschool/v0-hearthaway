@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url'
 import { spawnSync } from 'node:child_process'
 import {
   acquireRun, createRestClient, createRunLease, parseArguments, registerPartner,
-  requireStagingPermission, setupStorage, stageManifest, supabaseSettings,
+  requireStagingPermission, setupStorage, stageManifest, supabaseSettings, verifyPartnerImages,
 } from './cli.mjs'
 import { auditManifest } from './core.mjs'
 
@@ -386,4 +386,42 @@ test('exact retry preserves completed property receipts and transfers only faile
   assert.equal(retried.status, 'staged')
   assert.equal(calls, 1)
   assert.deepEqual(store.state.items[0], firstReceipt)
+})
+
+
+test('partner-hosted images retain ordered source URLs without Storage uploads', async () => {
+  const store = backend({ partners: [{ ...partnerRow(), can_republish: true }] })
+  const input = manifest()
+  const timers = noTimer()
+  let transferred = false
+  const hostedWorker = async entries => ({
+    assets: entries.map((image, index) => ({ index, sourceUrl: image.url, hosting: 'partner', sha256: 'b'.repeat(64), status: 'verified' })),
+    failures: [],
+  })
+  const result = await stageManifest(input, emptyBaseline, config, { 'partner-images': true }, store.rest, settings,
+    async () => { transferred = true; throw new Error('Unexpected Storage upload') }, timers, hostedWorker)
+  assert.equal(result.status, 'staged')
+  assert.equal(transferred, false)
+  assert.deepEqual(store.state.items[0].gallery.map(image => image.sourceUrl), input.properties[0].images.map(image => image.url))
+  assert.equal(store.state.items[0].gallery[0].hosting, 'partner')
+  assert.equal(store.state.media.length, 0)
+})
+
+test('a failed partner image holds the run for retry', async () => {
+  const store = backend({ partners: [{ ...partnerRow(), can_republish: true }] })
+  const result = await stageManifest(manifest(), emptyBaseline, config, { 'partner-images': true }, store.rest, settings,
+    verifiedMedia, noTimer(), async () => ({ assets: [], failures: [{ index: 0, code: 'IMAGE_HTTP_ERROR' }] }))
+  assert.equal(result.status, 'failed')
+  assert.equal(store.state.items[0].status, 'error')
+})
+
+test('partner image verification records original order and failures', async () => {
+  const entries = [{ url: 'https://assets.scraye.com/a.jpg' }, { url: 'https://assets.scraye.com/b.jpg' }]
+  const result = await verifyPartnerImages(entries, { allowedHosts: ['assets.scraye.com'] }, async url => {
+    if (url.endsWith('b.jpg')) throw Object.assign(new Error('unavailable'), { code: 'IMAGE_HTTP_ERROR' })
+    return { bytes: Buffer.from('image'), sha256: 'c'.repeat(64), contentType: 'image/jpeg' }
+  })
+  assert.equal(result.assets[0].sourceUrl, entries[0].url)
+  assert.equal(result.assets[0].index, 0)
+  assert.deepEqual(result.failures, [{ index: 1, code: 'IMAGE_HTTP_ERROR' }])
 })

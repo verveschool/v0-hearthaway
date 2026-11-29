@@ -8,7 +8,9 @@ import { main } from './cli.mjs'
 import { capturePortfolio } from './scraye-portfolio.mjs'
 
 const directory = dirname(fileURLToPath(import.meta.url))
-const [mode, partner, baseline, output, resultsUrl, expected] = process.argv.slice(2)
+const args = process.argv.slice(2)
+const partnerImages = args.includes('--partner-images')
+const [mode, partner, baseline, output, resultsUrl, expected] = args.filter(arg => arg !== '--partner-images')
 if (!['dry-run', 'stage'].includes(mode) || !['scraye', 'campus-living-villages', 'housing-anywhere'].includes(partner) || !baseline || !output)
   throw new Error('Usage: batch.mjs dry-run|stage PARTNER BASELINE PRIVATE_DIRECTORY [RESULTS_URL EXPECTED_COUNT | OUTBOUND_JSON APPROVED_MAPPING_JSON]')
 const root = resolve(output)
@@ -43,4 +45,4 @@ const options = ['--config', config, '--baseline', baseline, '--input', manifest
 const report = join(run, 'review.json')
 process.exitCode = await main(['dry-run', ...options, '--out', report])
 if (mode === 'stage' && process.exitCode === 0)
-  process.exitCode = await main(['stage', ...options, '--out', join(run, 'stage.json')])
+  process.exitCode = await main(['stage', ...options, ...(partnerImages ? ['--partner-images'] : []), '--out', join(run, 'stage.json')])

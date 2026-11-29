@@ -148,3 +148,11 @@ After a real first-portfolio pass, implement the publication transaction and ver
 - [Campus Living Villages UK directory](https://campuslivingvillages.com/united-kingdom/) and [terms](https://campuslivingvillages.com/terms-of-use/)
 - [HousingAnywhere outbound marketplace feed](https://info.housinganywhere.com/marketplaces) and [inbound developer integration](https://developers.housinganywhere.com/)
 - [Supabase uploads](https://supabase.com/docs/guides/storage/uploads/standard-uploads), [bucket creation](https://supabase.com/docs/guides/storage/buckets/creating-buckets), and [Storage access control](https://supabase.com/docs/guides/storage/security/access-control)
+
+
+
+## Partner-hosted image option
+
+Add `--partner-images` to `batch.mjs stage` or `cli.mjs stage` to retain partner image URLs in the private staged gallery. The importer downloads each image for verification, checks its content type and records the source URL, content hash, role, order and caption. It does not upload image bytes to Supabase Storage. A failed image leaves the item and run failed for retry. Source-host allowlists and recorded republication permission are checked against the partner registry in Supabase. Configure the exact host there before a run.
+
+This verifies access from the import worker. Verify the images separately in a logged-out browser before publication. The website promotion workflow is still pending and must preserve the source media disclaimer. Three Selsdon Way units in the private five-listing pilot share an address and require identity review. The pilot is held in import run `f564c8a3-4d6c-4ff6-9926-41b99b207a91`, with five held listings and 117 partner image URLs. Those records were inserted for review and have not passed the normal complete-portfolio staging pipeline.
