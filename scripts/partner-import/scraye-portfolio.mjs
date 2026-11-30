@@ -52,6 +52,15 @@ async function atomicJson(file, value) {
   await rename(temporary, file)
 }
 
+// Keep the original full-gallery capture in the checkpoint. Only the manifest is projected.
+export function mapScrayeGallery(record) {
+  if (record.rooms.length !== 1 || record.rooms[0].external_id !== record.external_id)
+    throw new Error('Cannot associate the Scraye gallery with one advertised unit')
+  const images = record.images.filter(image => image.alt === 'Building')
+  const roomImages = record.media_disclaimer ? [] : record.images.filter(image => image.alt !== 'Building')
+  return { ...record, images, rooms: [{ ...record.rooms[0], images: roomImages }] }
+}
+
 // The caller owns the signed-in browser context. Never read its session storage.
 export async function capturePortfolio(page, expected, directory) {
   if (!Number.isSafeInteger(expected) || expected < 1) throw new Error('Expected a positive portfolio count')
@@ -85,7 +94,7 @@ export async function capturePortfolio(page, expected, directory) {
         record.images = await detail.evaluate(readScrayeGallery)
         await atomicJson(file, record)
       }
-      properties.push(record)
+      properties.push(mapScrayeGallery(record))
     }
     await page.goto(startUrl)
     const final = await discover(page, expected)

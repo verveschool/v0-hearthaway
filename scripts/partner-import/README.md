@@ -47,7 +47,7 @@ HousingAnywhere's file adapter accepts a partner-delivered outbound JSON export 
 
 To stage on an approved server, use the same command with `stage` and the server-only environment settings documented below. The private bucket and backend partner host allowlists must be configured in that environment. Use the existing stage CLI with the captured manifest for an exact retry. No command here publishes. Never use the historical catalogue promotion script for partner imports.
 
-When projecting a reviewed record, map the selected offer to room.sourceRent with amountMinor, currency and period. Use partnerOffers for each separate contract, mediaDisclaimer for the original property-level image qualification, and reviewed Supabase Storage URLs for coverImage, gallery and room images. Retain existing catalogue UUIDs, room relationships and editorial fields. The public promotion transaction still requires implementation and review.
+When projecting a reviewed record, map the selected offer to room.sourceRent with amountMinor, currency and period. Use partnerOffers for each separate contract, retain original photo qualifications privately in the source capture, and use reviewed Supabase Storage URLs for coverImage, gallery and room images. Retain existing catalogue UUIDs, room relationships and editorial fields. The public promotion transaction still requires implementation and review.
 
 ## Run the offline pilot now
 
