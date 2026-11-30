@@ -52,6 +52,11 @@ async function propertyRecords(rows: Property[]) {
 export async function catalogueProperty(slug: string) {
   const { data, error } = await catalogueClient().from(properties).select(propertyColumns).eq('slug', slug).maybeSingle<Property>()
   if (error) throw error
+  if (data?.payload.redirectPropertySlug) {
+    const parent = await catalogueClient().from(properties).select(propertyColumns).eq('slug', data.payload.redirectPropertySlug).maybeSingle<Property>()
+    if (parent.error) throw parent.error
+    return parent.data ? (await propertyRecords([parent.data]))[0] : undefined
+  }
   if (data) return (await propertyRecords([data]))[0]
   const sourceId = slug.match(/^scraye-review-([a-f0-9]{24})$/)?.[1]
   if (!sourceId) return undefined
@@ -100,7 +105,7 @@ async function boundedPage(page: string | undefined, countRows: () => PromiseLik
 export async function cataloguePropertyPage({ provider, city, query, page, sort }: Filters) {
   const client = catalogueClient()
   const filtered = (head = false) => {
-    let request = client.from(properties).select(propertyColumns, { count: 'exact', head })
+    let request = client.from(properties).select(propertyColumns, { count: 'exact', head }).is('payload->>redirectPropertySlug', null)
     if (provider) request = request.eq('provider', provider)
     if (city) request = request.eq('city', city)
     if (query) request = request.like('search_text', contains(query))
@@ -146,7 +151,7 @@ export async function catalogueCities(provider?: string) {
   const client = catalogueClient()
   const result = new Set<string>()
   for (let start = 0; ; start += 500) {
-    let request = client.from(properties).select('city').order('id').range(start, start + 499)
+    let request = client.from(properties).select('city').is('payload->>redirectPropertySlug', null).order('id').range(start, start + 499)
     if (provider) request = request.eq('provider', provider)
     const { data, error } = await request
     if (error) throw error

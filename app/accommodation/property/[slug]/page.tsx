@@ -6,7 +6,7 @@ import CardGallery from '@/components/accommodation/card-gallery'
 import CatalogueImage from '@/components/accommodation/catalogue-image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { notFound } from 'next/navigation'
+import { notFound, permanentRedirect } from 'next/navigation'
 import { ArrowLeft, Building2, MapPin } from 'lucide-react'
 import Navigation from '@/components/navigation'
 import PageBanner from '@/components/page-banner'
@@ -130,6 +130,7 @@ export default async function PropertyDetailPage({
   const property = await getProperty(slug)
 
   if (!property) notFound()
+  if (property.slug !== slug) permanentRedirect(`/accommodation/property/${property.slug}`)
 
   const gallery = getPropertyImages(property)
   const primaryImage = gallery[0] ?? null
@@ -187,7 +188,7 @@ export default async function PropertyDetailPage({
 
   const pageLinks = [
     ['overview', 'Property overview'],
-    ['rooms', 'Room types and pricing'],
+    ['rooms', 'Accommodation and pricing'],
     ...(property.amenities.length || property.inclusions.length || property.contractTerms.length
       ? [['amenities', 'Amenities and inclusions']]
       : []),
@@ -205,7 +206,7 @@ export default async function PropertyDetailPage({
         <PageBanner
           title={property.name}
           action={property.roomTypes.length
-            ? { label: 'See room types and prices', href: '#rooms' }
+            ? { label: 'See accommodation and prices', href: '#rooms' }
             : { label: 'See the location', href: '#location' }}
         />
         <div className="mx-auto flex max-w-7xl flex-col gap-6 px-5 py-8 sm:px-6 lg:px-8 lg:py-12">
@@ -263,6 +264,7 @@ export default async function PropertyDetailPage({
             </div>
           )}
           {property.imageDisclaimer ? <p className="rounded-xl bg-[#FFF9E8] px-4 py-3 text-sm leading-relaxed text-[#6B4B00]">{property.imageDisclaimer}</p> : null}
+          {!property.imageDisclaimer && property.roomTypes.some(room => room.imageDisclaimer) ? <p className="rounded-xl bg-[#FFF9E8] px-4 py-3 text-sm text-[#6B4B00]">Some unit photographs are illustrative. Check the notice on each unit.</p> : null}
 
           {/* Property content and sticky sidebar */}
           <div className="grid gap-6 lg:grid-cols-[minmax(0,1.6fr)_minmax(280px,0.7fr)]">
@@ -278,7 +280,7 @@ export default async function PropertyDetailPage({
                   </p>
                 ) : (
                   <p className="text-sm leading-relaxed text-[#6B6860]">
-                    Explore the room options and practical details for this property.
+                    Explore the accommodation options and practical details for this property.
                   </p>
                 )}
 
@@ -325,8 +327,8 @@ export default async function PropertyDetailPage({
                 ) : null}
               </Section>
 
-              {/* Room types and pricing */}
-              <Section id="rooms" title="Room types and pricing">
+              {/* Accommodation and pricing */}
+              <Section id="rooms" title="Accommodation and pricing">
                 {property.roomTypes.length ? (
                   <>
                     <div className="mt-5 grid gap-4 md:grid-cols-2">
@@ -344,10 +346,11 @@ export default async function PropertyDetailPage({
                             </div>
                           ) : (
                             <div className="flex aspect-[16/10] items-center justify-center bg-[#F7F6F3] px-4 text-center text-sm text-[#6B6860]">
-                              Room photos coming soon
+                              Photos coming soon
                             </div>
                           )}
 
+                          {room.imageDisclaimer ? <p className="bg-[#FFF9E8] px-4 py-2 text-xs text-[#6B4B00]">{room.imageDisclaimer}</p> : null}
                           <div className="p-5">
                             <h3 className="font-heading text-lg font-extrabold text-[#1A1A1A]">
                               {room.name}
@@ -357,7 +360,7 @@ export default async function PropertyDetailPage({
                               href={`/accommodation/rooms/${slug}`}
                               className="mt-1 inline-flex text-sm font-semibold text-[#00319D] underline-offset-4 hover:underline"
                             >
-                              View room details
+                              View details
                             </Link>
 
                             <div className="mt-4 grid grid-cols-2 gap-3">

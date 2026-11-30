@@ -81,6 +81,7 @@ export type AccommodationPricingOption = {
 }
 
 export type AccommodationListingRecord = {
+  redirectPropertySlug?: string
   cardCoverUrl?: string | null
   catalogueId?: string
   provider: 'vita-student' | 'stacey' | 'iglu' | 'neonwood' | 'study-inn' | 'scraye' | 'campus-living-villages' | 'housing-anywhere'
