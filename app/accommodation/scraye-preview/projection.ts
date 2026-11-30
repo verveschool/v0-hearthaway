@@ -193,7 +193,7 @@ export function capturedProperties(): AccommodationListingRecord[] {
       address: item.address, description: item.description, buildings: [],
       coverImage: gallery[0] ?? images[0] ?? null, gallery,
       galleryLabels: Object.fromEntries(buildingPhotos.map(photo => [photo.url, photo.alt])),
-      photoSourceUrl: null, amenities: [], roomFeatures: [], contractTerms: [],
+      photoSourceUrl: null, amenities: [], inclusions: [], roomFeatures: [], contractTerms: [],
       depositNote: null, distance: null, universities: [], roomTypes: [room],
     }
   })
