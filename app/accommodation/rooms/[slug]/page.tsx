@@ -1,7 +1,6 @@
 import { cardCover } from '../../card-cover'
-import { pilotRooms } from '../../scraye-preview/records'
 import RoomTerms from '@/components/accommodation/room-terms'
-import { catalogueDatabaseEnabled, catalogueRoom } from '../../catalogue-server'
+import { catalogueRoom } from '../../catalogue-server'
 import CatalogueImage from '@/components/accommodation/catalogue-image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
@@ -11,7 +10,7 @@ import PageBanner from '@/components/page-banner'
 import Footer from '@/components/footer'
 import { SaveRoomButton } from '@/components/account/forms'
 import { createClient } from '@/lib/supabase/server'
-import { getAccommodationProviderName, getAccommodationRoomBySlug } from '@/app/accommodation/listing-data'
+import { getAccommodationProviderName } from '@/app/accommodation/listing-data'
 import { PRICE_AVAILABILITY_NOTICE, getRoomPriceDisplay } from '@/app/accommodation/presentation'
 
 type RoomPageProps = {
@@ -19,8 +18,7 @@ type RoomPageProps = {
 }
 
 async function resolveRoom(slug: string) {
-  if (slug.startsWith('scraye-review-')) return pilotRooms().find(room => room.slug === slug)
-  return catalogueDatabaseEnabled() ? catalogueRoom(slug) : getAccommodationRoomBySlug(slug)
+  return catalogueRoom(slug)
 }
 
 export async function generateMetadata({ params }: RoomPageProps): Promise<Metadata> {

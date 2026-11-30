@@ -12,6 +12,8 @@ import DestinationGuideLink from '@/components/destination-guide-link'
 import Footer from '@/components/footer'
 import { PRICE_AVAILABILITY_NOTICE } from '@/app/accommodation/presentation'
 
+export const dynamic = 'force-dynamic'
+
 export function generateStaticParams() {
   return cities.map((city) => ({ slug: city.slug }))
 }

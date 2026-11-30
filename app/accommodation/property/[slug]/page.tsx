@@ -1,6 +1,5 @@
-import { pilotProperty } from '../../scraye-preview/records'
 import RoomTerms from '@/components/accommodation/room-terms'
-import { catalogueDatabaseEnabled, catalogueProperty } from '../../catalogue-server'
+import { catalogueProperty } from '../../catalogue-server'
 
 import { cardCover } from '../../card-cover'
 import CardGallery from '@/components/accommodation/card-gallery'
@@ -20,8 +19,7 @@ import {
 import { PRICE_AVAILABILITY_NOTICE } from '../../presentation'
 
 export function generateStaticParams() {
-  if (catalogueDatabaseEnabled()) return []
-  return accommodationListings.map((property) => ({ slug: property.slug }))
+  return []
 }
 
 type PropertyPageProps = {
@@ -29,9 +27,7 @@ type PropertyPageProps = {
 }
 
 async function getProperty(slug: string) {
-  if (slug.startsWith('scraye-review-')) return pilotProperty(slug)
-  if (catalogueDatabaseEnabled()) return catalogueProperty(slug)
-  return accommodationListings.find((property) => property.slug === slug)
+  return catalogueProperty(slug)
 }
 
 function getPropertyImages(property: (typeof accommodationListings)[number]): string[] {
