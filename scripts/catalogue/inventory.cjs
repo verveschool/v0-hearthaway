@@ -43,12 +43,6 @@ if (process.argv.includes('--card-candidates')) {
   for (const property of accommodationListings) {
     addProperty(property, accommodationRoomListings.filter(entry => entry.property === property))
   }
-  if (process.env.NEXT_PUBLIC_SCRAYE_PREVIEW !== 'false') {
-    const { buildPilotProperties, capturedProperties } = require('../../app/accommodation/scraye-preview/projection.ts')
-    for (const property of [...buildPilotProperties(), ...capturedProperties()]) {
-      addProperty(property, property.roomTypes.map(room => ({ slug: room.catalogueSlug, room })))
-    }
-  }
   console.log(JSON.stringify(cards))
   process.exitCode = 0
   return
