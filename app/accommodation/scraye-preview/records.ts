@@ -1,10 +1,10 @@
 import 'server-only'
 import { scrayePreviewEnabled } from '@/lib/scraye-preview'
 import type { AccommodationRoomListing } from '../listing-data'
-import { buildPilotProperties } from './projection'
+import { buildPilotProperties, capturedProperties } from './projection'
 
 export function pilotProperties() {
-  return scrayePreviewEnabled ? buildPilotProperties() : []
+  return scrayePreviewEnabled ? [...buildPilotProperties(), ...capturedProperties()] : []
 }
 
 export function pilotProperty(slug: string) {
