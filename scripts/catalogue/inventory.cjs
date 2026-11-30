@@ -25,10 +25,34 @@ require.extensions['.ts'] = function (module, filename) {
     if (!source.includes(marker)) throw new Error('Cannot expose Study Inn seeds; adapter changed')
     source = source.replace(marker, `export ${marker}`)
   }
-  const output = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, esModuleInterop: true, resolveJsonModule: true } })
+  const output = ts.transpileModule(source, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS, esModuleInterop: true, resolveJsonModule: true } })
   module._compile(output.outputText, filename)
 }
 const { rawAccommodationListings, uniqueDevelopments, accommodationListings, accommodationRoomListings, parseStaceyMonthlyPrice } = require('../../app/accommodation/listing-data.ts')
+if (process.argv.includes('--card-candidates')) {
+  const cards = []
+  const addProperty = (property, rooms) => {
+    const interiors = new Set(rooms.flatMap(({ room }) => [room.image, ...room.images]))
+    const plans = new Set(rooms.flatMap(({ room }) => [room.floorplan, ...(room.floorplans ?? []).map(plan => plan.image)]))
+    const shared = [property.coverImage, ...property.gallery].filter(url => url && !interiors.has(url) && !plans.has(url))
+    for (const { slug, room } of rooms) {
+      cards.push({ slug, images: [room.image, ...room.images, ...shared].filter(url => url && !plans.has(url)) })
+    }
+    cards.push({ slug: property.slug, images: [...shared, ...interiors].filter(url => url && !plans.has(url)) })
+  }
+  for (const property of accommodationListings) {
+    addProperty(property, accommodationRoomListings.filter(entry => entry.property === property))
+  }
+  if (process.env.NEXT_PUBLIC_SCRAYE_PREVIEW !== 'false') {
+    const { buildPilotProperties } = require('../../app/accommodation/scraye-preview/projection.ts')
+    for (const property of buildPilotProperties()) {
+      addProperty(property, property.roomTypes.map(room => ({ slug: room.catalogueSlug, room })))
+    }
+  }
+  console.log(JSON.stringify(cards))
+  process.exitCode = 0
+  return
+}
 const { accommodationFeedDevelopments } = require('../../app/accommodation/response-data.ts')
 const { igluProperties, igluRooms } = require('../../app/accommodation/iglu-data.ts')
 const { newProviderProperties } = require('../../app/accommodation/neonwood-data.ts')
@@ -109,7 +133,9 @@ for (const { src, sourceUrl } of [
 for (const { localPath, sourceUrl, sourcePage, authorization } of require('../../docs/studyinn-image-provenance.json').assets) {
   imageAttribution[localPath] ??= { sourceUrl, sourcePage, authorization }
 }
-const catalogueMetadata = { monthlyPrices, cityGuides, universityGuides, vitaBuildings, imageAttribution }
+const covers = require('../../app/accommodation/legacy-card-covers.json')
+const cardCovers = Object.fromEntries([...accommodationListings, ...accommodationRoomListings].flatMap(({ slug }) => covers[slug] ? [[slug, covers[slug]]] : []))
+const catalogueMetadata = { cardCovers, monthlyPrices, cityGuides, universityGuides, vitaBuildings, imageAttribution }
 const sourceCommitOption = process.argv.indexOf('--source-commit')
 const sourceCommit = sourceCommitOption === -1
   ? child.execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim()

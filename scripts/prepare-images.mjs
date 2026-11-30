@@ -62,6 +62,8 @@ async function main() {
     await sharp(path.join(publicDir, 'brand', source)).resize({ width, withoutEnlargement: true })
       .png({ compressionLevel: 9 }).toFile(path.join(brandDir, target))
   }
+  const { prepareCardCovers } = await import('./catalogue/card-covers.mjs')
+  await prepareCardCovers(root)
   console.log(`Generated static image variants for ${files.length} catalogue files and three brand assets.`)
 }
 

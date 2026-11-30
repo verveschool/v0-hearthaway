@@ -1,6 +1,10 @@
+import { cardCover } from '../card-cover'
+import { notFound } from 'next/navigation'
+import { scrayePreviewEnabled } from '@/lib/scraye-preview'
+import { pilotRooms } from '../scraye-preview/records'
 import { catalogueDatabaseEnabled, cataloguePageSize, catalogueRoomPage, catalogueSearchParam, type CatalogueSearchParams } from '../catalogue-server'
 
-import CatalogueImage from '@/components/accommodation/catalogue-image'
+import CardGallery from '@/components/accommodation/card-gallery'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Navigation from '@/components/navigation'
@@ -25,6 +29,8 @@ type RoomsPageProps = {
 
 export default async function RoomsPage({ searchParams }: RoomsPageProps) {
   const params = await searchParams
+  const scraye = catalogueSearchParam(params.provider) === 'scraye'
+  if (scraye && !scrayePreviewEnabled) notFound()
   const city = catalogueSearchParam(params.city) ?? ''
   const query = catalogueSearchParam(params.query)?.trim().slice(0, 100) ?? ''
   const page = catalogueSearchParam(params.page) ?? '1'
@@ -33,8 +39,8 @@ export default async function RoomsPage({ searchParams }: RoomsPageProps) {
   const requestedCity = city.trim().slice(0, 120)
   const selectedCity = accommodationCities.find((item) => item.toLowerCase() === requestedCity.toLowerCase()) ?? requestedCity
 
-  const result = catalogueDatabaseEnabled() ? await catalogueRoomPage({ city: selectedCity, query: normalizedQuery, page }) : null
-  const rooms = result?.listings ?? accommodationRoomListings.filter(({ property, room }) => {
+  const result = !scraye && catalogueDatabaseEnabled() ? await catalogueRoomPage({ city: selectedCity, query: normalizedQuery, page }) : null
+  const rooms = result?.listings ?? (scraye ? pilotRooms() : accommodationRoomListings).filter(({ property, room }) => {
     if (selectedCity && property.city !== selectedCity) return false
     if (!normalizedQuery) return true
 
@@ -55,6 +61,7 @@ export default async function RoomsPage({ searchParams }: RoomsPageProps) {
   const currentPage = result?.current ?? (Number.isSafeInteger(requestedPage) ? Math.min(pageCount, Math.max(1, requestedPage)) : 1)
   const pageUrl = (target: number) => {
     const params = new URLSearchParams()
+    if (scraye) params.set('provider', 'scraye')
     if (selectedCity) params.set('city', selectedCity)
     if (query) params.set('query', query)
     if (target > 1) params.set('page', String(target))
@@ -68,10 +75,10 @@ export default async function RoomsPage({ searchParams }: RoomsPageProps) {
 
       <main className="min-h-screen bg-[#F7F6F3] pb-16">
         <PageBanner
-          title="Find your kind of room"
+          title={scraye ? 'Scraye rooms' : 'Find your kind of room'}
           action={{
             label: 'Browse properties',
-            href: selectedCity ? `/accommodation?city=${encodeURIComponent(selectedCity)}` : '/accommodation',
+            href: scraye ? '/accommodation/scraye-preview' : selectedCity ? `/accommodation?city=${encodeURIComponent(selectedCity)}` : '/accommodation',
           }}
         />
 
@@ -84,6 +91,7 @@ export default async function RoomsPage({ searchParams }: RoomsPageProps) {
             method="get"
             className="grid gap-3 rounded-2xl border border-[#E8E6E1] bg-white p-4 sm:grid-cols-[minmax(0,1fr)_220px_auto] sm:items-end sm:p-5"
           >
+            {scraye && <input type="hidden" name="provider" value="scraye" />}
             <label className="flex flex-col gap-2 text-sm font-semibold text-[#333333]">
               <span>Search rooms</span>
               <input
@@ -120,7 +128,7 @@ export default async function RoomsPage({ searchParams }: RoomsPageProps) {
               </button>
 
               <Link
-                href="/accommodation/rooms"
+                href={scraye ? '/accommodation/rooms?provider=scraye' : '/accommodation/rooms'}
                 className="inline-flex min-h-11 items-center rounded-xl border border-[#D8D5CE] px-4 py-2 text-sm font-semibold text-[#00319D] hover:bg-[#F7F6F3]"
               >
                 Clear
@@ -141,18 +149,14 @@ export default async function RoomsPage({ searchParams }: RoomsPageProps) {
                 >
                   <Link
                     href={`/accommodation/rooms/${slug}`}
-                    className="group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#00319D]"
+                    className="group block h-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#00319D]"
                   >
-                    {room.image || property.coverImage ? (
-                      <CatalogueImage
-                        card
-                        src={room.image ?? property.coverImage ?? ''}
-                        sizes="(min-width: 1280px) 392px, (min-width: 640px) calc((100vw - 84px) / 2), calc(100vw - 40px)"
-                        alt={property.mediaDisclaimer ?? (room.image ? room.imageLabels?.[room.image] ?? `${room.name} room at ${property.name}` : `${room.name} room at ${property.name}`)}
-                        className="aspect-[4/3] w-full bg-[#F1F0EC] object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-                        loading="lazy"
-                        decoding="async"
-                      />
+                    {cardCover(slug, room.cardCoverUrl) ? (
+                      <div className="aspect-[4/3] overflow-hidden">
+                        <CardGallery cover={cardCover(slug, room.cardCoverUrl)!} gallery={room.images}
+                          name={property.name} labels={room.imageLabels}
+                          sizes="(min-width: 1280px) 392px, (min-width: 640px) 50vw, 100vw" />
+                      </div>
                     ) : (
                       <div
                         aria-hidden="true"
@@ -160,7 +164,6 @@ export default async function RoomsPage({ searchParams }: RoomsPageProps) {
                       />
                     )}
 
-                    {property.mediaDisclaimer ? <p className="px-5 pt-3 text-sm">{property.mediaDisclaimer}</p> : null}
                     <div className="p-5">
                       <div className="flex items-center justify-between gap-3">
                         <span className="rounded-full bg-[#F7F6F3] px-3 py-1 text-[11px] font-bold tracking-wide text-[#00319D]">
@@ -190,11 +193,11 @@ export default async function RoomsPage({ searchParams }: RoomsPageProps) {
                           </p>
                         </div>
 
-                        <div className="text-right">
+                        {!scraye && <div className="text-right">
                           <p className="mt-2 rounded-lg bg-[#F7F6F3] p-3 text-left text-xs leading-relaxed text-[#6B6860]">
                             {PRICE_AVAILABILITY_NOTICE}
                           </p>
-                        </div>
+                        </div>}
                       </div>
                     </div>
                   </Link>

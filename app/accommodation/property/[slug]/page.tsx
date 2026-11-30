@@ -1,6 +1,9 @@
+import { pilotProperty } from '../../scraye-preview/records'
 import RoomTerms from '@/components/accommodation/room-terms'
 import { catalogueDatabaseEnabled, catalogueProperty } from '../../catalogue-server'
 
+import { cardCover } from '../../card-cover'
+import CardGallery from '@/components/accommodation/card-gallery'
 import CatalogueImage from '@/components/accommodation/catalogue-image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
@@ -17,6 +20,7 @@ import {
 import { PRICE_AVAILABILITY_NOTICE } from '../../presentation'
 
 export function generateStaticParams() {
+  if (catalogueDatabaseEnabled()) return []
   return accommodationListings.map((property) => ({ slug: property.slug }))
 }
 
@@ -25,6 +29,7 @@ type PropertyPageProps = {
 }
 
 async function getProperty(slug: string) {
+  if (slug.startsWith('scraye-review-')) return pilotProperty(slug)
   if (catalogueDatabaseEnabled()) return catalogueProperty(slug)
   return accommodationListings.find((property) => property.slug === slug)
 }
@@ -211,7 +216,7 @@ export default async function PropertyDetailPage({
 
           {/* Back navigation */}
           <Link
-            href="/accommodation"
+            href={slug.startsWith('scraye-review-') ? '/accommodation/scraye-preview' : '/accommodation'}
             className="inline-flex min-h-10 w-fit items-center gap-2 text-sm font-bold text-[#00319D] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00319D]"
           >
             <ArrowLeft aria-hidden="true" className="size-4" />
@@ -243,7 +248,7 @@ export default async function PropertyDetailPage({
               <CatalogueImage
                 src={primaryImage}
                 alt={
-                  property.mediaDisclaimer ?? (primaryImageRoom
+                  (primaryImageRoom
                     ? `${primaryImageRoom} room at ${property.name}`
                     : `${property.name} property photo`)
                 }
@@ -252,7 +257,6 @@ export default async function PropertyDetailPage({
                 fetchPriority="high"
                 decoding="async"
               />
-              {property.mediaDisclaimer ? <figcaption className="p-3 text-sm">{property.mediaDisclaimer}</figcaption> : null}
             </figure>
           ) : (
             <div className="flex aspect-[16/8] max-h-[560px] flex-col items-center justify-center gap-3 rounded-2xl bg-[#E8E6E1] text-[#6B6860]">
@@ -290,7 +294,7 @@ export default async function PropertyDetailPage({
                         roomType.images.includes(image)
                       )
 
-                      const photoLabel = property.mediaDisclaimer ?? (room
+                      const photoLabel = (room
                         ? room.imageLabels?.[image] ?? `${room.name} room${room.priceLabel ? ` · ${room.priceLabel}` : ''}`
                         : property.galleryLabels?.[image] ??
                           `${property.name} property photo`)
@@ -329,19 +333,18 @@ export default async function PropertyDetailPage({
                 {property.roomTypes.length ? (
                   <>
                     <div className="mt-5 grid gap-4 md:grid-cols-2">
-                      {property.roomTypes.map((room) => (
+                      {property.roomTypes.map((room) => {
+                        const slug = room.catalogueSlug ?? getAccommodationRoomSlug(property.slug, room.name)
+                        const cover = cardCover(slug, room.cardCoverUrl)
+                        return (
                         <article
-                          key={room.catalogueId ?? room.name}
+                          key={slug}
                           className="overflow-hidden rounded-xl border border-[#E8E6E1] bg-white"
                         >
-                          {room.image ? (
-                            <CatalogueImage
-                              src={room.image}
-                              alt={`${room.name} sample suite at ${property.name}`}
-                              className="aspect-[16/10] w-full bg-[#F7F6F3] object-cover"
-                              loading="lazy"
-                              decoding="async"
-                            />
+                          {cover ? (
+                            <div className="aspect-[16/10]">
+                              <CardGallery cover={cover} gallery={room.images} labels={room.imageLabels} name={room.name} sizes="(max-width: 768px) 100vw, 32vw" />
+                            </div>
                           ) : (
                             <div className="flex aspect-[16/10] items-center justify-center bg-[#F7F6F3] px-4 text-center text-sm text-[#6B6860]">
                               Room photos coming soon
@@ -354,7 +357,7 @@ export default async function PropertyDetailPage({
                             </h3>
 
                             <Link
-                              href={`/accommodation/rooms/${room.catalogueSlug ?? getAccommodationRoomSlug(property.slug, room.name)}`}
+                              href={`/accommodation/rooms/${slug}`}
                               className="mt-1 inline-flex text-sm font-semibold text-[#00319D] underline-offset-4 hover:underline"
                             >
                               View room details
@@ -401,7 +404,8 @@ export default async function PropertyDetailPage({
 
                           </div>
                         </article>
-                      ))}
+                        )
+                      })}
                     </div>
                   </>
                 ) : (

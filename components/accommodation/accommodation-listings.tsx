@@ -1,6 +1,7 @@
 'use client'
 
-import CatalogueImage from '@/components/accommodation/catalogue-image'
+import { cardCover } from '@/app/accommodation/card-cover'
+import CardGallery from './card-gallery'
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, Building2, MapPin, Search } from 'lucide-react'
@@ -19,12 +20,12 @@ type AccommodationListingsProps = {
   serverPage?: { total: number; next?: string; previous?: string }
 }
 
-function PropertyCard({ listing, filters }: { listing: AccommodationListingRecord; filters: PropertyFilters }) {
-  const previewRoom = listing.roomTypes.find((room) => room.image || room.images.length > 0)
-  const previewImage = listing.coverImage ?? previewRoom?.image ?? previewRoom?.images[0] ?? listing.gallery[0] ?? null
-  const previewImageRoom = previewImage
-    ? listing.roomTypes.find((room) => room.images.includes(previewImage))?.name ?? null
-    : null
+export function PropertyCard({ listing, filters, compact = false }: {
+  listing: AccommodationListingRecord
+  filters: PropertyFilters
+  compact?: boolean
+}) {
+  const previewImage = cardCover(listing.slug, listing.cardCoverUrl)
   const currencySymbol = filters.currency && weeklyCurrencies[filters.currency]
   const comparableOnly = currencySymbol && (filters.maxWeekly !== undefined || filters.sort)
   const candidates = listing.roomTypes
@@ -41,18 +42,14 @@ function PropertyCard({ listing, filters }: { listing: AccommodationListingRecor
     <Link
       href={`/accommodation/property/${listing.slug}`}
       aria-label={`View ${listing.name} student property in ${listing.city}`}
-      className="group flex flex-col overflow-hidden rounded-2xl border border-[#E8E6E1] bg-white transition-shadow hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00319D] focus-visible:ring-offset-2"
+      className="group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-[#E8E6E1] bg-white transition-shadow hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00319D] focus-visible:ring-offset-2"
     >
       <div className="relative aspect-[4/3] overflow-hidden bg-[#F1F0EC]">
         {previewImage ? (
-          <CatalogueImage
-            card
-            src={previewImage}
-            sizes="(min-width: 1344px) 412px, (min-width: 1280px) calc((100vw - 104px) / 3), (min-width: 1024px) calc((100vw - 84px) / 2), (min-width: 640px) calc((100vw - 68px) / 2), calc(100vw - 48px)"
-            alt={listing.mediaDisclaimer ?? listing.galleryLabels?.[previewImage] ?? (previewImageRoom ? `${previewImageRoom} room at ${listing.name}` : `${listing.name} property photo`)}
-            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-            loading="lazy"
-            decoding="async"
+          <CardGallery cover={previewImage} name={listing.name}
+            gallery={[...listing.gallery, ...listing.roomTypes.flatMap(room => room.images)]}
+            labels={listing.galleryLabels}
+            sizes="(min-width: 1280px) 410px, (min-width: 640px) 50vw, 100vw"
           />
         ) : (
           <div className="flex h-full flex-col items-center justify-center gap-3 text-[#6B6860]">
@@ -65,7 +62,6 @@ function PropertyCard({ listing, filters }: { listing: AccommodationListingRecor
         </span>
       </div>
 
-      {previewImage && listing.mediaDisclaimer ? <p className="px-5 pt-3 text-sm">{listing.mediaDisclaimer}</p> : null}
       <div className="flex flex-1 flex-col p-5 sm:p-6">
         <div>
           <h2 className="font-heading text-xl font-extrabold leading-snug text-[#1A1A1A] group-hover:text-[#00319D] sm:text-2xl">
@@ -84,10 +80,10 @@ function PropertyCard({ listing, filters }: { listing: AccommodationListingRecor
         <div className="mt-auto flex items-center justify-between gap-3 border-t border-[#E8E6E1] pt-4">
           <div className="text-sm font-semibold text-[#1A1A1A]">
             <p className="text-[#00319D]">{mixedUnits ? 'See room prices' : startingRoom?.priceLabel || (filters.roomType ? '' : listing.propertyPriceLabel) ? `From ${startingRoom?.priceLabel || listing.propertyPriceLabel}` : 'Ask for a quote'}</p>
-            <p className="mt-1 max-w-[260px] text-xs font-normal leading-relaxed text-[#6B6860]">{PRICE_AVAILABILITY_NOTICE}</p>
+            {!compact && <p className="mt-1 max-w-[260px] text-xs font-normal leading-relaxed text-[#6B6860]">{PRICE_AVAILABILITY_NOTICE}</p>}
           </div>
           <span className="inline-flex items-center gap-2 text-sm font-bold text-[#00319D]">
-            View property <ArrowRight aria-hidden="true" className="size-4 transition-transform group-hover:translate-x-1" />
+            {!compact && 'View property'} <ArrowRight aria-hidden="true" className="size-4 transition-transform group-hover:translate-x-1" />
           </span>
         </div>
       </div>

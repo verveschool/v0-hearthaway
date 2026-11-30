@@ -31,12 +31,22 @@ function displayRoom(row: Pick<Room, 'id' | 'slug' | 'payload'>): AccommodationR
 
 async function propertyRecords(rows: Property[]) {
   if (!rows.length) return []
-  const { data, error } = await catalogueClient().from(rooms)
-    .select(roomColumns).in('property_id', rows.map(row => row.id)).order('ordinal').returns<Room[]>()
-  if (error) throw error
-  return rows.map(row => ({ ...row.payload, catalogueId: row.id,
-    roomTypes: (data ?? []).filter(room => room.property_id === row.id)
-      .map(displayRoom) }))
+  const client = catalogueClient()
+  const ids = rows.map(row => row.id)
+  const grouped = new Map<string, AccommodationRoomRecord[]>()
+  const batchSize = 500
+  for (let start = 0; ; start += batchSize) {
+    const { data, error } = await client.from(rooms).select(roomColumns).in('property_id', ids)
+      .order('property_id').order('ordinal').range(start, start + batchSize - 1).returns<Room[]>()
+    if (error) throw error
+    for (const room of data ?? []) {
+      const group = grouped.get(room.property_id) ?? []
+      group.push(displayRoom(room))
+      grouped.set(room.property_id, group)
+    }
+    if (!data || data.length < batchSize) break
+  }
+  return rows.map(row => ({ ...row.payload, catalogueId: row.id, roomTypes: grouped.get(row.id) ?? [] }))
 }
 
 export async function catalogueProperty(slug: string) {

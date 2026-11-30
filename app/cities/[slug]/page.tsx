@@ -1,3 +1,5 @@
+import { cardCover } from '@/app/accommodation/card-cover'
+import { catalogueDatabaseEnabled, cataloguePropertyPage } from '@/app/accommodation/catalogue-server'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -62,12 +64,13 @@ export default async function CityPage({ params }: CityPageProps) {
   }
 
   const cityUniversities = getUniversitiesByCity(city.name)
-  const cityProperties = accommodationListings
-    .filter((property) => property.city.toLowerCase() === city.name.toLowerCase())
+  const cityProperties = (catalogueDatabaseEnabled()
+    ? (await cataloguePropertyPage({ city: city.name })).listings
+    : accommodationListings.filter(property => property.city.toLowerCase() === city.name.toLowerCase()).slice(0, 12))
     .map((property) => ({
       ...property,
       primaryListingSlug: property.slug,
-      image: property.coverImage ?? property.roomTypes.find((room) => room.image)?.image ?? '',
+      image: cardCover(property.slug, property.cardCoverUrl) ?? '',
       roomTypes: property.roomTypes.map((room) => room.name),
     }))
   const countryName = city.country
@@ -193,7 +196,7 @@ export default async function CityPage({ params }: CityPageProps) {
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                   <div>
                     <h2 className="font-heading font-bold text-2xl text-[#1A1A1A] mb-2">Student properties in {city.name}</h2>
-                    {cityProperties.length > 0 ? <p className="text-[#6B6860] text-base leading-relaxed">Explore {cityProperties.length} {cityProperties.length === 1 ? 'property' : 'properties'} and their room types.</p> : null}
+                    {cityProperties.length > 0 ? <p className="text-[#6B6860] text-base leading-relaxed">Explore properties and room types in {city.name}.</p> : null}
                   </div>
                   {cityProperties.length > 0 ? <Link href={`/accommodation?city=${encodeURIComponent(city.name)}`} className="shrink-0 text-sm font-bold text-[#00319D] hover:underline">View all in {city.name}</Link> : null}
                 </div>

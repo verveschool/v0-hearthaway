@@ -15,10 +15,12 @@ export { formatSourceAvailability, formatSourcePrice } from './presentation'
 export type PartnerRent = { amountMinor: number; currency: string; period: 'week' | 'month' | 'night' | 'term' }
 
 export type AccommodationRoomRecord = {
+  cardCoverUrl?: string | null
   sourceRent?: PartnerRent
   partnerOffers?: Array<{
     id: string
     rent: PartnerRent | null
+    displayRent?: PartnerRent
     conditions: string[]
     startDate: string | null
     endDate: string | null
@@ -78,7 +80,7 @@ export type AccommodationPricingOption = {
 }
 
 export type AccommodationListingRecord = {
-  mediaDisclaimer?: string | null
+  cardCoverUrl?: string | null
   catalogueId?: string
   provider: 'vita-student' | 'stacey' | 'iglu' | 'neonwood' | 'study-inn' | 'scraye' | 'campus-living-villages' | 'housing-anywhere'
   sourceBrand?: 'neonwood' | 'tannhaus'
