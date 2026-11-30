@@ -3,12 +3,12 @@ import { createClient } from '@supabase/supabase-js'
 import type { AccommodationListingRecord, AccommodationRoomListing, AccommodationRoomRecord } from './listing-data'
 
 export function catalogueDatabaseEnabled() {
-  return process.env.HEARTHAWAY_CATALOGUE_MODE === 'database'
+  return true
 }
 
 function catalogueClient() {
-  const url = process.env.HEARTHAWAY_CATALOGUE_URL
-  const key = process.env.HEARTHAWAY_CATALOGUE_PUBLISHABLE_KEY
+  const url = process.env.HEARTHAWAY_CATALOGUE_URL ?? process.env.ACCOMMODATION_SUPABASE_URL
+  const key = process.env.HEARTHAWAY_CATALOGUE_PUBLISHABLE_KEY ?? process.env.ACCOMMODATION_SUPABASE_PUBLISHABLE_KEY
   if (!url || !key) throw new Error('Catalogue database settings are incomplete')
   return createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } })
 }
@@ -23,7 +23,7 @@ export const cataloguePageSize = 12
 
 function displayRoom(row: Pick<Room, 'id' | 'slug' | 'payload'>): AccommodationRoomRecord {
   const room = { ...row.payload, catalogueId: row.id, catalogueSlug: row.slug }
-  const rent = room.sourceRent
+  const rent = room.partnerOffers?.find(offer => offer.displayRent)?.displayRent ?? room.sourceRent
   if (!rent) return room
   const display = sourceRentDisplay(rent)
   return { ...room, priceFrom: display?.amount ?? null, pricePerNight: rent.period === 'night' ? display?.amount ?? null : null, priceLabel: display?.label ?? null }
@@ -52,7 +52,15 @@ async function propertyRecords(rows: Property[]) {
 export async function catalogueProperty(slug: string) {
   const { data, error } = await catalogueClient().from(properties).select(propertyColumns).eq('slug', slug).maybeSingle<Property>()
   if (error) throw error
-  return data ? (await propertyRecords([data]))[0] : undefined
+  if (data) return (await propertyRecords([data]))[0]
+  const sourceId = slug.match(/^scraye-review-([a-f0-9]{24})$/)?.[1]
+  if (!sourceId) return undefined
+  const room = await catalogueClient().from(rooms).select('property_id').eq('payload->>sourceId', sourceId).maybeSingle<Pick<Room, 'property_id'>>()
+  if (room.error) throw room.error
+  if (!room.data) return undefined
+  const parent = await catalogueClient().from(properties).select(propertyColumns).eq('id', room.data.property_id).maybeSingle<Property>()
+  if (parent.error) throw parent.error
+  return parent.data ? (await propertyRecords([parent.data]))[0] : undefined
 }
 
 export async function catalogueRoom(slug: string): Promise<AccommodationRoomListing | null> {
@@ -72,7 +80,7 @@ function contains(query: string) {
   return '%' + query.trim().slice(0, 100).toLowerCase().replace(/[\\%_*]/g, '\\$&') + '%'
 }
 
-type Filters = { provider?: string; city?: string; query?: string; page?: string }
+type Filters = { provider?: string; city?: string; query?: string; page?: string; sort?: string }
 
 export type CatalogueSearchParams = Record<string, string | string[] | undefined>
 
@@ -89,7 +97,7 @@ async function boundedPage(page: string | undefined, countRows: () => PromiseLik
   return Math.min(requested, Math.max(1, Math.ceil((count ?? 0) / cataloguePageSize)))
 }
 
-export async function cataloguePropertyPage({ provider, city, query, page }: Filters) {
+export async function cataloguePropertyPage({ provider, city, query, page, sort }: Filters) {
   const client = catalogueClient()
   const filtered = (head = false) => {
     let request = client.from(properties).select(propertyColumns, { count: 'exact', head })
@@ -100,24 +108,29 @@ export async function cataloguePropertyPage({ provider, city, query, page }: Fil
   }
   const current = await boundedPage(page, () => filtered(true))
   const start = (current - 1) * cataloguePageSize
-  const { data, error, count } = await filtered().order('sort_order')
+  let request = filtered()
+  if (sort === 'price-asc' || sort === 'price-desc') request = request.order('weekly_gbp', { ascending: sort === 'price-asc', nullsFirst: false })
+  const { data, error, count } = await request.order('sort_order')
     .range(start, start + cataloguePageSize - 1).returns<Property[]>()
   if (error) throw error
   return { current, total: count ?? 0, listings: await propertyRecords(data ?? []) }
 }
 
-export async function catalogueRoomPage({ city, query, page }: Filters) {
+export async function catalogueRoomPage({ provider, city, query, page, sort }: Filters) {
   const client = catalogueClient()
   const filtered = (head = false) => {
     let request = client.from(rooms)
       .select('id,slug,payload,ha_catalogue_properties!inner(id,payload,city)', { count: 'exact', head })
+    if (provider) request = request.eq('ha_catalogue_properties.provider', provider)
     if (city) request = request.eq('ha_catalogue_properties.city', city)
     if (query) request = request.like('search_text', contains(query))
     return request
   }
   const current = await boundedPage(page, () => filtered(true))
   const start = (current - 1) * cataloguePageSize
-  const { data, error, count } = await filtered().order('sort_order')
+  let request = filtered()
+  if (sort === 'price-asc' || sort === 'price-desc') request = request.order('weekly_gbp', { ascending: sort === 'price-asc', nullsFirst: false })
+  const { data, error, count } = await request.order('sort_order')
     .range(start, start + cataloguePageSize - 1).returns<(Pick<Room, 'id' | 'slug' | 'payload'> & {
       ha_catalogue_properties: Pick<Property, 'id' | 'payload'>
     })[]>()
@@ -127,4 +140,18 @@ export async function catalogueRoomPage({ city, query, page }: Filters) {
     property: { ...row.ha_catalogue_properties.payload, catalogueId: row.ha_catalogue_properties.id, roomTypes: [] },
   }))
   return { current, total: count ?? 0, listings }
+}
+
+export async function catalogueCities(provider?: string) {
+  const client = catalogueClient()
+  const result = new Set<string>()
+  for (let start = 0; ; start += 500) {
+    let request = client.from(properties).select('city').order('id').range(start, start + 499)
+    if (provider) request = request.eq('provider', provider)
+    const { data, error } = await request
+    if (error) throw error
+    for (const row of data ?? []) result.add(row.city)
+    if (!data || data.length < 500) break
+  }
+  return [...result].sort()
 }

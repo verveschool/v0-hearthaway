@@ -13,6 +13,8 @@ import { findActiveCountryForPlace } from '@/lib/country-data'
 import { getCityBySlug, getUniversityBySlug, universities } from '@/lib/place-data'
 import { accommodationListings } from '@/app/accommodation/listing-data'
 
+export const dynamic = 'force-dynamic'
+
 export function generateStaticParams() {
   return universities.map((university) => ({ slug: university.slug }))
 }

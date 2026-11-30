@@ -169,10 +169,14 @@ export function capturedProperties(): AccommodationListingRecord[] {
     const gallery = [...new Set(buildingPhotos.map(photo => photo.url))]
     const images = [...new Set(roomPhotos.map(photo => photo.url))]
     const weekly = Math.round(item.monthly * 12 / 52 / 10) * 10
+    const rent: PartnerRent = { amountMinor: Math.round(item.monthly * 100), currency: 'GBP', period: 'month' }
+    const displayRent: PartnerRent = { amountMinor: weekly * 100, currency: 'GBP', period: 'week' }
     const name = item.name.split(' on ')[0]
     const room: AccommodationRoomRecord = {
       catalogueSlug: slug + '-unit',
       sourceId: item.id,
+      sourceRent: rent,
+      partnerOffers: [{ id: item.id, rent, displayRent, conditions: [], startDate: null, endDate: null, availability: null }],
       name,
       image: images[0] ?? null,
       images,

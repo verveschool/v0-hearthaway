@@ -1,5 +1,5 @@
 import { scrayePreviewEnabled } from '@/lib/scraye-preview'
-import { catalogueDatabaseEnabled, cataloguePageSize, cataloguePropertyPage, catalogueSearchParam, type CatalogueSearchParams } from './catalogue-server'
+import { catalogueCities, cataloguePageSize, cataloguePropertyPage, catalogueSearchParam, type CatalogueSearchParams } from './catalogue-server'
 
 import type { Metadata } from 'next'
 import Link from 'next/link'
@@ -9,8 +9,7 @@ import Navigation from '@/components/navigation'
 import PageBanner from '@/components/page-banner'
 import Footer from '@/components/footer'
 import AccommodationListings from '@/components/accommodation/accommodation-listings'
-import { accommodationListings } from './listing-data'
-import { getWeeklyCurrency, type PropertyFilters } from './property-filters'
+import type { PropertyFilters } from './property-filters'
 
 export const metadata: Metadata = {
   title: 'Student Properties | HearthAway',
@@ -30,17 +29,8 @@ export default async function AccommodationPage({
   const city = catalogueSearchParam(params.city)
   const query = catalogueSearchParam(params.query)?.trim().slice(0, 100)
   const page = catalogueSearchParam(params.page)
-  const currency = getWeeklyCurrency(catalogueSearchParam(params.currency))
-  const max = catalogueSearchParam(params.maxWeekly)
   const sort = catalogueSearchParam(params.sort)
-  const databaseEnabled = catalogueDatabaseEnabled()
-  const filters: PropertyFilters = databaseEnabled ? {} : {
-    currency,
-    maxWeekly: currency && max && /^\d{1,7}$/.test(max) && Number(max) > 0 ? Number(max) : undefined,
-    roomType: catalogueSearchParam(params.roomType)?.trim().slice(0, 80),
-    sort: currency && (sort === 'price-asc' || sort === 'price-desc') ? sort : undefined,
-  }
-
+  const filters: PropertyFilters = {}
 
   if (provider === 'neonhomes' || provider === 'neon-homes' || provider === 'neonwood' || provider === 'tannhaus') {
     const params = new URLSearchParams({ provider: 'neon-wood' })
@@ -50,54 +40,24 @@ export default async function AccommodationPage({
     permanentRedirect(`/accommodation?${params.toString()}`)
   }
 
-  const visibleListings = provider === 'neon-wood'
-    ? accommodationListings.filter((listing) => listing.provider === 'neonwood')
-    : provider === 'stacey' || provider === 'vita-student' || provider === 'iglu' || provider === 'study-inn'
-      ? accommodationListings.filter((listing) => listing.provider === provider)
-      : accommodationListings
-
-  const cities = [...new Set(visibleListings.map((listing) => listing.city))].sort()
+  const cities = await catalogueCities(provider === 'neon-wood' ? 'neonwood' : provider)
   const requestedCity = city?.trim().slice(0, 120)
   const initialCity = cities.find((item) => item.toLowerCase() === requestedCity?.toLowerCase()) ?? (requestedCity || 'all')
   const initialQuery = query ?? ''
-  const databasePage = databaseEnabled ? await cataloguePropertyPage({
-    provider: provider === 'neon-wood' ? 'neonwood' : ['stacey','vita-student','iglu','study-inn'].find(value => value === provider),
-    city: initialCity === 'all' ? undefined : initialCity, query: initialQuery, page,
-  }) : undefined
+  const databasePage = await cataloguePropertyPage({
+    provider: provider === 'neon-wood' ? 'neonwood' : ['stacey','vita-student','iglu','study-inn','scraye'].find(value => value === provider),
+    city: initialCity === 'all' ? undefined : initialCity, query: initialQuery, page, sort,
+  })
   const pageUrl = (target: number) => {
     const pagination = new URLSearchParams({ page: String(target) })
     if (provider) pagination.set('provider', provider)
     if (initialCity !== 'all') pagination.set('city', initialCity)
     if (initialQuery) pagination.set('query', initialQuery)
+    if (sort) pagination.set('sort', sort)
     for (const [key, value] of Object.entries(filters)) if (value) pagination.set(key, String(value))
     return `/accommodation?${pagination}`
   }
-  const publicListings = databasePage?.listings ?? visibleListings.map((listing) => {
-    const publicListing = {
-      ...listing,
-      roomTypes: listing.roomTypes.map((room) => {
-        const publicRoom = { ...room } as Record<string, unknown>
-        delete publicRoom.priceSourceUrl
-        delete publicRoom.pricingBasis
-        delete publicRoom.sourceUrl
-        delete publicRoom.academicYear
-        delete publicRoom.pricingOptions
-        delete publicRoom.status
-        delete publicRoom.available
-        return publicRoom as unknown as typeof room
-      }),
-      buildings: listing.buildings.map((building) => ({
-        ...building,
-        unitsAvailable: null,
-      })),
-    } as Record<string, unknown>
-    delete publicListing.propertyPriceSourceUrl
-    delete publicListing.propertyPricingBasis
-    delete publicListing.sourceUrl
-    delete publicListing.photoSourceUrl
-    delete publicListing.dataNotes
-    return publicListing as unknown as typeof listing
-  })
+  const publicListings = databasePage.listings
 
   return (
     <>
@@ -124,6 +84,12 @@ export default async function AccommodationPage({
           className="bg-[#F7F6F3] px-6 py-12 lg:px-8 lg:py-16"
         >
           <div className="mx-auto max-w-7xl">
+            <form method="get" className="mb-4 flex items-center gap-3">
+              {provider && <input type="hidden" name="provider" value={provider} />}
+              {initialCity !== 'all' && <input type="hidden" name="city" value={initialCity} />}
+              {initialQuery && <input type="hidden" name="query" value={initialQuery} />}
+              <label htmlFor="property-sort">Sort properties</label><select id="property-sort" name="sort" defaultValue={sort ?? ''} className="rounded-lg border p-2"><option value="">Default</option><option value="price-asc">Weekly price: low to high</option><option value="price-desc">Weekly price: high to low</option></select><button className="font-semibold text-[#00319D]">Apply</button>
+            </form>
             <AccommodationListings
               key={JSON.stringify([provider, initialCity, initialQuery, filters])}
               cities={cities}
@@ -136,7 +102,7 @@ export default async function AccommodationPage({
               initialCity={initialCity}
               initialQuery={initialQuery}
               filters={filters}
-              advancedFiltersEnabled={!databaseEnabled}
+              advancedFiltersEnabled={false}
               provider={provider}
             />
 

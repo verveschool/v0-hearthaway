@@ -1,8 +1,5 @@
 import { cardCover } from '../card-cover'
-import { notFound } from 'next/navigation'
-import { scrayePreviewEnabled } from '@/lib/scraye-preview'
-import { pilotRooms } from '../scraye-preview/records'
-import { catalogueDatabaseEnabled, cataloguePageSize, catalogueRoomPage, catalogueSearchParam, type CatalogueSearchParams } from '../catalogue-server'
+import { catalogueCities, cataloguePageSize, catalogueRoomPage, catalogueSearchParam, type CatalogueSearchParams } from '../catalogue-server'
 
 import CardGallery from '@/components/accommodation/card-gallery'
 import type { Metadata } from 'next'
@@ -11,8 +8,6 @@ import Navigation from '@/components/navigation'
 import PageBanner from '@/components/page-banner'
 import Footer from '@/components/footer'
 import {
-  accommodationCities,
-  accommodationRoomListings,
   getAccommodationProviderName,
 } from '@/app/accommodation/listing-data'
 import { getRoomPriceDisplay, PRICE_AVAILABILITY_NOTICE } from '@/app/accommodation/presentation'
@@ -30,31 +25,18 @@ type RoomsPageProps = {
 export default async function RoomsPage({ searchParams }: RoomsPageProps) {
   const params = await searchParams
   const scraye = catalogueSearchParam(params.provider) === 'scraye'
-  if (scraye && !scrayePreviewEnabled) notFound()
   const city = catalogueSearchParam(params.city) ?? ''
   const query = catalogueSearchParam(params.query)?.trim().slice(0, 100) ?? ''
   const page = catalogueSearchParam(params.page) ?? '1'
+  const sort = catalogueSearchParam(params.sort)
+  const accommodationCities = await catalogueCities(scraye ? 'scraye' : undefined)
 
   const normalizedQuery = query.toLocaleLowerCase()
   const requestedCity = city.trim().slice(0, 120)
   const selectedCity = accommodationCities.find((item) => item.toLowerCase() === requestedCity.toLowerCase()) ?? requestedCity
 
-  const result = !scraye && catalogueDatabaseEnabled() ? await catalogueRoomPage({ city: selectedCity, query: normalizedQuery, page }) : null
-  const rooms = result?.listings ?? (scraye ? pilotRooms() : accommodationRoomListings).filter(({ property, room }) => {
-    if (selectedCity && property.city !== selectedCity) return false
-    if (!normalizedQuery) return true
-
-    return [
-      room.name,
-      property.name,
-      property.city,
-      property.country ?? '',
-      property.provider,
-    ]
-      .join(' ')
-      .toLocaleLowerCase()
-      .includes(normalizedQuery)
-  })
+  const result = await catalogueRoomPage({ provider: scraye ? 'scraye' : undefined, city: selectedCity, query: normalizedQuery, page, sort })
+  const rooms = result.listings
 
   const pageCount = Math.max(1, Math.ceil((result?.total ?? rooms.length) / cataloguePageSize))
   const requestedPage = Number(page)
@@ -64,6 +46,7 @@ export default async function RoomsPage({ searchParams }: RoomsPageProps) {
     if (scraye) params.set('provider', 'scraye')
     if (selectedCity) params.set('city', selectedCity)
     if (query) params.set('query', query)
+    if (sort) params.set('sort', sort)
     if (target > 1) params.set('page', String(target))
     const suffix = params.toString()
     return `/accommodation/rooms${suffix ? `?${suffix}` : ''}`
@@ -119,6 +102,9 @@ export default async function RoomsPage({ searchParams }: RoomsPageProps) {
               </select>
             </label>
 
+            <label className="flex flex-col gap-2 text-sm font-semibold text-[#333333]">Sort by
+              <select name="sort" defaultValue={sort ?? ''} className="min-h-11 rounded-xl border border-[#D8D5CE] bg-white px-3"><option value="">Default</option><option value="price-asc">Weekly price: low to high</option><option value="price-desc">Weekly price: high to low</option></select>
+            </label>
             <div className="flex gap-2">
               <button
                 type="submit"
