@@ -43,7 +43,7 @@ if (process.argv.includes('--card-candidates')) {
   for (const property of accommodationListings) {
     addProperty(property, accommodationRoomListings.filter(entry => entry.property === property))
   }
-  if (process.env.VERCEL_ENV === 'preview' || process.env.NODE_ENV === 'development' || process.argv.includes('--preview')) {
+  if (process.env.NEXT_PUBLIC_SCRAYE_PREVIEW !== 'false') {
     const { buildPilotProperties } = require('../../app/accommodation/scraye-preview/projection.ts')
     for (const property of buildPilotProperties()) {
       addProperty(property, property.roomTypes.map(room => ({ slug: room.catalogueSlug, room })))
