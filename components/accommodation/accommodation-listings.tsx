@@ -60,7 +60,9 @@ export function PropertyCard({ listing, filters, compact = false }: {
         <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1.5 text-xs font-bold text-[#00319D] shadow-sm">
           {listing.city}
         </span>
+        {listing.imageDisclaimer ? <span className="absolute right-4 top-4 rounded-full bg-white/95 px-3 py-1.5 text-xs font-bold text-[#6B4B00] shadow-sm">Illustrative photos</span> : null}
       </div>
+      {listing.imageDisclaimer ? <p className="bg-[#FFF9E8] px-4 py-2 text-xs leading-relaxed text-[#6B4B00]">{listing.imageDisclaimer}</p> : null}
 
       <div className="flex flex-1 flex-col p-5 sm:p-6">
         <div>

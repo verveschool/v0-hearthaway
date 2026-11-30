@@ -36,6 +36,7 @@ export type AccommodationRoomRecord = {
   image: string | null
   images: string[]
   imageLabels?: Record<string, string>
+  imageDisclaimer?: string | null
   priceFrom: number | null
   pricePerNight: number | null
   priceLabel: string | null
@@ -102,6 +103,7 @@ export type AccommodationListingRecord = {
   photoSourceUrl: string | null
   gallery: string[]
   galleryLabels?: Record<string, string>
+  imageDisclaimer?: string | null
   highlights?: string[]
   facilities?: string[]
   transportConnections?: string[]

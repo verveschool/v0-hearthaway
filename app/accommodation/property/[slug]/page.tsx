@@ -262,6 +262,7 @@ export default async function PropertyDetailPage({
               </p>
             </div>
           )}
+          {property.imageDisclaimer ? <p className="rounded-xl bg-[#FFF9E8] px-4 py-3 text-sm leading-relaxed text-[#6B4B00]">{property.imageDisclaimer}</p> : null}
 
           {/* Property content and sticky sidebar */}
           <div className="grid gap-6 lg:grid-cols-[minmax(0,1.6fr)_minmax(280px,0.7fr)]">

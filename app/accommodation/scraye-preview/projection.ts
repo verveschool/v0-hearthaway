@@ -164,7 +164,7 @@ export function capturedProperties(): AccommodationListingRecord[] {
   return captured.map(item => {
     const slug = 'scraye-review-' + item.id
     const buildingPhotos = item.images.filter(photo => photo.alt === 'Building')
-    const roomPhotos = item.illustrative ? [] : item.images.filter(photo => photo.alt !== 'Building' && photo.alt !== 'Floor Plan')
+    const roomPhotos = item.images.filter(photo => photo.alt !== 'Building' && photo.alt !== 'Floor Plan')
     const floorplans = item.illustrative ? [] : item.images.filter(photo => photo.alt === 'Floor Plan')
     const gallery = [...new Set(buildingPhotos.map(photo => photo.url))]
     const images = [...new Set(roomPhotos.map(photo => photo.url))]
@@ -181,6 +181,7 @@ export function capturedProperties(): AccommodationListingRecord[] {
       image: images[0] ?? null,
       images,
       imageLabels: Object.fromEntries(roomPhotos.map(photo => [photo.url, photo.alt])),
+      imageDisclaimer: item.illustrative ? 'Illustrative photographs: these images show a similar property and may not depict the exact unit advertised.' : null,
       floorplans: floorplans.map(photo => ({ image: photo.url, label: 'Floor plan' })),
       priceFrom: weekly,
       pricePerNight: null,
@@ -196,6 +197,7 @@ export function capturedProperties(): AccommodationListingRecord[] {
       city: item.city, country: 'United Kingdom', name: item.name,
       address: item.address, description: item.description, buildings: [],
       coverImage: gallery[0] ?? images[0] ?? null, gallery,
+      imageDisclaimer: item.illustrative ? 'Illustrative photographs: these images show a similar property and may not depict the exact unit advertised.' : null,
       galleryLabels: Object.fromEntries(buildingPhotos.map(photo => [photo.url, photo.alt])),
       photoSourceUrl: null, amenities: [], inclusions: [], roomFeatures: [], contractTerms: [],
       depositNote: null, distance: null, universities: [], roomTypes: [room],
