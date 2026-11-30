@@ -101,6 +101,7 @@ export async function cataloguePropertyPage({ provider, city, query, page, sort 
   const client = catalogueClient()
   const filtered = (head = false) => {
     let request = client.from(properties).select(propertyColumns, { count: 'exact', head })
+      .or('payload->>inventoryKind.is.null,payload->>inventoryKind.eq.whole-home')
     if (provider) request = request.eq('provider', provider)
     if (city) request = request.eq('city', city)
     if (query) request = request.like('search_text', contains(query))
@@ -121,6 +122,7 @@ export async function catalogueRoomPage({ provider, city, query, page, sort }: F
   const filtered = (head = false) => {
     let request = client.from(rooms)
       .select('id,slug,payload,ha_catalogue_properties!inner(id,payload,city)', { count: 'exact', head })
+      .or('payload->>inventoryKind.is.null,payload->>inventoryKind.eq.room')
     if (provider) request = request.eq('ha_catalogue_properties.provider', provider)
     if (city) request = request.eq('ha_catalogue_properties.city', city)
     if (query) request = request.like('search_text', contains(query))
@@ -142,11 +144,11 @@ export async function catalogueRoomPage({ provider, city, query, page, sort }: F
   return { current, total: count ?? 0, listings }
 }
 
-export async function catalogueCities(provider?: string) {
+export async function catalogueCities(provider?: string, kind: 'room' | 'whole-home' = 'whole-home') {
   const client = catalogueClient()
   const result = new Set<string>()
   for (let start = 0; ; start += 500) {
-    let request = client.from(properties).select('city').order('id').range(start, start + 499)
+    let request = client.from(properties).select('city').or(`payload->>inventoryKind.is.null,payload->>inventoryKind.eq.${kind}`).order('id').range(start, start + 499)
     if (provider) request = request.eq('provider', provider)
     const { data, error } = await request
     if (error) throw error

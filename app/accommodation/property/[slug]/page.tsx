@@ -185,9 +185,10 @@ export default async function PropertyDetailPage({
     ]),
   ]
 
+  const wholeHome = property.inventoryKind === 'whole-home'
   const pageLinks = [
     ['overview', 'Property overview'],
-    ['rooms', 'Room types and pricing'],
+    ['rooms', wholeHome ? 'Homes and pricing' : 'Room types and pricing'],
     ...(property.amenities.length || property.inclusions.length || property.contractTerms.length
       ? [['amenities', 'Amenities and inclusions']]
       : []),
@@ -205,7 +206,7 @@ export default async function PropertyDetailPage({
         <PageBanner
           title={property.name}
           action={property.roomTypes.length
-            ? { label: 'See room types and prices', href: '#rooms' }
+            ? { label: wholeHome ? 'See homes and prices' : 'See room types and prices', href: '#rooms' }
             : { label: 'See the location', href: '#location' }}
         />
         <div className="mx-auto flex max-w-7xl flex-col gap-6 px-5 py-8 sm:px-6 lg:px-8 lg:py-12">
@@ -326,7 +327,7 @@ export default async function PropertyDetailPage({
               </Section>
 
               {/* Room types and pricing */}
-              <Section id="rooms" title="Room types and pricing">
+              <Section id="rooms" title={wholeHome ? "Homes and pricing" : "Room types and pricing"}>
                 {property.roomTypes.length ? (
                   <>
                     <div className="mt-5 grid gap-4 md:grid-cols-2">
@@ -344,7 +345,7 @@ export default async function PropertyDetailPage({
                             </div>
                           ) : (
                             <div className="flex aspect-[16/10] items-center justify-center bg-[#F7F6F3] px-4 text-center text-sm text-[#6B6860]">
-                              Room photos coming soon
+                              {wholeHome ? "Home photos coming soon" : "Room photos coming soon"}
                             </div>
                           )}
 
@@ -357,7 +358,7 @@ export default async function PropertyDetailPage({
                               href={`/accommodation/rooms/${slug}`}
                               className="mt-1 inline-flex text-sm font-semibold text-[#00319D] underline-offset-4 hover:underline"
                             >
-                              View room details
+                              {wholeHome ? "View home details" : "View room details"}
                             </Link>
 
                             <div className="mt-4 grid grid-cols-2 gap-3">

@@ -28,8 +28,8 @@ export async function generateMetadata({ params }: RoomPageProps): Promise<Metad
   const title = `${entry.room.name} at ${entry.property.name} | HearthAway`
   return {
     title,
-    description: `Explore the ${entry.room.name} room type at ${entry.property.name} in ${entry.property.city}. Review source-provided details and ask HearthAway for current terms.`,
-    ...(entry.room.image ? { openGraph: { images: [{ url: entry.room.image, alt: `${entry.room.name} room at ${entry.property.name}` }] } } : {}),
+    description: `Explore ${entry.room.name} at ${entry.property.name} in ${entry.property.city}. Review source-provided details and ask HearthAway for current terms.`,
+    ...(entry.room.image ? { openGraph: { images: [{ url: entry.room.image, alt: `${entry.room.name} at ${entry.property.name}` }] } } : {}),
   }
 }
 
@@ -38,6 +38,7 @@ export default async function RoomDetailPage({ params }: RoomPageProps) {
   const entry = await resolveRoom(slug)
   if (!entry) notFound()
   const { property, room } = entry
+  const wholeHome = room.inventoryKind === 'whole-home'
   const featureGroups: Array<{ label: string; values?: string[] }> = [
     { label: 'Bedroom', values: room.bedroomFeatures },
     { label: 'Bathroom', values: room.bathroomFeatures },
@@ -60,7 +61,7 @@ export default async function RoomDetailPage({ params }: RoomPageProps) {
           action={{ label: 'See the property', href: `/accommodation/property/${property.slug}` }}
         />
         <div className="mx-auto max-w-7xl px-5 pt-8 sm:px-8">
-          <Link href={preview ? '/accommodation/rooms?provider=scraye' : '/accommodation/rooms'} className="inline-flex items-center gap-2 text-sm font-bold text-[#00319D] underline-offset-4 hover:underline">All room types</Link>
+          <Link href={wholeHome ? '/accommodation?provider=scraye' : preview ? '/accommodation/rooms?provider=scraye' : '/accommodation/rooms'} className="inline-flex items-center gap-2 text-sm font-bold text-[#00319D] underline-offset-4 hover:underline">{wholeHome ? 'All properties' : 'All room types'}</Link>
           <div className="mt-5 grid gap-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(320px,0.7fr)]">
             <section className="overflow-hidden rounded-3xl border border-[#E8E6E1] bg-white">
               {hero ? <CatalogueImage src={hero} alt={room.imageLabels?.[hero] ?? property.name} className="aspect-[16/9] w-full bg-[#F1F0EC] object-cover" fetchPriority="high" decoding="async" /> : <div aria-hidden="true" className="aspect-[16/9] bg-[#F1F0EC]" />}
@@ -85,16 +86,16 @@ export default async function RoomDetailPage({ params }: RoomPageProps) {
             </section>
 
             <aside className="h-fit rounded-3xl border border-[#E8E6E1] bg-white p-6 sm:p-8 lg:sticky lg:top-28">
-              <h2 className="font-heading text-lg font-extrabold text-[#1A1A1A]">Room information</h2>
+              <h2 className="font-heading text-lg font-extrabold text-[#1A1A1A]">{wholeHome ? 'Home information' : 'Room information'}</h2>
               <RoomTerms room={room} />
               <div className="mt-5">
                 {property.amenities.length ? <div className="mt-7 border-t border-[#E8E6E1] pt-6"><h2 className="font-heading text-xl font-extrabold text-[#1A1A1A]">Property facilities</h2><ul className="mt-3 grid gap-2 sm:grid-cols-2">{property.amenities.map((amenity) => <li key={amenity} className="flex items-start gap-2 text-sm text-[#4C4A45]"><span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-[#FCC20A]" />{amenity}</li>)}</ul></div> : null}
                 {property.contractTerms.length ? <div className="mt-7 border-t border-[#E8E6E1] pt-6"><h2 className="font-heading text-xl font-extrabold text-[#1A1A1A]">Property terms and practical details</h2><ul className="mt-3 grid gap-2">{property.contractTerms.map((term) => <li key={term} className="flex items-start gap-2 text-sm text-[#4C4A45]"><span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-[#C9783E]" />{term}</li>)}</ul></div> : null}
-                {!featureGroups.length && !room.features?.length && !room.description ? <p className="mt-4 text-sm text-[#6B6860]">Ask an advisor to confirm the layout and features of this room.</p> : null}
-                {featureGroups.length || room.features?.length ? <div className="mt-7 border-t border-[#E8E6E1] pt-6"><h2 className="font-heading text-xl font-extrabold text-[#1A1A1A]">Room features</h2>{featureGroups.length ? <div className="mt-4 grid gap-5 sm:grid-cols-2">{featureGroups.map((group) => <div key={group.label}><h3 className="text-sm font-bold text-[#1A1A1A]">{group.label}</h3><ul className="mt-2 space-y-2">{group.values?.map((feature) => <li key={feature} className="flex items-start gap-2 text-sm text-[#4C4A45]"><span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-[#C9783E]" />{feature}</li>)}</ul></div>)}</div> : <ul className="mt-3 grid gap-2 sm:grid-cols-2">{room.features?.map((feature) => <li key={feature} className="flex items-start gap-2 text-sm text-[#4C4A45]"><span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-[#C9783E]" />{feature}</li>)}</ul>}</div> : null}
+                {!featureGroups.length && !room.features?.length && !room.description ? <p className="mt-4 text-sm text-[#6B6860]">Ask an advisor to confirm the layout and features of this {wholeHome ? 'home' : 'room'}.</p> : null}
+                {featureGroups.length || room.features?.length ? <div className="mt-7 border-t border-[#E8E6E1] pt-6"><h2 className="font-heading text-xl font-extrabold text-[#1A1A1A]">{wholeHome ? 'Home features' : 'Room features'}</h2>{featureGroups.length ? <div className="mt-4 grid gap-5 sm:grid-cols-2">{featureGroups.map((group) => <div key={group.label}><h3 className="text-sm font-bold text-[#1A1A1A]">{group.label}</h3><ul className="mt-2 space-y-2">{group.values?.map((feature) => <li key={feature} className="flex items-start gap-2 text-sm text-[#4C4A45]"><span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-[#C9783E]" />{feature}</li>)}</ul></div>)}</div> : <ul className="mt-3 grid gap-2 sm:grid-cols-2">{room.features?.map((feature) => <li key={feature} className="flex items-start gap-2 text-sm text-[#4C4A45]"><span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-[#C9783E]" />{feature}</li>)}</ul>}</div> : null}
               </div>
               {!preview && <div className="mt-5"><SaveRoomButton roomSlug={slug} isAuthenticated={Boolean(user)} /></div>}
-              <Link href={`/get-matched?room=${encodeURIComponent(slug)}#matching-form`} className="mt-6 inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-[#00319D] px-5 py-3 text-sm font-bold text-white hover:bg-[#00277D]">Ask HearthAway about this room</Link>
+              <Link href={`/get-matched?room=${encodeURIComponent(slug)}#matching-form`} className="mt-6 inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-[#00319D] px-5 py-3 text-sm font-bold text-white hover:bg-[#00277D]">Ask HearthAway about this {wholeHome ? 'home' : 'room'}</Link>
             </aside>
           </div>
         </div>
