@@ -76,4 +76,28 @@ where p.provider='scraye' and p.payload->>'sourceId'=c.source_id and c.capture->
 -- Recompute the parent price after updating the linked units.
 update public.ha_catalogue_properties p set card_payload=coalesce(p.card_payload,'{}'::jsonb) || jsonb_build_object('propertyPriceFrom',v.weekly)
 from (select r.property_id,min(r.weekly_gbp) weekly from public.ha_catalogue_rooms r join catalogue.properties cp on cp.id=r.property_id where cp.provider='scraye' and (cp.source_key like 'building:%' or cp.slug in ('scraye-review-6ab69de5c949357d57baca16','scraye-review-6ad5c31b57e1436a91c5ab56','scraye-review-6af4aec2b9b4244b9278279b')) group by r.property_id) v where p.id=v.property_id;
+-- The source text also identifies other-unit or master photographs beyond the illustrative flag.
+create temp table if not exists scraye_photo_notices on commit drop as
+select r.value->>'sourceId' source_id,r.value->'sourceCapture' capture
+from catalogue_staging.source_snapshots s
+cross join lateral jsonb_array_elements(s.snapshot->'properties') p
+cross join lateral jsonb_array_elements(p.value->'roomTypes') r
+where s.source_commit like 'scraye-full-v1:%'
+ and (coalesce(r.value->'sourceCapture'->>'description','') ~* '(photos used are of a different flat|photos used are the master images)' or r.value->'sourceCapture'->>'disclaimer' is not null);
+update public.ha_catalogue_rooms r set payload=r.payload || jsonb_build_object('imageDisclaimer',
+ 'Illustrative photographs: these images show a similar property and may not depict the exact unit advertised.')
+from scraye_photo_notices n join catalogue.rooms cr on cr.source_key=n.source_id
+join catalogue.properties cp on cp.id=cr.property_id and cp.provider='scraye' where r.id=cr.id;
+-- The Unity Street pilot withheld all its photos; the provider labels them illustrative.
+update public.ha_catalogue_rooms r set payload=r.payload || jsonb_build_object(
+ 'image',photos.images->0,'images',photos.images,'imageLabels',photos.labels,'cardCoverUrl',photos.images->0)
+from scraye_photo_notices n
+cross join lateral (select coalesce(jsonb_agg(x.value->'url' order by x.ordinality),'[]'::jsonb) images,
+ coalesce(jsonb_object_agg(x.value->>'url',x.value->>'alt'),'{}'::jsonb) labels
+ from jsonb_array_elements(n.capture->'images') with ordinality x where x.value->>'alt' not in ('Building','Floor Plan')) photos
+where r.payload->>'sourceId'=n.source_id and n.capture->>'disclaimer' is not null
+ and exists(select from public.ha_catalogue_properties p where p.id=r.property_id and p.provider='scraye');
+update public.ha_catalogue_properties p set payload=p.payload || jsonb_build_object('imageDisclaimer',
+ 'Illustrative photographs: these images show a similar property and may not depict the exact unit advertised.')
+from scraye_photo_notices n where p.provider='scraye' and p.payload->>'sourceId'=n.source_id;
 commit;
