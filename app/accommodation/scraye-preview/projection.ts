@@ -1,6 +1,7 @@
 import type { AccommodationListingRecord, AccommodationRoomRecord, PartnerRent } from '../listing-data'
 import { sourceRentDisplay } from '../presentation'
 import snapshot from './listings.json'
+import captured from './captured.json'
 
 // Preferred hero photographs from the pilot review. Gallery order follows the source.
 const reviewedCovers: Record<string, string> = {
@@ -155,5 +156,45 @@ export function buildPilotProperties(): AccommodationListingRecord[] {
       amenities: building.facilities ?? [], roomFeatures: [], contractTerms: [],
       depositNote: null, distance: null, universities: [], roomTypes,
     }]
+  })
+}
+
+
+export function capturedProperties(): AccommodationListingRecord[] {
+  return captured.map(item => {
+    const slug = 'scraye-review-' + item.id
+    const buildingPhotos = item.images.filter(photo => photo.alt === 'Building')
+    const roomPhotos = item.illustrative ? [] : item.images.filter(photo => photo.alt !== 'Building' && photo.alt !== 'Floor Plan')
+    const floorplans = item.illustrative ? [] : item.images.filter(photo => photo.alt === 'Floor Plan')
+    const gallery = [...new Set(buildingPhotos.map(photo => photo.url))]
+    const images = [...new Set(roomPhotos.map(photo => photo.url))]
+    const weekly = Math.round(item.monthly * 12 / 52 / 10) * 10
+    const name = item.name.split(' on ')[0]
+    const room: AccommodationRoomRecord = {
+      catalogueSlug: slug + '-unit',
+      sourceId: item.id,
+      name,
+      image: images[0] ?? null,
+      images,
+      imageLabels: Object.fromEntries(roomPhotos.map(photo => [photo.url, photo.alt])),
+      floorplans: floorplans.map(photo => ({ image: photo.url, label: 'Floor plan' })),
+      priceFrom: weekly,
+      pricePerNight: null,
+      priceLabel: '£' + weekly.toLocaleString('en-GB') + '/week',
+      available: null,
+      status: null,
+      minimumOccupancy: null,
+      maximumOccupancy: null,
+      academicYear: null,
+    }
+    return {
+      provider: 'scraye', sourceId: item.id, slug, key: slug,
+      city: item.city, country: 'United Kingdom', name: item.name,
+      address: item.address, description: item.description, buildings: [],
+      coverImage: gallery[0] ?? images[0] ?? null, gallery,
+      galleryLabels: Object.fromEntries(buildingPhotos.map(photo => [photo.url, photo.alt])),
+      photoSourceUrl: null, amenities: [], roomFeatures: [], contractTerms: [],
+      depositNote: null, distance: null, universities: [], roomTypes: [room],
+    }
   })
 }
