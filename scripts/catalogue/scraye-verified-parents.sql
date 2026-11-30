@@ -23,10 +23,15 @@ insert into public.ha_catalogue_properties(id,slug,provider,city,country,sort_or
 select p.property_id,p.slug,'scraye',p.city,'United Kingdom',2000000+row_number() over(order by p.source_key)::int,
  lower(concat_ws(' ',p.name,p.city,p.address)),jsonb_build_object(
  'provider','scraye','key',p.slug,'slug',p.slug,'city',p.city,'country','United Kingdom','name',p.name,'address',p.address,
- 'description',null,'coverImage',null,'gallery','[]'::jsonb,'buildings','[]'::jsonb,'amenities','[]'::jsonb,
+ 'description',null,'coverImage',photo.cover,'cardCoverUrl',photo.cover,'gallery',coalesce(photo.gallery,'[]'::jsonb),'galleryLabels',coalesce(photo.labels,'{}'::jsonb),'imageDisclaimer',photo.disclaimer,'buildings','[]'::jsonb,'amenities','[]'::jsonb,
  'inclusions','[]'::jsonb,'roomFeatures','[]'::jsonb,'contractTerms','[]'::jsonb,'depositNote',null,'distance',null,'universities','[]'::jsonb),
  jsonb_build_object('propertyPriceFrom',(select min(r.weekly_gbp) from catalogue.scraye_offers o join public.ha_catalogue_rooms r on r.id=o.room_id where o.building_id=p.evidence_id))
-from verified_parent_map p where p.source_key not in ('olympic-way-pilot','unity-street-pilot','goldwynn-quay') and p.source_key not like 'singleton-%'
+from verified_parent_map p
+left join lateral (select coalesce(nullif(old.payload->'gallery'->0,'null'::jsonb),nullif(r.payload->'image','null'::jsonb)) cover,old.payload->'gallery' gallery,old.payload->'galleryLabels' labels,coalesce(old.payload->'imageDisclaimer',r.payload->'imageDisclaimer') disclaimer
+ from catalogue.scraye_offers o join public.ha_catalogue_rooms r on r.id=o.room_id join public.ha_catalogue_properties old on old.id=r.property_id
+ where o.building_id=p.evidence_id and coalesce(nullif(old.payload->'gallery'->0,'null'::jsonb),nullif(r.payload->'image','null'::jsonb)) is not null
+ order by (coalesce(old.payload->>'imageDisclaimer',r.payload->>'imageDisclaimer') is not null),r.sort_order limit 1) photo on true
+where p.source_key not in ('olympic-way-pilot','unity-street-pilot','goldwynn-quay') and p.source_key not like 'singleton-%'
 on conflict(id) do nothing;
 create temp table verified_unit_map on commit drop as
 select o.room_id,p.property_id,p.slug,row_number() over(partition by p.property_id order by r.sort_order)::int ordinal
