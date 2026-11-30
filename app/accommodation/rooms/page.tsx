@@ -1,9 +1,10 @@
+import { cardCover } from '../card-cover'
 import { notFound } from 'next/navigation'
 import { scrayePreviewEnabled } from '@/lib/scraye-preview'
 import { pilotRooms } from '../scraye-preview/records'
 import { catalogueDatabaseEnabled, cataloguePageSize, catalogueRoomPage, catalogueSearchParam, type CatalogueSearchParams } from '../catalogue-server'
 
-import CatalogueImage from '@/components/accommodation/catalogue-image'
+import CardGallery from '@/components/accommodation/card-gallery'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Navigation from '@/components/navigation'
@@ -150,16 +151,12 @@ export default async function RoomsPage({ searchParams }: RoomsPageProps) {
                     href={`/accommodation/rooms/${slug}`}
                     className="group block h-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#00319D]"
                   >
-                    {(room.image || property.coverImage) && !(scraye && property.mediaDisclaimer) ? (
-                      <CatalogueImage
-                        card
-                        src={room.image ?? property.coverImage ?? ''}
-                        sizes="(min-width: 1280px) 392px, (min-width: 640px) calc((100vw - 84px) / 2), calc(100vw - 40px)"
-                        alt={property.mediaDisclaimer ?? (room.image ? room.imageLabels?.[room.image] ?? `${room.name} room at ${property.name}` : `${room.name} room at ${property.name}`)}
-                        className="aspect-[4/3] w-full bg-[#F1F0EC] object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-                        loading="lazy"
-                        decoding="async"
-                      />
+                    {cardCover(slug, room.cardCoverUrl) ? (
+                      <div className="aspect-[4/3] overflow-hidden">
+                        <CardGallery cover={cardCover(slug, room.cardCoverUrl)!} gallery={room.images}
+                          name={property.name} labels={room.imageLabels}
+                          sizes="(min-width: 1280px) 392px, (min-width: 640px) 50vw, 100vw" />
+                      </div>
                     ) : (
                       <div
                         aria-hidden="true"
@@ -167,7 +164,6 @@ export default async function RoomsPage({ searchParams }: RoomsPageProps) {
                       />
                     )}
 
-                    {!scraye && property.mediaDisclaimer ? <p className="px-5 pt-3 text-sm">{property.mediaDisclaimer}</p> : null}
                     <div className="p-5">
                       <div className="flex items-center justify-between gap-3">
                         <span className="rounded-full bg-[#F7F6F3] px-3 py-1 text-[11px] font-bold tracking-wide text-[#00319D]">

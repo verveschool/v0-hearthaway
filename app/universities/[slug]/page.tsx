@@ -1,3 +1,5 @@
+import { cardCover } from '@/app/accommodation/card-cover'
+import { catalogueDatabaseEnabled, cataloguePropertyPage } from '@/app/accommodation/catalogue-server'
 import type { Metadata } from 'next'
 import Navigation from '@/components/navigation'
 import PageBanner from '@/components/page-banner'
@@ -90,12 +92,13 @@ export default async function UniversityPage({ params }: UniversityPageProps) {
   const relatedUniversities = universities.filter(
     (u) => u.city === university.city && u.slug !== university.slug,
   )
-  const universityProperties = accommodationListings
-    .filter((property) => property.city.toLowerCase() === university.city.toLowerCase())
+  const universityProperties = (catalogueDatabaseEnabled()
+    ? (await cataloguePropertyPage({ city: university.city })).listings
+    : accommodationListings.filter(property => property.city.toLowerCase() === university.city.toLowerCase()).slice(0, 12))
     .map((property) => ({
       ...property,
       primaryListingSlug: property.slug,
-      image: property.coverImage ?? property.roomTypes.find((room) => room.image)?.image ?? '',
+      image: cardCover(property.slug, property.cardCoverUrl) ?? '',
       roomTypes: property.roomTypes.map((room) => room.name),
     }))
 

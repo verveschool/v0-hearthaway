@@ -80,8 +80,8 @@ function imageLabel(asset: StudyInnAsset, propertyName: string, roomName?: strin
   const name = asset.sourceFilename.toLocaleLowerCase()
   if (asset.assetType === 'floorplan') {
     return roomName
-      ? `Illustrative 3D floorplan for ${roomName} at ${propertyName}`
-      : `Illustrative Study Inn floorplan for ${propertyName}`
+      ? `3D floorplan for ${roomName} at ${propertyName}`
+      : `Study Inn floorplan for ${propertyName}`
   }
   if (name.includes('shared-kitchen') || name.includes('luxe-lounge')) {
     return `Shared kitchen and lounge at ${propertyName}`
@@ -155,8 +155,8 @@ function getRoomPlans(property: PropertySeed, room: RoomSeed, roomUrl: string): 
   return selected.map((asset) => ({
     asset,
     label: asset.sourceFilename.toLocaleLowerCase().includes('shared-kitchen')
-      ? 'Shared Luxe Lounge kitchen floorplan (illustrative)'
-      : `${room.name} 3D floorplan (illustrative)`,
+      ? 'Shared Luxe Lounge kitchen floorplan'
+      : `${room.name} 3D floorplan`,
   }))
 }
 
@@ -277,8 +277,8 @@ function roomDescription(property: PropertySeed, room: RoomSeed): string {
       : `A ${room.name.replace('Serviced En Suite — ', '').toLocaleLowerCase()} serviced en-suite room at Marlborough House. The University of Bristol describes private en-suite rooms in shared flats of up to eight rooms. Exact room dimensions are not published in the room guide.`
   }
   return room.format === 'studio'
-    ? `${room.name} is a self-contained student studio at ${property.name}, with a private en-suite bathroom and fitted kitchenette. The source says room sizes and layouts may vary; published photos and 3D plans are illustrative.`
-    : `${room.name} is a private en-suite bedroom in a serviced apartment at ${property.name}${property.apartmentRoomRange ? `, where apartments contain ${property.apartmentRoomRange} en-suite rooms` : ''}. Residents share the apartment's Luxe Lounge kitchen and living area. The source says room sizes and layouts may vary; published photos and 3D plans are illustrative.`
+    ? `${room.name} is a self-contained student studio at ${property.name}, with a private en-suite bathroom and fitted kitchenette. Room sizes and layouts vary.`
+    : `${room.name} is a private en-suite bedroom in a serviced apartment at ${property.name}${property.apartmentRoomRange ? `, where apartments contain ${property.apartmentRoomRange} en-suite rooms` : ''}. Residents share the apartment's Luxe Lounge kitchen and living area. Room sizes and layouts vary.`
 }
 
 function roomConfiguration(property: PropertySeed, room: RoomSeed): string {
@@ -410,7 +410,7 @@ function createRoom(property: PropertySeed, room: RoomSeed): AccommodationRoomRe
       : primaryAmount === null ? null : 'Published Study Inn or University of Bristol room rate, with source URL retained in this record.',
     floorplan: floorplans.find((plan) => !plan.label.toLocaleLowerCase().includes('shared'))?.image ?? floorplans[0]?.image ?? null,
     floorplans,
-    floorplanNote: floorplans.length ? 'Study Inn states that photographs and 3D plans are illustrative and that room dimensions and layouts may vary.' : null,
+    floorplanNote: floorplans.length ? 'Room dimensions and layouts vary.' : null,
     publishedAreaSqm: null,
     sourcePublishedBeds: room.sourcePublishedBeds ?? null,
     bedroomFeatures: featureFields.bedroomFeatures,
@@ -465,7 +465,7 @@ const propertySeeds: PropertySeed[] = [
     amenities: ['On-site gym', 'Wellness spa', 'Yoga studio', 'Movie lounge', 'Entertainment area', 'Pool table', 'Social spaces', 'Study rooms', '24/7 security and CCTV', 'Secure key-card entry'],
     inclusions: ['All utility bills', 'Superfast Wi-Fi', 'Regular housekeeping', 'Fresh towels and bed linen', 'Kitchen and bedding essentials', 'Regular social events'],
     contractTerms: ['44-week and 51-week agreements are advertised generally; room-specific 2026/27 prices were not visible for the categories at capture.', 'Semester 2 Gold Studio offer: 4 January–28 August 2027.'],
-    policies: ['No damage deposit or UK guarantor required, as stated by Study Inn.', 'All accommodation is non-smoking.', 'Study Inn states room dimensions and layouts may vary and published images and plans are illustrative.'],
+    policies: ['No damage deposit or UK guarantor required, as stated by Study Inn.', 'All accommodation is non-smoking.', 'Room dimensions and layouts vary.'],
     transportConnections: ['Walking access to the University of Exeter; official source contains inconsistent travel-time figures.'],
     landmarks: ['Exeter city centre'],
     locationInfo: ['Official Study Inn pages identify Walnut Gardens as an Exeter property. The offers page labels one 44-week Walnut Gardens offer as Nottingham; that offer is not mapped to this property because the city label conflicts.'],
@@ -624,13 +624,13 @@ const propertySeeds: PropertySeed[] = [
     slug: 'frederick-road', city: 'Birmingham', name: 'Frederick Road',
     propertyUrl: 'https://studyinn.com/student-accommodation/birmingham/frederick-road/',
     address: '9 Frederick Road, Edgbaston, Birmingham', postcode: 'B15 1JD',
-    description: 'Purpose-built student accommodation scheduled to open in September 2027, with en-suite serviced apartments and studios. Study Inn lists all-inclusive rates, a gym, zen garden, sauna pods, study rooms and an entertainment area. The building is under construction and published images are illustrative.',
+    description: 'Purpose-built student accommodation scheduled to open in September 2027, with en-suite serviced apartments and studios. Study Inn lists all-inclusive rates, a gym, zen garden, sauna pods, study rooms and an entertainment area. The building is under construction.',
     distance: 'Study Inn lists nearby access to University of Birmingham, Aston University and Birmingham City University South Campus; room pages give transport times for the University of Birmingham.',
     universities: ['University of Birmingham', 'Aston University', 'Birmingham City University, South Campus'],
     amenities: ['On-site gym', 'Zen garden with sauna pods, heated beds and showers', 'Entertainment area', 'Dedicated study rooms', 'Social events', 'Bike storage', '24/7 security and CCTV', 'Secure key-card entry'],
     inclusions: ['All utility bills', 'Superfast Wi-Fi', 'Regular housekeeping', 'Fresh towels and bed linen', 'Kitchen and bedding essentials', '24/7 on-site team'],
     contractTerms: ['Opening September 2027; 2027/28 prices are published by room category. No 2026/27 contract applies before opening.'],
-    policies: ['No damage deposit or UK guarantor required, as stated by Study Inn.', 'All images are illustrative while the property is under construction.', 'All accommodation is non-smoking.'],
+    policies: ['No damage deposit or UK guarantor required, as stated by Study Inn.', 'All accommodation is non-smoking.'],
     transportConnections: ['University of Birmingham: Study Inn lists bus and train access; Birmingham New Street and direct train connections are mentioned on the property page.'],
     landmarks: ['Birmingham New Street', 'Bullring'],
     locationInfo: ['The official property page states an opening date of September 2027.'],
@@ -648,13 +648,13 @@ const propertySeeds: PropertySeed[] = [
     slug: 'james-street', city: 'York', name: 'James Street',
     propertyUrl: 'https://studyinn.com/student-accommodation/york/james-street/',
     address: 'James Street, York', postcode: null,
-    description: 'A coming-soon Study Inn residence in central York. The official page describes planned private studios and en-suite apartments with social, wellbeing and study areas, but it does not publish room-category cards or prices. The building is under construction and images are illustrative.',
+    description: 'A coming-soon Study Inn residence in central York. The official page describes planned private studios and en-suite apartments with social, wellbeing and study areas, but it does not publish room-category cards or prices. The building is under construction.',
     distance: null,
     universities: ['University of York', 'York St John University'],
     amenities: ['Planned gym', 'Planned wellness spa', 'Planned entertainment area', 'Planned study areas', 'Planned social space'],
     inclusions: ['All-inclusive services are described generally; specific room inclusions are not yet published.'],
     contractTerms: [],
-    policies: ['Coming soon; the building is under construction.', 'Official photos and videos are illustrative.'],
+    policies: ['Coming soon; the building is under construction.'],
     transportConnections: ['The official page says the property will have access to York’s universities and city amenities; exact routes and travel times are not published.'],
     landmarks: ['York city centre'],
     locationInfo: ['The official page mentions private studios and en-suite apartments as broad formats but does not list individual room categories. No categories are counted until they are itemized.'],
@@ -672,7 +672,7 @@ function makeProperty(seed: PropertySeed): AccommodationListingRecord {
   const galleryLabels = Object.fromEntries(propertyGalleryAssets.map((asset) => [
     asset.localPath,
     seed.slug === 'james-street'
-      ? `Illustrative Study Inn facility or room visual for the James Street property, which is under construction`
+      ? `Study Inn design visual for the James Street property, which is under construction`
       : imageLabel(asset, seed.name),
   ]))
   const coverAsset = propertyGalleryAssets.find((asset) => /exterior|building|property/i.test(asset.sourceFilename)) ?? propertyGalleryAssets[0]

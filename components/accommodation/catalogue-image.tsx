@@ -10,6 +10,8 @@ const imageWidths = [384, 640, 828, 1200, 1920]
 /** Serve pre-sized local photos and resize Vita photos via their source CDN. */
 export default function CatalogueImage({ src, alt, sizes = '100vw', card = false, original = false, onError, ...props }: CatalogueImageProps) {
   const [failedSource, setFailedSource] = useState<string | null>(null)
+  const [broken, setBroken] = useState<string | null>(null)
+  if (broken === src) return <span role="img" aria-label="Photo unavailable" className={props.className} />
   const isVita = /^https:\/\/cdn\.brandfolder\.io\/2EZAWJN8\/as\/[^?#]+$/.test(src)
   const isLocalPhoto = !original && /^\/(?:accommodation|iglu|neonwood|stacey|studyinn|tannhaus)\/[^?#]+\.(?:jpe?g|png|webp)$/i.test(src)
   const optimize = (isVita || isLocalPhoto) && failedSource !== src
@@ -25,5 +27,5 @@ export default function CatalogueImage({ src, alt, sizes = '100vw', card = false
   return <img {...props} alt={alt} sizes={optimize && isVita ? sizes : undefined}
     src={optimize ? (isVita ? optimized(vitaCard ? 480 : 828) : localVariant) : fallback}
     srcSet={optimize && isVita ? widths.map((width) => `${optimized(width)} ${width}w`).join(', ') : undefined}
-    onError={(event) => { if (optimize) setFailedSource(src); onError?.(event) }} />
+    onError={(event) => { if (optimize) setFailedSource(src); else setBroken(src); onError?.(event) }} />
 }

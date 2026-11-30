@@ -15,7 +15,7 @@ export default function ScrayePreviewPage() {
   return <>
     <Navigation />
     <main className="min-h-screen bg-[#F7F6F3]">
-      <PageBanner title="Scraye properties" action={{ label: 'Back to properties', href: '/accommodation' }} />
+      <PageBanner title="Scraye" action={{ label: 'Back to properties', href: '/accommodation' }} />
       <div className="mx-auto max-w-7xl px-5 py-8 sm:px-6 lg:px-8">
         <Link href="/accommodation/rooms?provider=scraye" className="mb-6 inline-block font-bold text-[#00319D] underline">Browse Scraye rooms</Link>
         <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">

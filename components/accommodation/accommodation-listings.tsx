@@ -1,6 +1,7 @@
 'use client'
 
-import CatalogueImage from '@/components/accommodation/catalogue-image'
+import { cardCover } from '@/app/accommodation/card-cover'
+import CardGallery from './card-gallery'
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, Building2, MapPin, Search } from 'lucide-react'
@@ -24,13 +25,7 @@ export function PropertyCard({ listing, filters, compact = false }: {
   filters: PropertyFilters
   compact?: boolean
 }) {
-  const previewRoom = listing.roomTypes.find((room) => room.image || room.images.length > 0)
-  const previewImage = compact && listing.mediaDisclaimer
-    ? null
-    : listing.coverImage ?? previewRoom?.image ?? previewRoom?.images[0] ?? listing.gallery[0] ?? null
-  const previewImageRoom = previewImage
-    ? listing.roomTypes.find((room) => room.images.includes(previewImage))?.name ?? null
-    : null
+  const previewImage = cardCover(listing.slug, listing.cardCoverUrl)
   const currencySymbol = filters.currency && weeklyCurrencies[filters.currency]
   const comparableOnly = currencySymbol && (filters.maxWeekly !== undefined || filters.sort)
   const candidates = listing.roomTypes
@@ -51,19 +46,15 @@ export function PropertyCard({ listing, filters, compact = false }: {
     >
       <div className="relative aspect-[4/3] overflow-hidden bg-[#F1F0EC]">
         {previewImage ? (
-          <CatalogueImage
-            card
-            src={previewImage}
-            sizes="(min-width: 1344px) 412px, (min-width: 1280px) calc((100vw - 104px) / 3), (min-width: 1024px) calc((100vw - 84px) / 2), (min-width: 640px) calc((100vw - 68px) / 2), calc(100vw - 48px)"
-            alt={listing.mediaDisclaimer ?? listing.galleryLabels?.[previewImage] ?? (previewImageRoom ? `${previewImageRoom} room at ${listing.name}` : `${listing.name} property photo`)}
-            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-            loading="lazy"
-            decoding="async"
+          <CardGallery cover={previewImage} name={listing.name}
+            gallery={[...listing.gallery, ...listing.roomTypes.flatMap(room => room.images)]}
+            labels={listing.galleryLabels}
+            sizes="(min-width: 1280px) 410px, (min-width: 640px) 50vw, 100vw"
           />
         ) : (
           <div className="flex h-full flex-col items-center justify-center gap-3 text-[#6B6860]">
             <Building2 aria-hidden="true" className="size-10" />
-            <span className="text-sm font-semibold">{compact && listing.mediaDisclaimer ? 'Photos on property page' : 'Property photos coming soon'}</span>
+            <span className="text-sm font-semibold">Property photos coming soon</span>
           </div>
         )}
         <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1.5 text-xs font-bold text-[#00319D] shadow-sm">
@@ -71,7 +62,6 @@ export function PropertyCard({ listing, filters, compact = false }: {
         </span>
       </div>
 
-      {previewImage && listing.mediaDisclaimer ? <p className="px-5 pt-3 text-sm">{listing.mediaDisclaimer}</p> : null}
       <div className="flex flex-1 flex-col p-5 sm:p-6">
         <div>
           <h2 className="font-heading text-xl font-extrabold leading-snug text-[#1A1A1A] group-hover:text-[#00319D] sm:text-2xl">

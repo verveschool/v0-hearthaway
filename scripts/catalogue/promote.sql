@@ -26,7 +26,10 @@ from props p cross join lateral jsonb_array_elements(p.d->'roomTypes') with ordi
 join mappings m on m.d->>'propertySlug'=p.d->>'slug' and m.pos=r.ordinality;
 do $$
 begin
-  if (select count(*) from props)<>73 or (select count(*) from units)<>374
+  if not exists(select from batch where jsonb_typeof(snapshot->'report_all'->'publishedOutput')='object'
+    and snapshot->'report_all'->'media'->>'references' is not null)
+     or (select count(*) from props) is distinct from (select sum((value->>'properties')::int) from batch cross join lateral jsonb_each(snapshot->'report_all'->'publishedOutput'))
+     or (select count(*) from units) is distinct from (select sum((value->>'rooms')::int) from batch cross join lateral jsonb_each(snapshot->'report_all'->'publishedOutput'))
      or exists(select from props where raw->>'slug' is distinct from d->>'slug')
      or exists(select from units where raw is null or identity->>'slug' is null)
   then raise exception 'Unexpected snapshot counts or unresolved identity'; end if;
@@ -102,7 +105,7 @@ select p.id,p.slug,p.provider,i.d->>'city',i.d->>'country',i.pos,
     ('provider','slug','city','country','name','address','description','coverImage','gallery','galleryLabels',
     'amenities','inclusions','roomFeatures','contractTerms','depositNote','distance','universities','propertyPriceLabel',
     'highlights','facilities','transportConnections','landmarks','locationInfo','policies'))
-  || jsonb_build_object('key',p.slug,'buildings',
+  || jsonb_build_object('cardCoverUrl',null,'key',p.slug,'buildings',
     (select coalesce(jsonb_agg(jsonb_build_object('name',value->'name','address',value->'address',
       'postcode',value->'postcode','unitsAvailable',null) order by ordinality),'[]')
     from jsonb_array_elements(i.d->'buildings') with ordinality))
@@ -115,7 +118,7 @@ select r.id,r.slug,r.property_id,i.ordinal,i.pos,
     ('name','description','accommodationFormat','configuration','image','images','imageLabels','priceLabel',
     'nightlyPriceLabel','minimumOccupancy','maximumOccupancy','features','floorplan','floorplans','floorplanNote',
     'publishedAreaSqm','bedroomFeatures','bathroomFeatures','kitchenFeatures','furnishings','appliances','storage','studyFacilities'))
-  || jsonb_build_object('priceFrom',i.d->'priceFrom','pricePerNight',i.d->'pricePerNight',
+  || jsonb_build_object('cardCoverUrl',null,'priceFrom',i.d->'priceFrom','pricePerNight',i.d->'pricePerNight',
     'academicYear',null,'available',null,'status',null)
 from units i join catalogue.rooms r on r.slug=i.identity->>'slug'
 join public.ha_catalogue_properties p on p.id=r.property_id
@@ -166,13 +169,38 @@ join public.ha_catalogue_properties h on h.id=p.id
 left join units i on i.parent=p.slug and i.ordinal=(m.value->>'roomIndex')::int+1
 left join catalogue.rooms r on r.slug=i.identity->>'slug'
 on conflict do nothing;
+-- Reassign only the owners represented by this verified legacy snapshot.
+delete from catalogue.card_covers c using catalogue.properties p, props i
+where c.property_id=p.id and p.slug=i.d->>'slug'
+  and exists(select from batch where snapshot->'catalogueMetadata' ? 'cardCovers')
+  and (c.room_id is null or exists(select from units u join catalogue.rooms r on r.slug=u.identity->>'slug' where r.id=c.room_id));
+do $$
+declare candidate record;
+begin
+  for candidate in
+    select coalesce(r.property_id,p.id) owner, r.id room, b.source_commit, m.ordinal, entry.value->>'fingerprint' hash
+    from batch b cross join lateral jsonb_each(b.snapshot->'catalogueMetadata'->'cardCovers') entry
+    left join catalogue.rooms r on r.slug=entry.key
+    left join catalogue.properties p on p.slug=entry.key
+    left join lateral (
+      select ordinal from catalogue.media where property_id=coalesce(r.property_id,p.id)
+        and source_commit=b.source_commit and url=entry.value->>'url'
+        and (r.id is null or room_id is null or room_id=r.id)
+        and role in ('cover','gallery','room-cover','room-gallery')
+      order by (room_id is not distinct from r.id) desc, ordinal limit 1
+    ) m on true
+  loop
+    if candidate.ordinal is null then raise exception 'Cover has no matching property media'; end if;
+    perform catalogue.assign_card_cover(candidate.owner,candidate.room,candidate.source_commit,candidate.ordinal,candidate.hash);
+  end loop;
+end $$;
 do $$
 begin
-  if (select count(*) from public.ha_catalogue_properties)<>73
-     or (select count(*) from public.ha_catalogue_rooms)<>374
-     or (select count(*) from catalogue.media where source_commit=current_setting('ha.source_commit'))<>807
-     or (select count(*) from catalogue.buildings)<>(select sum(jsonb_array_length(raw->'buildings')) from props)
-     or (select count(*) from catalogue.property_universities)<>(select sum(jsonb_array_length(raw->'universities')) from props)
+  if exists(select from props i where not exists(select from public.ha_catalogue_properties p where p.slug=i.d->>'slug'))
+     or exists(select from units i where not exists(select from public.ha_catalogue_rooms r where r.slug=i.identity->>'slug'))
+     or (select count(*) from catalogue.media where source_commit=current_setting('ha.source_commit')) is distinct from (select (snapshot->'report_all'->'media'->>'references')::int from batch)
+     or (select count(*) from catalogue.buildings b join catalogue.properties p on p.id=b.property_id join props i on i.d->>'slug'=p.slug)<>(select sum(jsonb_array_length(raw->'buildings')) from props)
+     or (select count(*) from catalogue.property_universities u join catalogue.properties p on p.id=u.property_id join props i on i.d->>'slug'=p.slug)<>(select sum(jsonb_array_length(raw->'universities')) from props)
      or (select count(*) from catalogue.price_observations
          where source_commit=current_setting('ha.source_commit') and observation_key like '%:source-monthly') <>
         (select count(*) from batch cross join lateral jsonb_each(snapshot->'catalogueMetadata'->'monthlyPrices') as prices(slug, units)

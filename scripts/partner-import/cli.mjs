@@ -315,13 +315,15 @@ export async function stageManifest(manifest, baseline, localConfig, options, re
       return prior?.payload_hash !== item.payload_hash || prior.action !== item.action ||
         prior.canonical_property_id !== (item.canonical_property_id ?? null)
     })
-    await upsert(rest, 'ha_import_items', 'run_id,external_id', pending.map(item => ({
-      run_id: run.id, external_id: item.external_id, payload: item.normalized,
-      payload_hash: item.payload_hash, address_key: item.address_key,
-      canonical_property_id: item.canonical_property_id ?? null,
-      action: item.action, status: 'ready', errors: item.errors, warnings: item.warnings,
-      gallery: [], updated_at: new Date().toISOString(),
-    })), lease)
+    for (let offset = 0; offset < pending.length; offset += 100) {
+      await upsert(rest, 'ha_import_items', 'run_id,external_id', pending.slice(offset, offset + 100).map(item => ({
+        run_id: run.id, external_id: item.external_id, payload: item.normalized,
+        payload_hash: item.payload_hash, address_key: item.address_key,
+        canonical_property_id: item.canonical_property_id ?? null,
+        action: item.action, status: 'ready', errors: item.errors, warnings: item.warnings,
+        gallery: [], updated_at: new Date().toISOString(),
+      })), lease)
+    }
     for (const item of pending) {
       if (lease.signal.aborted) throw new Error('Import lease lost; stop this worker')
       const entries = imageEntries(item.normalized)

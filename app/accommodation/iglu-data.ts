@@ -77,7 +77,7 @@ function getPropertyImages(propertySlug: string): Array<{ name: string; src: str
 export const igluProperties: IgluProperty[] = propertyRows.map(([id, path, city, label]) => {
   const slug = slugify(`${city}-${label}`)
   const details = detailByPropertySlug[slug]
-  const images = getPropertyImages(slug)
+  const images = details.illustrativeImages ? [] : getPropertyImages(slug)
   const sourcePath = `/properties/${path}/`
   return {
     id, sourcePath, slug, name: `Iglu ${label}`, city, country: 'Australia',
@@ -213,6 +213,7 @@ const propertyBySlug = new Map(igluProperties.map((property) => [property.slug, 
 const normalizeWords = (value: string) => value.toLocaleLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim()
 
 function getRoomAssets(property: IgluProperty, roomPath: string, name: string): { images: string[]; floorplan: string | null } {
+  if (property.illustrativeImages) return { images: [], floorplan: null }
   if (property.id === '18') {
     const roomAssets = roomGalleryBySlug.get(roomPath) ?? []
     const photos = roomAssets.filter((asset) => !asset.name.toLocaleLowerCase().endsWith('.png')).map((asset) => asset.src)
@@ -235,8 +236,8 @@ function getRoomAssets(property: IgluProperty, roomPath: string, name: string): 
     if (/share/i.test(name) && /share|bed/i.test(filename)) score += 2
     return { asset, score }
   }).sort((a, b) => b.score - a.score)
-  const selected = scored[0]?.asset
-  return { images: selected ? [selected.src] : (property.gallery[0] ? [property.gallery[0]] : []), floorplan: null }
+  const selected = scored[0]?.score > 0 && scored[0].score !== scored[1]?.score ? scored[0].asset : null
+  return { images: selected ? [selected.src] : [], floorplan: null }
 }
 
 function inferredRoomFeatures(name: string, propertyId: string, roomPath: string): { features: string[]; approximateArea: string } {
@@ -307,7 +308,7 @@ export const igluRooms: IgluRoom[] = roomRows.flatMap(([propertySlug, roomPath, 
     sourcePath: `/rooms/${property.sourcePath.split('/').slice(2, 4).join('/')}/${roomPath}/`,
     parentPropertyId: property.id,
     name,
-    image: images[0] ?? property.gallery[0] ?? null,
+    image: images[0] ?? null,
     images,
     floorplan: visuals.floorplan,
     features: roomInfo.features,
