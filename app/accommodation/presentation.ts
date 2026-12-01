@@ -45,7 +45,7 @@ export function getCardPriceLabel(label?: string | null): string {
 
 export function getRoomPriceDisplay(room: RoomPriceFields, includeFrom = false): string {
   void includeFrom
-  return room.priceLabel ?? ''
+  return getCardPriceLabel(room.priceLabel)
 }
 
 

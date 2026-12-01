@@ -225,7 +225,7 @@ export default async function PropertyDetailPage({
               {[property.city, property.country].filter(Boolean).join(', ')}
             </p>
 
-            <p className="mt-3 text-lg font-bold text-[#00319D]">{property.propertyPriceLabel ? `From ${property.propertyPriceLabel}` : 'Ask for a quote'}</p>
+            <p className="mt-3 text-lg font-bold text-[#00319D]">{property.propertyPriceLabel ? `From ${getCardPriceLabel(property.propertyPriceLabel)}` : 'Ask for a quote'}</p>
 
             {property.address ? (
               <p className="mt-4 flex items-start gap-2 text-sm leading-relaxed text-[#6B6860] sm:text-base">

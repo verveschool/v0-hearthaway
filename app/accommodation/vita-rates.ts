@@ -7,13 +7,14 @@ const rates: Record<string, Rate> = snapshot
 function label(rate: Rate, amount: number | null) {
   if (amount == null) return ''
   const price = new Intl.NumberFormat('en-GB', { style: 'currency', currency: rate.currency, minimumFractionDigits: 0 }).format(amount)
-  return `${price}/${rate.period} · 2027/28 (checked 1 Dec 2026)`
+  return `${price}/${rate.period}`
 }
 
 export function vitaRoomRate(slug: string, room: AccommodationRoomRecord): AccommodationRoomRecord {
   const rate = rates[slug]
   if (!rate) return room
   const amount = rate.rooms[room.name] ?? null
+  if (amount === null && slug === 'london-vita-student-lewisham' && room.priceConfidence === 'indicative' && room.priceFrom != null) return room
   return { ...room, priceFrom: amount, priceLabel: label(rate, amount), pricePerNight: null, nightlyPriceLabel: null,
     academicYear: '2027/28', priceSourceUrl: rate.source, priceConfidence: amount === null ? null : 'published',
     pricingBasis: 'Vita Student 2027/28 published rates', sourceRent: undefined }
