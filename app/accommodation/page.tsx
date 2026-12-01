@@ -1,4 +1,3 @@
-import { scrayePreviewEnabled } from '@/lib/scraye-preview'
 import { catalogueCities, cataloguePageSize, cataloguePropertyPage, catalogueSearchParam, type CatalogueSearchParams } from './catalogue-server'
 
 import type { Metadata } from 'next'
@@ -62,14 +61,6 @@ export default async function AccommodationPage({
   return (
     <>
       <Navigation />
-      {(scrayePreviewEnabled) && (
-        <div className="bg-[#F7F6F3] px-5 py-4 text-center">
-          <Link href="/accommodation/scraye-preview" className="font-semibold text-[#00319D] underline">
-            Scraye
-          </Link>
-        </div>
-      )}
-
       <main>
         <PageBanner
           title="Find your student home"
