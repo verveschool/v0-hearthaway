@@ -10,7 +10,7 @@ import Footer from '@/components/footer'
 import {
   getAccommodationProviderName,
 } from '@/app/accommodation/listing-data'
-import { getRoomPriceDisplay } from '@/app/accommodation/presentation'
+import { getCardPriceLabel, getRoomPriceDisplay } from '@/app/accommodation/presentation'
 
 export const metadata: Metadata = {
   title: 'Student Room Types | HearthAway',
@@ -175,7 +175,7 @@ export default async function RoomsPage({ searchParams }: RoomsPageProps) {
                             Price
                           </p>
                           <p className="mt-1 text-sm font-bold text-[#00319D]">
-                            {getRoomPriceDisplay(room)?.split(" · 2027/28")[0] || "Ask for a quote"}
+                            {getCardPriceLabel(getRoomPriceDisplay(room)) || "Ask for a quote"}
                           </p>
                         </div>
 
