@@ -13,19 +13,26 @@ export default function CatalogueImage({ src, alt, sizes = '100vw', card = false
   const [broken, setBroken] = useState<string | null>(null)
   if (broken === src) return <span role="img" aria-label="Photo unavailable" className={props.className} />
   const isVita = /^https:\/\/cdn\.brandfolder\.io\/2EZAWJN8\/as\/[^?#]+$/.test(src)
+  const isVitaWebsite = /^https:\/\/www\.vitastudent\.com\/wp-content\/uploads\//.test(src)
   const isLocalPhoto = !original && /^\/(?:accommodation|iglu|neonwood|stacey|studyinn|tannhaus)\/[^?#]+\.(?:jpe?g|png|webp)$/i.test(src)
-  const optimize = (isVita || isLocalPhoto) && failedSource !== src
+  const optimize = (isVita || isVitaWebsite || isLocalPhoto) && failedSource !== src
   const vitaCard = isVita && card
   const optimized = (width: number) => {
+    if (isVitaWebsite) {
+      const url = new URL(src)
+      url.searchParams.set('w', String(width))
+      url.searchParams.set('quality', '70')
+      return url.toString()
+    }
     if (vitaCard) return `${src.replace(/\.[^/.]+$/, '.webp')}?width=${width}`
     return `${src}?width=${width}`
   }
   const widths = vitaCard ? cardWidths : imageWidths
-  const fallback = vitaCard ? `${src}?width=384` : src
+  const fallback = isVitaWebsite ? optimized(card ? 480 : 828) : vitaCard ? `${src}?width=384` : src
   const localVariant = `/catalogue-media/${card ? 'card' : 'detail'}${src}.webp`
 
-  return <img {...props} alt={alt} sizes={optimize && isVita ? sizes : undefined}
-    src={optimize ? (isVita ? optimized(vitaCard ? 480 : 828) : localVariant) : fallback}
-    srcSet={optimize && isVita ? widths.map((width) => `${optimized(width)} ${width}w`).join(', ') : undefined}
+  return <img {...props} alt={alt} sizes={optimize && (isVita || isVitaWebsite) ? sizes : undefined}
+    src={optimize ? (isVita || isVitaWebsite ? optimized(card ? 480 : 828) : localVariant) : fallback}
+    srcSet={optimize && (isVita || isVitaWebsite) ? widths.map((width) => `${optimized(width)} ${width}w`).join(', ') : undefined}
     onError={(event) => { if (optimize) setFailedSource(src); else setBroken(src); onError?.(event) }} />
 }

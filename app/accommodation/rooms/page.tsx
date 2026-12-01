@@ -175,7 +175,7 @@ export default async function RoomsPage({ searchParams }: RoomsPageProps) {
                             Price
                           </p>
                           <p className="mt-1 text-sm font-bold text-[#00319D]">
-                            {getRoomPriceDisplay(room)}
+                            {getRoomPriceDisplay(room) || "Ask for a quote"}
                           </p>
                         </div>
 

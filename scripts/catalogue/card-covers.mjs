@@ -29,6 +29,7 @@ export async function prepareCardCovers(root) {
           if (cache[url]) { fingerprints.set(url, cache[url]); continue }
           const thumbnail = new URL(url)
           if (thumbnail.hostname === 'cdn.brandfolder.io') thumbnail.searchParams.set('width', '384')
+          if (thumbnail.hostname === 'www.vitastudent.com') thumbnail.searchParams.set('w', '384')
           bytes = (await downloadImage(thumbnail.href, { allowedHosts: ['cdn.brandfolder.io', 'assets.scraye.com', 'www.vitastudent.com'], timeoutMs: 5000 })).bytes
         }
         const pixels = await sharp(bytes).rotate().resize(96, 96, { fit: 'contain' }).removeAlpha().toColourspace('srgb').raw().toBuffer()
