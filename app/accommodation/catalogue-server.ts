@@ -1,3 +1,4 @@
+import { withVitaPropertyPhotos, withVitaRoomPhoto } from './vita-photos'
 import { sourceRentDisplay } from './presentation'
 import { createClient } from '@supabase/supabase-js'
 import type { AccommodationListingRecord, AccommodationRoomListing, AccommodationRoomRecord } from './listing-data'
@@ -22,7 +23,8 @@ const roomColumns = 'id,slug,property_id,payload'
 export const cataloguePageSize = 12
 
 function displayRoom(row: Pick<Room, 'id' | 'slug' | 'payload'>): AccommodationRoomRecord {
-  const room = { ...row.payload, catalogueId: row.id, catalogueSlug: row.slug }
+  const propertySlug = row.slug.split('--')[0]
+  const room = { ...withVitaRoomPhoto(propertySlug, row.payload), catalogueId: row.id, catalogueSlug: row.slug }
   const rent = room.partnerOffers?.find(offer => offer.displayRent)?.displayRent ?? room.sourceRent
   if (!rent) return room
   const display = sourceRentDisplay(rent)
@@ -46,7 +48,7 @@ async function propertyRecords(rows: Property[]) {
     }
     if (!data || data.length < batchSize) break
   }
-  return rows.map(row => ({ ...row.payload, catalogueId: row.id, roomTypes: grouped.get(row.id) ?? [] }))
+  return rows.map(row => ({ ...withVitaPropertyPhotos(row.payload), catalogueId: row.id, roomTypes: grouped.get(row.id) ?? [] }))
 }
 
 export async function catalogueProperty(slug: string) {
@@ -76,7 +78,7 @@ export async function catalogueRoom(slug: string): Promise<AccommodationRoomList
   if (parent.error) throw parent.error
   return {
     slug,
-    property: { ...parent.data.payload, catalogueId: parent.data.id, roomTypes: [] },
+    property: { ...withVitaPropertyPhotos(parent.data.payload), catalogueId: parent.data.id, roomTypes: [] },
     room: displayRoom(data),
   }
 }
@@ -142,7 +144,7 @@ export async function catalogueRoomPage({ provider, city, query, page, sort }: F
   if (error) throw error
   const listings: AccommodationRoomListing[] = (data ?? []).map(row => ({
     slug: row.slug, room: displayRoom(row),
-    property: { ...row.ha_catalogue_properties.payload, catalogueId: row.ha_catalogue_properties.id, roomTypes: [] },
+    property: { ...withVitaPropertyPhotos(row.ha_catalogue_properties.payload), catalogueId: row.ha_catalogue_properties.id, roomTypes: [] },
   }))
   return { current, total: count ?? 0, listings }
 }
