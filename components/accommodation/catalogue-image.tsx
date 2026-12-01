@@ -17,7 +17,6 @@ export default function CatalogueImage({ src, alt, sizes = '100vw', card = false
   const isScraye = !original && /^https:\/\/assets\.scraye\.com\/photos\/original-2048\//.test(src)
   const isLocalPhoto = !original && /^\/(?:accommodation|iglu|neonwood|stacey|studyinn|tannhaus)\/[^?#]+\.(?:jpe?g|png|webp)$/i.test(src)
   const optimize = (isVita || isVitaWebsite || isScraye || isLocalPhoto) && failedSource !== src
-  const vitaCard = isVita && card
   const optimized = (width: number) => {
     if (isScraye) return src.replace('/photos/original-2048/', '/photos/original-1024/')
     if (isVitaWebsite) {
@@ -26,11 +25,11 @@ export default function CatalogueImage({ src, alt, sizes = '100vw', card = false
       url.searchParams.set('quality', '70')
       return url.toString()
     }
-    if (vitaCard) return `${src.replace(/\.[^/.]+$/, '.webp')}?width=${width}`
+    if (isVita) return `${src.replace(/\.[^/.]+$/, '.webp')}?width=${width}`
     return `${src}?width=${width}`
   }
   const widths = card ? cardWidths : imageWidths
-  const fallback = isVitaWebsite ? optimized(card ? 480 : 828) : vitaCard ? `${src}?width=384` : src
+  const fallback = isVitaWebsite ? optimized(card ? 480 : 828) : isVita ? `${src}?width=384` : src
   const localVariant = `/catalogue-media/${card ? 'card' : 'detail'}${src}.webp`
 
   return <img {...props} alt={alt} sizes={optimize && (isVita || isVitaWebsite) ? sizes : undefined}
