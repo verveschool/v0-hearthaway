@@ -1,4 +1,3 @@
-import RoomTerms from '@/components/accommodation/room-terms'
 import { catalogueProperty } from '../../catalogue-server'
 
 import { cardCover } from '../../card-cover'
@@ -16,7 +15,7 @@ import {
   accommodationListings,
   getAccommodationRoomSlug,
 } from '../../listing-data'
-import { PRICE_AVAILABILITY_NOTICE } from '../../presentation'
+import { PRICE_AVAILABILITY_NOTICE, getCardPriceLabel } from '../../presentation'
 
 export function generateStaticParams() {
   return []
@@ -294,7 +293,7 @@ export default async function PropertyDetailPage({
                       )
 
                       const photoLabel = (room
-                        ? room.imageLabels?.[image] ?? `${room.name} room${room.priceLabel ? ` · ${room.priceLabel}` : ''}`
+                        ? room.imageLabels?.[image] ?? `${room.name} room${getCardPriceLabel(room.priceLabel) ? ` · ${getCardPriceLabel(room.priceLabel)}` : ''}`
                         : property.galleryLabels?.[image] ??
                           `${property.name} property photo`)
 
@@ -329,6 +328,7 @@ export default async function PropertyDetailPage({
 
               {/* Accommodation and pricing */}
               <Section id="rooms" title="Accommodation and pricing">
+                <p className="text-xs leading-relaxed text-[#6B6860]">{PRICE_AVAILABILITY_NOTICE}</p>
                 {property.roomTypes.length ? (
                   <>
                     <div className="mt-5 grid gap-4 md:grid-cols-2">
@@ -363,17 +363,10 @@ export default async function PropertyDetailPage({
                               View details
                             </Link>
 
-                            <div className="mt-4 grid grid-cols-2 gap-3">
-                              <div className="rounded-lg bg-[#F7F6F3] p-3">
-                                <p className="text-xs font-bold tracking-wide text-[#6B6860]">Price</p>
-                                <p className="mt-1 font-heading text-xl font-extrabold text-[#00319D]">{room.priceLabel || "Ask for a quote"}</p>
-                              </div>
-
-                              <div className="rounded-lg bg-[#F7F6F3] p-3">
-                                <p className="mt-2 text-xs leading-relaxed text-[#6B6860]">{PRICE_AVAILABILITY_NOTICE}</p>
-                              </div>
+                            <div className="mt-4 border-t border-[#E8E6E1] pt-3">
+                              <p className="text-xs font-bold tracking-wide text-[#6B6860]">Price</p>
+                              <p className="mt-1 font-heading text-xl font-extrabold text-[#00319D]">{getCardPriceLabel(room.priceLabel) || "Ask for a quote"}</p>
                             </div>
-
 
                             {room.minimumOccupancy !== null ||
                             room.maximumOccupancy !== null ? (
@@ -388,20 +381,6 @@ export default async function PropertyDetailPage({
                               </p>
                             ) : null}
 
-                            <RoomTerms room={room} compact />
-
-                            {room.features?.length ? (
-                              <ul className="mt-3 flex flex-col gap-2 border-t border-[#E8E6E1] pt-3">
-                                {room.features.map((feature) => (
-                                  <li key={feature} className="flex items-start gap-2 text-sm text-[#4C4A45]">
-                                    <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-[#C9783E]" />
-                                    {feature}
-                                  </li>
-                                ))}
-                              </ul>
-                            ) : null}
-
-
                           </div>
                         </article>
                         )
@@ -411,7 +390,6 @@ export default async function PropertyDetailPage({
                 ) : (
                   <div className="rounded-xl bg-[#F7F6F3] p-4">
                     <p className="text-sm text-[#6B6860]">Room categories have not been published for this property.</p>
-                    <p className="mt-3 text-xs leading-relaxed text-[#6B6860]">{PRICE_AVAILABILITY_NOTICE}</p>
                   </div>
                 )}
               </Section>
