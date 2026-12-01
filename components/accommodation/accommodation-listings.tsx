@@ -84,7 +84,7 @@ export function PropertyCard({ listing, filters, compact = false }: {
 
         <div className="mt-auto flex items-center justify-between gap-3 border-t border-[#E8E6E1] pt-4">
           <div className="text-sm font-semibold text-[#1A1A1A]">
-            <p className="text-[#00319D]">{mixedUnits ? 'See room prices' : startingLabel ? `From ${startingLabel}` : 'Ask for a quote'}</p>
+            <p className="text-[#00319D]">{mixedUnits ? 'See room prices' : startingLabel ? `From ${startingLabel.split(" · 2027/28")[0]}` : 'Ask for a quote'}</p>
           </div>
           <span className="inline-flex items-center gap-2 text-sm font-bold text-[#00319D]">
             {!compact && 'View property'} <ArrowRight aria-hidden="true" className="size-4 transition-transform group-hover:translate-x-1" />
