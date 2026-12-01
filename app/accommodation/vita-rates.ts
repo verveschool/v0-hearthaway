@@ -7,7 +7,7 @@ const rates: Record<string, Rate> = snapshot
 function label(rate: Rate, amount: number | null) {
   if (amount == null) return ''
   const price = new Intl.NumberFormat('en-GB', { style: 'currency', currency: rate.currency, minimumFractionDigits: 0 }).format(amount)
-  return `${price}/${rate.period} · 2027/28 (checked 1 Dec 2026)`
+  return `${price}/${rate.period}`
 }
 
 export function vitaRoomRate(slug: string, room: AccommodationRoomRecord): AccommodationRoomRecord {
