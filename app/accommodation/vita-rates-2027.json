@@ -1,0 +1,347 @@
+{
+  "birmingham-vita-student-birmingham": {
+    "source": "https://www.vitastudent.com/en/cities/birmingham/pebble-mill/",
+    "currency": "GBP",
+    "period": "week",
+    "fromAmount": 313.0,
+    "rooms": {
+      "Classic": 313.0,
+      "Classic Courtyard": 328.0,
+      "Classic Plus": 340.0,
+      "Accessible Room": 351.0,
+      "Premium": 404.0,
+      "Deluxe": 469.0
+    }
+  },
+  "birmingham-birmingham-gough-street": {
+    "source": "https://www.vitastudent.com/en/cities/birmingham/gough-street/",
+    "currency": "GBP",
+    "period": "week",
+    "fromAmount": 287.0,
+    "rooms": {
+      "Lite": 287.0,
+      "Classic": 333.0,
+      "Ultimate Vita": 568.0
+    }
+  },
+  "leeds-vita-student-leeds": {
+    "source": "https://www.vitastudent.com/en/cities/leeds/st-albans/",
+    "currency": "GBP",
+    "period": "week",
+    "fromAmount": 262.0,
+    "rooms": {
+      "Premium": 297.0,
+      "Premium Plus": 295.0,
+      "Deluxe": 336.0
+    }
+  },
+  "leeds-leeds-portland-crescent": {
+    "source": "https://www.vitastudent.com/en/cities/leeds/portland-crescent/",
+    "currency": "GBP",
+    "period": "week",
+    "fromAmount": null,
+    "rooms": {
+      "Premium": null,
+      "Classic Plus": null,
+      "Deluxe": null,
+      "Ultimate Vita": null
+    }
+  },
+  "cardiff-vita-student-cardiff": {
+    "source": "https://www.vitastudent.com/en/cities/cardiff/park-place/",
+    "currency": "GBP",
+    "period": "week",
+    "fromAmount": 256.0,
+    "rooms": {
+      "Classic": 256.0,
+      "Classic Plus": 275.0,
+      "Ultimate Vita": 479.0
+    }
+  },
+  "nottingham-vita-student-nottingham": {
+    "source": "https://www.vitastudent.com/en/cities/nottingham/station-street/",
+    "currency": "GBP",
+    "period": "week",
+    "fromAmount": null,
+    "rooms": {
+      "Lite": null,
+      "Lite Plus": null,
+      "Classic": null,
+      "Classic Plus": null
+    }
+  },
+  "liverpool-the-chapel": {
+    "source": "https://www.vitastudent.com/en/cities/liverpool/crosshall-street/",
+    "currency": "GBP",
+    "period": "week",
+    "fromAmount": null,
+    "rooms": {
+      "Classic": null,
+      "Classic Plus": null,
+      "Premium": null
+    }
+  },
+  "liverpool-tinlings": {
+    "source": "https://www.vitastudent.com/en/cities/liverpool/crosshall-street/",
+    "currency": "GBP",
+    "period": "week",
+    "fromAmount": null,
+    "rooms": {
+      "Classic": null,
+      "Classic Plus": null,
+      "Premium": null
+    }
+  },
+  "liverpool-crosshall-building": {
+    "source": "https://www.vitastudent.com/en/cities/liverpool/crosshall-street/",
+    "currency": "GBP",
+    "period": "week",
+    "fromAmount": null,
+    "rooms": {
+      "Classic": null,
+      "Classic Plus": null,
+      "Premium": null
+    }
+  },
+  "liverpool-crosshall-street": {
+    "source": "https://www.vitastudent.com/en/cities/liverpool/crosshall-street/",
+    "currency": "GBP",
+    "period": "week",
+    "fromAmount": 174.0,
+    "rooms": {
+      "Classic": 202.0,
+      "Classic Plus": 186.0,
+      "Premium": 185.0
+    }
+  },
+  "manchester-first-street": {
+    "source": "https://www.vitastudent.com/en/cities/manchester/first-street/",
+    "currency": "GBP",
+    "period": "week",
+    "fromAmount": 333.0,
+    "rooms": {
+      "Classic": 333.0,
+      "Classic Plus": 341.0
+    }
+  },
+  "manchester-vita-student-manchester-circle-square": {
+    "source": "https://www.vitastudent.com/en/cities/manchester/circle-square/",
+    "currency": "GBP",
+    "period": "week",
+    "fromAmount": 355.0,
+    "rooms": {
+      "Cluster": 355.0,
+      "Lite": 381.0,
+      "Premium": 415.0,
+      "Deluxe": 470.0
+    }
+  },
+  "bristol-zed-alley": {
+    "source": "https://www.vitastudent.com/en/cities/bristol/zed-alley/",
+    "currency": "GBP",
+    "period": "week",
+    "fromAmount": null,
+    "rooms": {
+      "Classic": null,
+      "Premium": null,
+      "Classic Plus": null
+    }
+  },
+  "southampton-richmond-house": {
+    "source": "https://www.vitastudent.com/en/cities/southampton/richmond-house/",
+    "currency": "GBP",
+    "period": "week",
+    "fromAmount": 277.0,
+    "rooms": {
+      "Premium": 318.0
+    }
+  },
+  "sheffield-telephone-house": {
+    "source": "https://www.vitastudent.com/en/cities/sheffield/telephone-house/",
+    "currency": "GBP",
+    "period": "week",
+    "fromAmount": 191.0,
+    "rooms": {
+      "Three Bedroom": 456.0
+    }
+  },
+  "newcastle-westgate": {
+    "source": "https://www.vitastudent.com/en/cities/newcastle/westgate/",
+    "currency": "GBP",
+    "period": "week",
+    "fromAmount": 219.0,
+    "rooms": {
+      "Classic": 219.0,
+      "Classic Plus": 239.0,
+      "Accessible Room": 278.0,
+      "Deluxe": 330.0,
+      "Ultimate Vita": 360.0
+    }
+  },
+  "newcastle-vita-student-at-strawberry-place-newcastle": {
+    "source": "https://www.vitastudent.com/en/cities/newcastle/strawberry-place/",
+    "currency": "GBP",
+    "period": "week",
+    "fromAmount": 219.0,
+    "rooms": {
+      "Cluster": 219.0,
+      "Premium": 272.0,
+      "Deluxe": 359.0,
+      "Classic": 277.0,
+      "Accessible Room": 305.0,
+      "Premium Plus": 345.0,
+      "Ultimate Vita": 450.0
+    }
+  },
+  "newcastle-newcastle-leazes-park": {
+    "source": "https://www.vitastudent.com/en/cities/newcastle/leazes-park/",
+    "currency": "GBP",
+    "period": "week",
+    "fromAmount": 260.0,
+    "rooms": {
+      "Lite": 260.0,
+      "Classic": 305.0,
+      "Premium Plus": 341.0
+    }
+  },
+  "glasgow-vita-student-glasgow": {
+    "source": "https://www.vitastudent.com/en/cities/glasgow/west-end/",
+    "currency": "GBP",
+    "period": "week",
+    "fromAmount": 259.0,
+    "rooms": {
+      "Cluster": 259.0,
+      "Premium": 336.0,
+      "Accessible Room": 356.0,
+      "Premium Plus": 367.0,
+      "Deluxe": 363.0
+    }
+  },
+  "edinburgh-vita-student-edinburgh": {
+    "source": "https://www.vitastudent.com/en/cities/edinburgh/fountainbridge/",
+    "currency": "GBP",
+    "period": "week",
+    "fromAmount": 371.0,
+    "rooms": {
+      "Classic": 371.0,
+      "Premium": 444.0,
+      "Accessible Room": 403.0,
+      "Ultimate Vita": 543.0
+    }
+  },
+  "edinburgh-edinburgh-iona-street": {
+    "source": "https://www.vitastudent.com/en/cities/edinburgh/iona-street/",
+    "currency": "GBP",
+    "period": "week",
+    "fromAmount": 313.0,
+    "rooms": {
+      "Lite": 313.0,
+      "Classic": 320.0,
+      "Accessible Room": 407.0,
+      "Ultimate Vita": 469.0,
+      "Premium": 395.0,
+      "One Bedroom": 491.0,
+      "Two Bedroom": 723.0,
+      "Three Bedroom": 833.0
+    }
+  },
+  "edinburgh-edinburgh-new-waverley": {
+    "source": "https://www.vitastudent.com/en/cities/edinburgh/new-waverley/",
+    "currency": "GBP",
+    "period": "week",
+    "fromAmount": 387.0,
+    "rooms": {
+      "Lite": 387.0,
+      "Lite Plus": 395.0,
+      "Classic Plus": 444.0,
+      "Three Bedroom": 1387.0
+    }
+  },
+  "york-vita-student-york": {
+    "source": "https://www.vitastudent.com/en/cities/york/lawrence-street/",
+    "currency": "GBP",
+    "period": "week",
+    "fromAmount": 254.0,
+    "rooms": {
+      "Classic": 280.0,
+      "Classic Plus": 293.0,
+      "Cluster": 254.0,
+      "Premium": 309.0
+    }
+  },
+  "london-vita-student-lewisham": {
+    "source": "https://www.vitastudent.com/en/cities/london/lewisham-exchange/",
+    "currency": "GBP",
+    "period": "week",
+    "fromAmount": 337.0,
+    "rooms": {
+      "Cluster": 337.0,
+      "Classic": 364.0
+    }
+  },
+  "barcelona-vita-student-pedralbes": {
+    "source": "https://www.vitastudent.com/en/cities/barcelona/pedralbes/",
+    "currency": "EUR",
+    "period": "month",
+    "fromAmount": 1601.0,
+    "rooms": {
+      "Classic": 1892.0
+    }
+  },
+  "barcelona-vita-student-poblenou": {
+    "source": "https://www.vitastudent.com/en/cities/barcelona/poblenou/",
+    "currency": "EUR",
+    "period": "month",
+    "fromAmount": 1405.0,
+    "rooms": {
+      "Ultimate Vita": 2227.0
+    }
+  },
+  "coventry-warwick-cannon-park": {
+    "source": "https://www.vitastudent.com/en/cities/coventry/warwick-cannon-park/",
+    "currency": "GBP",
+    "period": "week",
+    "fromAmount": 329.0,
+    "rooms": {
+      "Lite": 361.0,
+      "Classic": 388.0,
+      "Classic Plus": 405.0,
+      "Twin Room": 622.0
+    }
+  },
+  "coventry-coventry-copper-towers": {
+    "source": "https://www.vitastudent.com/en/cities/coventry/copper-towers/",
+    "currency": "GBP",
+    "period": "week",
+    "fromAmount": 212.0,
+    "rooms": {
+      "Premium Plus": 339.0,
+      "Premium": 316.0,
+      "Deluxe": 376.0
+    }
+  },
+  "belfast-belfast-bruce-street": {
+    "source": "https://www.vitastudent.com/en/cities/belfast/bruce-street/",
+    "currency": "GBP",
+    "period": "week",
+    "fromAmount": 219.0,
+    "rooms": {
+      "Classic": 236.0,
+      "Premium": 318.0
+    }
+  },
+  "madrid-madrid-oria": {
+    "source": "https://www.vitastudent.com/en/cities/madrid/oria/",
+    "currency": "EUR",
+    "period": "month",
+    "fromAmount": 1401.0,
+    "rooms": {
+      "Lite": 1401.0,
+      "Lite Plus": 1553.0,
+      "Accessible Room": 1822.0,
+      "Classic": 1753.0,
+      "Classic Plus": 2370.0,
+      "Deluxe Plus": null
+    }
+  }
+}

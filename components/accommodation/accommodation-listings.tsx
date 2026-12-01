@@ -36,6 +36,9 @@ export function PropertyCard({ listing, filters, compact = false }: {
     room.sourceRent ? `${room.sourceRent.currency}/${room.sourceRent.period}` : 'legacy'))
   const mixedUnits = sourceUnits.size > 1
   const startingRoom = mixedUnits ? undefined : candidates.sort((first, second) => (first.priceFrom ?? 0) - (second.priceFrom ?? 0))[0]
+  const startingLabel = listing.provider === 'vita-student' && !filters.roomType
+    ? listing.propertyPriceLabel
+    : startingRoom?.priceLabel || (filters.roomType ? '' : listing.propertyPriceLabel)
   const buildingNames = [...new Set(listing.buildings.flatMap((building) => building.name ? [building.name] : []))]
 
   return (
@@ -81,7 +84,7 @@ export function PropertyCard({ listing, filters, compact = false }: {
 
         <div className="mt-auto flex items-center justify-between gap-3 border-t border-[#E8E6E1] pt-4">
           <div className="text-sm font-semibold text-[#1A1A1A]">
-            <p className="text-[#00319D]">{mixedUnits ? 'See room prices' : startingRoom?.priceLabel || (filters.roomType ? '' : listing.propertyPriceLabel) ? `From ${startingRoom?.priceLabel || listing.propertyPriceLabel}` : 'Ask for a quote'}</p>
+            <p className="text-[#00319D]">{mixedUnits ? 'See room prices' : startingLabel ? `From ${startingLabel}` : 'Ask for a quote'}</p>
             {!compact && <p className="mt-1 max-w-[260px] text-xs font-normal leading-relaxed text-[#6B6860]">{PRICE_AVAILABILITY_NOTICE}</p>}
           </div>
           <span className="inline-flex items-center gap-2 text-sm font-bold text-[#00319D]">

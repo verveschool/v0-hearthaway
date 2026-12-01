@@ -1,3 +1,4 @@
+import { vitaPropertyRate, vitaRoomRate } from './vita-rates'
 import { withVitaPropertyPhotos, withVitaRoomPhoto } from './vita-photos'
 import { sourceRentDisplay } from './presentation'
 import { createClient } from '@supabase/supabase-js'
@@ -18,13 +19,15 @@ type Property = { id: string; slug: string; payload: Omit<AccommodationListingRe
 type Room = { id: string; slug: string; property_id: string; payload: AccommodationRoomRecord }
 const properties = 'ha_catalogue_properties'
 const rooms = 'ha_catalogue_rooms'
-const propertyColumns = 'id,slug,payload'
+const propertyColumns = 'id,slug,payload,weekly_gbp'
 const roomColumns = 'id,slug,property_id,payload'
 export const cataloguePageSize = 12
 
 function displayRoom(row: Pick<Room, 'id' | 'slug' | 'payload'>): AccommodationRoomRecord {
   const propertySlug = row.slug.split('--')[0]
   const room = { ...withVitaRoomPhoto(propertySlug, row.payload), catalogueId: row.id, catalogueSlug: row.slug }
+  const pricedRoom = vitaRoomRate(propertySlug, room)
+  if (pricedRoom !== room) return pricedRoom
   const rent = room.partnerOffers?.find(offer => offer.displayRent)?.displayRent ?? room.sourceRent
   if (!rent) return room
   const display = sourceRentDisplay(rent)
@@ -48,7 +51,7 @@ async function propertyRecords(rows: Property[]) {
     }
     if (!data || data.length < batchSize) break
   }
-  return rows.map(row => ({ ...withVitaPropertyPhotos(row.payload), catalogueId: row.id, roomTypes: grouped.get(row.id) ?? [] }))
+  return rows.map(row => ({ ...vitaPropertyRate(withVitaPropertyPhotos(row.payload)), catalogueId: row.id, roomTypes: grouped.get(row.id) ?? [] }))
 }
 
 export async function catalogueProperty(slug: string) {
@@ -78,7 +81,7 @@ export async function catalogueRoom(slug: string): Promise<AccommodationRoomList
   if (parent.error) throw parent.error
   return {
     slug,
-    property: { ...withVitaPropertyPhotos(parent.data.payload), catalogueId: parent.data.id, roomTypes: [] },
+    property: { ...vitaPropertyRate(withVitaPropertyPhotos(parent.data.payload)), catalogueId: parent.data.id, roomTypes: [] },
     room: displayRoom(data),
   }
 }
@@ -104,6 +107,26 @@ async function boundedPage(page: string | undefined, countRows: () => PromiseLik
   return Math.min(requested, Math.max(1, Math.ceil((count ?? 0) / cataloguePageSize)))
 }
 
+// Sort before pagination so the displayed Vita rates and all other providers share one order.
+function compareWeekly(a: number | null, b: number | null, ascending: boolean) {
+  if (a === null) return b === null ? 0 : 1
+  if (b === null) return -1
+  return ascending ? a - b : b - a
+}
+
+function propertyWeekly(row: Property & { weekly_gbp: number | null }) {
+  if (row.payload.provider !== 'vita-student') return row.weekly_gbp
+  const property = vitaPropertyRate(row.payload)
+  return property.propertyPriceLabel?.startsWith('£') && property.propertyPriceLabel.includes('/week')
+    ? property.propertyPriceFrom ?? null : null
+}
+
+function roomWeekly(row: Pick<Room, 'slug' | 'payload'> & { weekly_gbp: number | null; ha_catalogue_properties: Pick<Property, 'payload'> }) {
+  if (row.ha_catalogue_properties.payload.provider !== 'vita-student') return row.weekly_gbp
+  const room = vitaRoomRate(row.slug.split('--')[0], row.payload)
+  return room.priceLabel?.startsWith('£') && room.priceLabel.includes('/week') ? room.priceFrom : null
+}
+
 export async function cataloguePropertyPage({ provider, city, query, page, sort }: Filters) {
   const client = catalogueClient()
   const filtered = (head = false) => {
@@ -115,9 +138,23 @@ export async function cataloguePropertyPage({ provider, city, query, page, sort 
   }
   const current = await boundedPage(page, () => filtered(true))
   const start = (current - 1) * cataloguePageSize
-  let request = filtered()
-  if (sort === 'price-asc' || sort === 'price-desc') request = request.order('weekly_gbp', { ascending: sort === 'price-asc', nullsFirst: false })
-  const { data, error, count } = await request.order('sort_order')
+  if (sort === 'price-asc' || sort === 'price-desc') {
+    const all: (Property & { weekly_gbp: number | null })[] = []
+    let total = 0
+    for (let offset = 0; ; offset += 500) {
+      const { data, error, count } = await filtered().order('sort_order').order('id')
+        .range(offset, offset + 499).returns<(Property & { weekly_gbp: number | null })[]>()
+      if (error) throw error
+      total = count ?? 0
+      all.push(...(data ?? []))
+      if (!data || data.length < 500) break
+    }
+    all.sort((a, b) => compareWeekly(
+      propertyWeekly(a), propertyWeekly(b), sort === 'price-asc',
+    ))
+    return { current, total, listings: await propertyRecords(all.slice(start, start + cataloguePageSize)) }
+  }
+  const { data, error, count } = await filtered().order('sort_order')
     .range(start, start + cataloguePageSize - 1).returns<Property[]>()
   if (error) throw error
   return { current, total: count ?? 0, listings: await propertyRecords(data ?? []) }
@@ -127,7 +164,7 @@ export async function catalogueRoomPage({ provider, city, query, page, sort }: F
   const client = catalogueClient()
   const filtered = (head = false) => {
     let request = client.from(rooms)
-      .select('id,slug,payload,ha_catalogue_properties!inner(id,payload,city)', { count: 'exact', head })
+      .select('id,slug,payload,weekly_gbp,ha_catalogue_properties!inner(id,payload,city)', { count: 'exact', head })
     if (provider) request = request.eq('ha_catalogue_properties.provider', provider)
     if (city) request = request.eq('ha_catalogue_properties.city', city)
     if (query) request = request.like('search_text', contains(query))
@@ -135,18 +172,35 @@ export async function catalogueRoomPage({ provider, city, query, page, sort }: F
   }
   const current = await boundedPage(page, () => filtered(true))
   const start = (current - 1) * cataloguePageSize
-  let request = filtered()
-  if (sort === 'price-asc' || sort === 'price-desc') request = request.order('weekly_gbp', { ascending: sort === 'price-asc', nullsFirst: false })
-  const { data, error, count } = await request.order('sort_order')
-    .range(start, start + cataloguePageSize - 1).returns<(Pick<Room, 'id' | 'slug' | 'payload'> & {
-      ha_catalogue_properties: Pick<Property, 'id' | 'payload'>
-    })[]>()
-  if (error) throw error
-  const listings: AccommodationRoomListing[] = (data ?? []).map(row => ({
+  type RoomRow = Pick<Room, 'id' | 'slug' | 'payload'> & {
+    weekly_gbp: number | null
+    ha_catalogue_properties: Pick<Property, 'id' | 'payload'>
+  }
+  let rows: RoomRow[] = []
+  let total = 0
+  if (sort === 'price-asc' || sort === 'price-desc') {
+    for (let offset = 0; ; offset += 500) {
+      const { data, error, count } = await filtered().order('sort_order').order('id')
+        .range(offset, offset + 499).returns<RoomRow[]>()
+      if (error) throw error
+      total = count ?? 0
+      rows.push(...(data ?? []))
+      if (!data || data.length < 500) break
+    }
+    rows.sort((a, b) => compareWeekly(roomWeekly(a), roomWeekly(b), sort === 'price-asc'))
+    rows = rows.slice(start, start + cataloguePageSize)
+  } else {
+    const { data, error, count } = await filtered().order('sort_order')
+      .range(start, start + cataloguePageSize - 1).returns<RoomRow[]>()
+    if (error) throw error
+    rows = data ?? []
+    total = count ?? 0
+  }
+  const listings: AccommodationRoomListing[] = rows.map(row => ({
     slug: row.slug, room: displayRoom(row),
-    property: { ...withVitaPropertyPhotos(row.ha_catalogue_properties.payload), catalogueId: row.ha_catalogue_properties.id, roomTypes: [] },
+    property: { ...vitaPropertyRate(withVitaPropertyPhotos(row.ha_catalogue_properties.payload)), catalogueId: row.ha_catalogue_properties.id, roomTypes: [] },
   }))
-  return { current, total: count ?? 0, listings }
+  return { current, total, listings }
 }
 
 export async function catalogueCities(provider?: string) {

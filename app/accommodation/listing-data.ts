@@ -1,3 +1,4 @@
+import { vitaPropertyRate, vitaRoomRate } from './vita-rates'
 import { withVitaPropertyPhotos, withVitaRoomPhoto } from './vita-photos'
 import {
   accommodationFeedDevelopments,
@@ -666,7 +667,9 @@ function sanitizeListing(property: AccommodationListingRecord): AccommodationLis
   }
 }
 
-export const accommodationListings = rawAccommodationListings.map(sanitizeListing)
+export const accommodationListings = rawAccommodationListings.map(sanitizeListing).map(property =>
+  property.provider === 'vita-student' ? { ...vitaPropertyRate(property),
+    roomTypes: property.roomTypes.map(room => vitaRoomRate(property.slug, room)) } : property)
 export const allAccommodationListings = accommodationListings
 
 export function getAccommodationProviderName(provider: AccommodationListingRecord['provider']): string {
