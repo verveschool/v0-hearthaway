@@ -233,7 +233,26 @@
     "gallery": [
       "https://www.vitastudent.com/wp-content/uploads/2022/12/VITA_LEWISHAM_NOV2021-250_RET-2360x1574-166850d.jpg?w=828"
     ],
-    "rooms": {}
+    "rooms": {},
+    "roomGalleries": {
+      "classic": [
+        "https://www.vitastudent.com/wp-content/uploads/2022/12/Lewisham_-_Classic_Studio_1-1201x801-d21b45d.jpg?w=2500",
+        "https://www.vitastudent.com/wp-content/uploads/2022/12/Lewisham_-_Classic_Studio_15-1201x801-d21b45d.jpg?w=2500",
+        "https://www.vitastudent.com/wp-content/uploads/2022/12/Lewisham_-_Classic_Studio_6-1201x801-d21b45d.jpg?w=2500",
+        "https://www.vitastudent.com/wp-content/uploads/2022/12/Lewisham_-_Classic_Studio_5-1201x801-d21b45d.jpg?w=2500",
+        "https://www.vitastudent.com/wp-content/uploads/2022/12/CLUSTER-ROOM-317-VITA-LEWISHAM-AUG-20221441-1200x800-5b2df79.jpg?w=2500"
+      ],
+      "cluster": [
+        "https://www.vitastudent.com/wp-content/uploads/2023/03/CLUSTER%20ROOM%20317%20VITA%20-%20LEWISHAM%20-%20AUG%2020221435_RT.jpg?w=2500",
+        "https://www.vitastudent.com/wp-content/uploads/2023/03/VITASTUDENT_LEWISHAM_APRIL2021%2026.jpg?w=2500",
+        "https://www.vitastudent.com/wp-content/uploads/2023/03/CLUSTER%20ROOM%20317%20VITA%20-%20LEWISHAM%20-%20AUG%2020221422.jpg?w=2500",
+        "https://www.vitastudent.com/wp-content/uploads/2023/03/CLUSTER%20ROOM%20317%20VITA%20-%20LEWISHAM%20-%20AUG%2020221391.jpg?w=2500",
+        "https://www.vitastudent.com/wp-content/uploads/2023/03/CLUSTER%20ROOM%20317%20VITA%20-%20LEWISHAM%20-%20AUG%2020221436.jpg?w=2500",
+        "https://www.vitastudent.com/wp-content/uploads/2023/03/CLUSTER%20ROOM%20317%20VITA%20-%20LEWISHAM%20-%20AUG%2020221441.jpg?w=2500",
+        "https://www.vitastudent.com/wp-content/uploads/2023/03/CLUSTER%20ROOM%20317%20VITA%20-%20LEWISHAM%20-%20AUG%2020221384.jpg?w=2500",
+        "https://www.vitastudent.com/wp-content/uploads/2023/03/CLUSTER%20ROOM%20317%20VITA%20-%20LEWISHAM%20-%20AUG%2020221381.jpg?w=2500"
+      ]
+    }
   },
   "barcelona-vita-student-pedralbes": {
     "gallery": [
