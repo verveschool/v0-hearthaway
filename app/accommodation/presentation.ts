@@ -38,6 +38,11 @@ type RoomPriceFields = {
   priceLabel: string | null
 }
 
+// Cards show the amount and billing period, not source verification metadata.
+export function getCardPriceLabel(label?: string | null): string {
+  return (label ?? '').replace(/\s*·\s*2027\/28\s*\(checked 1 Dec 2026\)/gi, '').trim()
+}
+
 export function getRoomPriceDisplay(room: RoomPriceFields, includeFrom = false): string {
   void includeFrom
   return room.priceLabel ?? ''
