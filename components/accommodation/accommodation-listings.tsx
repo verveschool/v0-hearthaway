@@ -4,7 +4,7 @@ import { cardCover } from '@/app/accommodation/card-cover'
 import CardGallery from './card-gallery'
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
-import { ArrowRight, Building2, MapPin, Search } from 'lucide-react'
+import { ArrowRight, Building2, MapPin } from 'lucide-react'
 import type { AccommodationListingRecord } from '@/app/accommodation/listing-data'
 import { filterProperties, weeklyCurrencies, type PropertyFilters } from '@/app/accommodation/property-filters'
 
@@ -13,6 +13,7 @@ type AccommodationListingsProps = {
   listings: AccommodationListingRecord[]
   initialCity?: string
   initialQuery?: string
+  initialSort?: string
   filters: PropertyFilters
   advancedFiltersEnabled: boolean
   provider?: string
@@ -99,6 +100,7 @@ export default function AccommodationListings({
   listings,
   initialCity = 'all',
   initialQuery = '',
+  initialSort,
   serverPage,
   filters,
   advancedFiltersEnabled,
@@ -142,45 +144,43 @@ export default function AccommodationListings({
 
   return (
     <div>
-      <form method="get" className="grid gap-5 border-b border-[#E8E6E1] pb-6 sm:grid-cols-2 sm:items-end xl:grid-cols-[minmax(0,1fr)_minmax(260px,0.8fr)_minmax(200px,0.55fr)]">
-        <div className="sm:col-span-2 xl:col-span-1">
-          <h2 className="font-heading text-2xl font-extrabold tracking-tight text-[#1A1A1A] sm:text-3xl">
-            Student Properties
-          </h2>
-          <p className="mt-2 text-sm text-[#6B6860]" aria-live="polite">
-            {serverPage?.total ?? visibleListings.length} {(serverPage?.total ?? visibleListings.length) === 1 ? 'property' : 'properties'}
-          </p>
-        </div>
-        <label className="flex w-full flex-col gap-2 text-sm font-bold text-[#1A1A1A]">
-          <span>Search properties, cities or universities</span>
-          <span className="relative block">
-            <Search aria-hidden="true" className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-[#6B6860]" />
-            <input
-              type="search"
-              name="query"
-              value={searchQuery}
-              onChange={(event) => { setSearchQuery(event.currentTarget.value); setPageSize(12) }}
-              placeholder="Try a campus or city"
-              className="min-h-12 w-full rounded-xl border border-[#D8D5CE] bg-white pl-11 pr-4 text-sm font-medium text-[#1A1A1A] outline-none placeholder:font-normal placeholder:text-[#8A877F] focus-visible:ring-2 focus-visible:ring-[#00319D]"
-            />
-          </span>
+      <form method="get" className="grid gap-3 rounded-2xl border border-[#E8E6E1] bg-white p-4 sm:grid-cols-[minmax(0,1fr)_220px_auto] sm:items-end sm:p-5">
+        {provider ? <input type="hidden" name="provider" value={provider} /> : null}
+        <label className="flex flex-col gap-2 text-sm font-semibold text-[#333333]">
+          <span>Search properties</span>
+          <input
+            type="search"
+            name="query"
+            value={searchQuery}
+            onChange={(event) => { setSearchQuery(event.currentTarget.value); setPageSize(12) }}
+            placeholder="Property, city or university"
+            className="min-h-11 rounded-xl border border-[#D8D5CE] px-3 text-base font-normal outline-none focus-visible:ring-2 focus-visible:ring-[#00319D]"
+          />
         </label>
-        <label className="flex w-full flex-col gap-2 text-sm font-bold text-[#1A1A1A]">
-          <span>Choose a city</span>
+        <label className="flex flex-col gap-2 text-sm font-semibold text-[#333333]">
+          <span>City</span>
           <select
             aria-label="Filter properties by city"
             name="city"
             value={selectedCity}
             onChange={(event) => { setSelectedCity(event.currentTarget.value); setPageSize(12) }}
-            className="min-h-12 w-full rounded-xl border border-[#D8D5CE] bg-white px-4 text-sm font-semibold text-[#1A1A1A] outline-none focus-visible:ring-2 focus-visible:ring-[#00319D]"
+            className="min-h-11 rounded-xl border border-[#D8D5CE] bg-white px-3 text-base font-normal outline-none focus-visible:ring-2 focus-visible:ring-[#00319D]"
           >
             <option value="all">All cities</option>
             {selectedCity !== 'all' && !cities.includes(selectedCity) ? <option value={selectedCity}>{selectedCity}</option> : null}
             {cities.map((city) => <option key={city} value={city}>{city}</option>)}
           </select>
         </label>
+        <label className="flex flex-col gap-2 text-sm font-semibold text-[#333333]">
+          Sort by
+          <select name="sort" defaultValue={initialSort ?? filters.sort ?? ''} aria-describedby={advancedFiltersEnabled ? 'price-filter-note' : undefined} className="min-h-11 rounded-xl border border-[#D8D5CE] bg-white px-3 text-base font-normal outline-none focus-visible:ring-2 focus-visible:ring-[#00319D]">
+            <option value="">Default</option>
+            <option value="price-asc">Weekly price: low to high</option>
+            <option value="price-desc">Weekly price: high to low</option>
+          </select>
+        </label>
         {advancedFiltersEnabled ? <>
-        <div className="grid gap-4 sm:col-span-2 sm:grid-cols-2 xl:col-span-3 xl:grid-cols-4">
+        <div className="grid gap-4 sm:col-span-3 sm:grid-cols-2 xl:grid-cols-3">
           <label className="flex flex-col gap-2 text-sm font-bold">
             Room type
             <input name="roomType" defaultValue={filters.roomType} maxLength={80} placeholder="e.g. Studio" className="min-h-12 rounded-xl border border-[#D8D5CE] bg-white px-4 font-normal" />
@@ -198,29 +198,24 @@ export default function AccommodationListings({
             Maximum weekly rent
             <input name="maxWeekly" type="number" min={1} max={9999999} step={1} defaultValue={filters.maxWeekly} aria-describedby="price-filter-note" className="min-h-12 rounded-xl border border-[#D8D5CE] bg-white px-4" />
           </label>
-          <label className="flex flex-col gap-2 text-sm font-bold">
-            Sort by
-            <select name="sort" defaultValue={filters.sort ?? ''} aria-describedby="price-filter-note" className="min-h-12 rounded-xl border border-[#D8D5CE] bg-white px-4">
-              <option value="">Featured</option>
-              <option value="price-asc">Weekly rent, low to high</option>
-              <option value="price-desc">Weekly rent, high to low</option>
-            </select>
-          </label>
         </div>
-        <p id="price-filter-note" className="text-sm text-[#6B6860] sm:col-span-2">
+        <p id="price-filter-note" className="text-sm text-[#6B6860] sm:col-span-3">
           Choose a currency to filter or sort by weekly rent. Ask an advisor to check move-in dates and tenancy lengths.
         </p>
         </> : null}
-        {provider ? <input type="hidden" name="provider" value={provider} /> : null}
-        <div className="flex flex-wrap items-center gap-4">
-          <button type="submit" className="secondary-cta w-fit px-4 py-2">Search properties</button>
-          <Link href={clearUrl} className="text-sm font-bold text-[#00319D] underline">Clear filters</Link>
+        <div className="flex gap-2">
+          <button type="submit" className="min-h-11 flex-1 rounded-xl bg-[#00319D] px-5 py-2 text-sm font-bold text-white hover:bg-[#00277D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00319D]">Search</button>
+          <Link href={clearUrl} className="inline-flex min-h-11 items-center rounded-xl border border-[#D8D5CE] px-4 py-2 text-sm font-semibold text-[#00319D] hover:bg-[#F7F6F3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00319D]">Clear</Link>
         </div>
       </form>
 
+      <p className="mt-6 text-sm text-[#6B6860]" aria-live="polite">
+        {serverPage?.total ?? visibleListings.length} {(serverPage?.total ?? visibleListings.length) === 1 ? 'property' : 'properties'}
+      </p>
+
       {visibleListings.length > 0 ? (
         <div>
-          <div className="mt-7 grid items-stretch gap-5 sm:grid-cols-2 xl:grid-cols-3">
+          <div className="mt-5 grid items-stretch gap-5 sm:grid-cols-2 xl:grid-cols-3">
             {visibleListings.slice(0, pageSize).map((listing) => <PropertyCard key={listing.key} listing={listing} filters={filters} />)}
           </div>
           {hasMore ? <div ref={sentinel} className="mt-6 text-center"><button type="button" onClick={() => setPageSize((size) => size + 12)} className="secondary-cta">Load more properties</button></div> : null}
@@ -245,4 +240,5 @@ export default function AccommodationListings({
     </div>
   )
 }
+
 

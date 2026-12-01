@@ -3,6 +3,8 @@ import { SpeedInsights } from '@vercel/speed-insights/next'
 import type { Metadata, Viewport } from 'next'
 import { Manrope } from 'next/font/google'
 import { HousingChat } from '@/components/housing-chat'
+import NavigationFeedback from '@/components/navigation-feedback'
+import { Suspense } from 'react'
 import './globals.css'
 
 const manrope = Manrope({
@@ -72,6 +74,9 @@ export default function RootLayout({
       className={`${manrope.variable} bg-background`}
     >
       <body className="font-sans antialiased">
+        <Suspense fallback={null}>
+          <NavigationFeedback />
+        </Suspense>
         {children}
         <HousingChat />
         {process.env.NODE_ENV === 'production' && <Analytics />}
@@ -80,3 +85,4 @@ export default function RootLayout({
     </html>
   )
 }
+

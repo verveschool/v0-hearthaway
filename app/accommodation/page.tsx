@@ -72,17 +72,11 @@ export default async function AccommodationPage({
 
         <section
           aria-label="Property listings"
-          className="bg-[#F7F6F3] px-6 py-12 lg:px-8 lg:py-16"
+          className="bg-[#F7F6F3] px-5 py-8 sm:px-8 sm:py-12"
         >
           <div className="mx-auto max-w-7xl">
-            <form method="get" className="mb-4 flex items-center gap-3">
-              {provider && <input type="hidden" name="provider" value={provider} />}
-              {initialCity !== 'all' && <input type="hidden" name="city" value={initialCity} />}
-              {initialQuery && <input type="hidden" name="query" value={initialQuery} />}
-              <label htmlFor="property-sort">Sort properties</label><select id="property-sort" name="sort" defaultValue={sort ?? ''} className="rounded-lg border p-2"><option value="">Default</option><option value="price-asc">Weekly price: low to high</option><option value="price-desc">Weekly price: high to low</option></select><button className="font-semibold text-[#00319D]">Apply</button>
-            </form>
             <AccommodationListings
-              key={JSON.stringify([provider, initialCity, initialQuery, filters])}
+              key={JSON.stringify([provider, initialCity, initialQuery, sort, filters])}
               cities={cities}
               listings={publicListings}
               serverPage={databasePage ? {
@@ -92,6 +86,7 @@ export default async function AccommodationPage({
               } : undefined}
               initialCity={initialCity}
               initialQuery={initialQuery}
+              initialSort={sort}
               filters={filters}
               advancedFiltersEnabled={false}
               provider={provider}
@@ -124,3 +119,4 @@ export default async function AccommodationPage({
     </>
   )
 }
+
