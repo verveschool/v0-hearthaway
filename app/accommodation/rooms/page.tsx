@@ -10,7 +10,7 @@ import Footer from '@/components/footer'
 import {
   getAccommodationProviderName,
 } from '@/app/accommodation/listing-data'
-import { getRoomPriceDisplay, PRICE_AVAILABILITY_NOTICE } from '@/app/accommodation/presentation'
+import { getRoomPriceDisplay } from '@/app/accommodation/presentation'
 
 export const metadata: Metadata = {
   title: 'Student Room Types | HearthAway',
@@ -179,11 +179,6 @@ export default async function RoomsPage({ searchParams }: RoomsPageProps) {
                           </p>
                         </div>
 
-                        {!scraye && <div className="text-right">
-                          <p className="mt-2 rounded-lg bg-[#F7F6F3] p-3 text-left text-xs leading-relaxed text-[#6B6860]">
-                            {PRICE_AVAILABILITY_NOTICE}
-                          </p>
-                        </div>}
                       </div>
                     </div>
                   </Link>
