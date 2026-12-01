@@ -7,14 +7,21 @@ export function withLewishamRoomDetails(propertySlug: string, room: Accommodatio
   if (propertySlug !== lewishamSlug) return room
 
   const category = room.name.toLowerCase().trim()
-  if (category !== 'classic' && category !== 'cluster') return room
+  if (!['classic', 'cluster', 'classic plus', 'premium', 'deluxe', 'ultimate vita', 'accessible room'].includes(category)) return room
 
   const shared = category === 'cluster'
+  const descriptions: Record<string, string> = {
+    'classic plus': 'A studio with a full kitchen, ensuite bathroom, study space and storage.',
+    premium: 'A studio with a full kitchen, spacious bathroom and extra storage.',
+    deluxe: 'A studio with a king-size bed, breakfast bar, spacious kitchen and extra storage.',
+    'ultimate vita': 'A studio with a full kitchen, breakfast bar, large wardrobe and extra living space.',
+    'accessible room': 'An accessible room with a spacious bathroom and standard room features.',
+  }
   return {
     ...room,
     description: shared
       ? 'A private bedroom in a shared apartment with a communal kitchen and social space for up to five residents.'
-      : 'A studio with a full kitchen, ensuite bathroom, study space and storage.',
+      : descriptions[category] ?? 'A studio with a full kitchen, ensuite bathroom, study space and storage.',
     features: [
       'Ensuite bathroom with shower, sink, mirror and toilet',
       'Bed',

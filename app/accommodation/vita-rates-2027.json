@@ -276,7 +276,12 @@
     "fromAmount": 337.0,
     "rooms": {
       "Cluster": 337.0,
-      "Classic": 364.0
+      "Classic": 364.0,
+      "Classic Plus": 451,
+      "Premium": 459,
+      "Deluxe": 564,
+      "Ultimate Vita": 549,
+      "Accessible Room": null
     }
   },
   "barcelona-vita-student-pedralbes": {
