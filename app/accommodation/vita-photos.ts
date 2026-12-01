@@ -2,12 +2,14 @@ import photos from './vita-photo-sources.json'
 import type { AccommodationListingRecord, AccommodationRoomRecord } from './listing-data'
 
 type Property = Omit<AccommodationListingRecord, 'roomTypes'>
-type VitaPhotos = { gallery: string[]; rooms: Record<string, string>; superseded?: string[] }
+type VitaPhotos = { gallery: string[]; rooms: Record<string, string>; roomGalleries?: Record<string, string[]>; superseded?: string[] }
 const byProperty: Record<string, VitaPhotos> = photos
 
 export function withVitaRoomPhoto(propertySlug: string, room: AccommodationRoomRecord): AccommodationRoomRecord {
   const category = room.name.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '')
   const source = byProperty[propertySlug]
+  const gallery = source?.roomGalleries?.[category]
+  if (gallery?.length) return { ...room, image: gallery[0], images: gallery }
   const image = source?.rooms[category]
   if (!image) return room
   const retained = room.images.filter(url => !source.superseded?.includes(url))
