@@ -1,3 +1,4 @@
+import { withLewishamPropertyDetails, withLewishamRoomDetails } from './lewisham-details'
 import { vitaPropertyRate, vitaRoomRate } from './vita-rates'
 import { withVitaPropertyPhotos, withVitaRoomPhoto } from './vita-photos'
 import { sourceRentDisplay } from './presentation'
@@ -26,7 +27,7 @@ export const cataloguePageSize = 12
 function displayRoom(row: Pick<Room, 'id' | 'slug' | 'payload'>): AccommodationRoomRecord {
   const propertySlug = row.slug.split('--')[0]
   const room = { ...withVitaRoomPhoto(propertySlug, row.payload), catalogueId: row.id, catalogueSlug: row.slug }
-  const pricedRoom = vitaRoomRate(propertySlug, room)
+  const pricedRoom = vitaRoomRate(propertySlug, withLewishamRoomDetails(propertySlug, room))
   if (pricedRoom !== room) return pricedRoom
   const rent = room.partnerOffers?.find(offer => offer.displayRent)?.displayRent ?? room.sourceRent
   if (!rent) return room
@@ -51,7 +52,7 @@ async function propertyRecords(rows: Property[]) {
     }
     if (!data || data.length < batchSize) break
   }
-  return rows.map(row => ({ ...vitaPropertyRate(withVitaPropertyPhotos(row.payload)), catalogueId: row.id, roomTypes: grouped.get(row.id) ?? [] }))
+  return rows.map(row => ({ ...withLewishamPropertyDetails(vitaPropertyRate(withVitaPropertyPhotos(row.payload))), catalogueId: row.id, roomTypes: grouped.get(row.id) ?? [] }))
 }
 
 export async function catalogueProperty(slug: string) {
@@ -81,7 +82,7 @@ export async function catalogueRoom(slug: string): Promise<AccommodationRoomList
   if (parent.error) throw parent.error
   return {
     slug,
-    property: { ...vitaPropertyRate(withVitaPropertyPhotos(parent.data.payload)), catalogueId: parent.data.id, roomTypes: [] },
+    property: { ...withLewishamPropertyDetails(vitaPropertyRate(withVitaPropertyPhotos(parent.data.payload))), catalogueId: parent.data.id, roomTypes: [] },
     room: displayRoom(data),
   }
 }
@@ -198,7 +199,7 @@ export async function catalogueRoomPage({ provider, city, query, page, sort }: F
   }
   const listings: AccommodationRoomListing[] = rows.map(row => ({
     slug: row.slug, room: displayRoom(row),
-    property: { ...vitaPropertyRate(withVitaPropertyPhotos(row.ha_catalogue_properties.payload)), catalogueId: row.ha_catalogue_properties.id, roomTypes: [] },
+    property: { ...withLewishamPropertyDetails(vitaPropertyRate(withVitaPropertyPhotos(row.ha_catalogue_properties.payload))), catalogueId: row.ha_catalogue_properties.id, roomTypes: [] },
   }))
   return { current, total, listings }
 }
