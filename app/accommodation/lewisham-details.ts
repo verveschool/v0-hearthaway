@@ -1,7 +1,6 @@
 import type { AccommodationListingRecord, AccommodationRoomRecord } from './listing-data'
 
 const lewishamSlug = 'london-vita-student-lewisham'
-const photoNotice = 'Room photos illustrate Vita Student room styles. The layout, fixtures and fittings may differ from the room booked.'
 
 export function withLewishamRoomDetails(propertySlug: string, room: AccommodationRoomRecord): AccommodationRoomRecord {
   if (propertySlug !== lewishamSlug) return room
@@ -35,7 +34,7 @@ export function withLewishamRoomDetails(propertySlug: string, room: Accommodatio
       'Bin',
       shared ? 'Shared full kitchen and social space' : 'Full kitchen',
     ],
-    imageDisclaimer: photoNotice,
+    imageDisclaimer: null,
     sourceUrl: 'https://www.vitastudent.com/en/cities/london/lewisham-exchange/',
   }
 }
@@ -69,6 +68,6 @@ export function withLewishamPropertyDetails<T extends Omit<AccommodationListingR
       'Complimentary laundry',
     ],
     transportConnections: ['Lewisham railway and bus station, 2-minute walk'],
-    imageDisclaimer: photoNotice,
+    imageDisclaimer: null,
   }
 }
