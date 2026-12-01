@@ -1,3 +1,4 @@
+import { withVitaPropertyPhotos, withVitaRoomPhoto } from './vita-photos'
 import {
   accommodationFeedDevelopments,
   getDevelopmentDescription,
@@ -512,7 +513,12 @@ for (const listing of newProviderListings) {
   if (new Set(roomIds).size !== roomIds.length) throw new Error(`Duplicate room source ID under ${listing.sourceId}`)
 }
 
-const rawAccommodationListings = [...vitaAccommodationListings, ...staceyListings, ...igluListings, ...newProviderListings, ...studyInnListings]
+const vitaListingsWithPhotos = vitaAccommodationListings.map(property => ({
+  ...withVitaPropertyPhotos(property),
+  roomTypes: property.roomTypes.map(room => withVitaRoomPhoto(property.slug, room)),
+}))
+
+const rawAccommodationListings = [...vitaListingsWithPhotos, ...staceyListings, ...igluListings, ...newProviderListings, ...studyInnListings]
 
 function currencySymbol(country: string | null, fallback?: string): string {
   if (country === 'United Kingdom') return '£'

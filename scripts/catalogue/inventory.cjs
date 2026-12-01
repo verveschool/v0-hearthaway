@@ -35,8 +35,10 @@ if (process.argv.includes('--card-candidates')) {
     const interiors = new Set(rooms.flatMap(({ room }) => [room.image, ...room.images]))
     const plans = new Set(rooms.flatMap(({ room }) => [room.floorplan, ...(room.floorplans ?? []).map(plan => plan.image)]))
     const shared = [property.coverImage, ...property.gallery].filter(url => url && !interiors.has(url) && !plans.has(url))
+    // Vita supplies a dedicated property photograph as the first gallery entry.
+    const roomFallbacks = property.provider === 'vita-student' ? shared.filter(url => url !== property.coverImage) : shared
     for (const { slug, room } of rooms) {
-      cards.push({ slug, images: [room.image, ...room.images, ...shared].filter(url => url && !plans.has(url)) })
+      cards.push({ slug, images: [room.image, ...room.images, ...roomFallbacks].filter(url => url && !plans.has(url)) })
     }
     cards.push({ slug: property.slug, images: [...shared, ...interiors].filter(url => url && !plans.has(url)) })
   }

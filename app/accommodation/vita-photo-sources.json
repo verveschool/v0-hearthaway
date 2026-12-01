@@ -1,0 +1,282 @@
+{
+  "birmingham-vita-student-birmingham": {
+    "gallery": [
+      "https://www.vitastudent.com/wp-content/uploads/2023/03/VITA_Birmingham_Aug2019%2016.jpg?w=828",
+      "https://www.vitastudent.com/wp-content/uploads/2023/03/VITA_Birmingham_Aug2019%2080.jpg?w=828"
+    ],
+    "rooms": {
+      "premium": "https://www.vitastudent.com/wp-content/uploads/2023/03/PREMIUM%20Room%20420%20VITA%20BIRMINGHAM%20-%20JULY%2020220193_RT.jpg?w=828"
+    },
+    "superseded": [
+      "https://cdn.brandfolder.io/2EZAWJN8/as/f94qrcpqk72sgmkkxktvgp5/PREMIUM_Room_420_VITA_BIRMINGHAM_-_JULY_20220218_RT.png"
+    ]
+  },
+  "birmingham-birmingham-gough-street": {
+    "gallery": [
+      "https://www.vitastudent.com/wp-content/uploads/2026/09/1-VS_Birmingham-Gough-Street-Hub-Spaces_RT-05-2401x1600-5397542.jpg?w=828",
+      "https://www.vitastudent.com/wp-content/uploads/2026/09/2-VS_Birmingham-Gough-Street-Hub-Spaces_RT-14-2401x1601-ac2f3a6.jpg?w=828",
+      "https://www.vitastudent.com/wp-content/uploads/2026/09/19-VS_Birmingham-Gough-Street-External_RT-01-2400x1971-8bfba73.jpg?w=828"
+    ],
+    "rooms": {
+      "lite": "https://www.vitastudent.com/wp-content/uploads/2025/07/LITE-712-VITA-GOUGH-STREET-AUG-20260257.jpg?w=828",
+      "classic": "https://www.vitastudent.com/wp-content/uploads/2025/07/CLASSICF-706-VITA-GOUGH-STREET-AUG-20260096.jpg?w=828",
+      "ultimate-vita": "https://www.vitastudent.com/wp-content/uploads/2025/07/ULTIMATE-2802-VITA-GOUGH-STREET-AUG-20260132.jpg?w=828"
+    },
+    "superseded": [
+      "https://cdn.brandfolder.io/2EZAWJN8/as/5z7xmk2rrsm96x2rhpcvh4/LITE-315-VITA---BELFAST---AUG-20235446_RT2.png",
+      "https://cdn.brandfolder.io/2EZAWJN8/as/nzc8wt832gvsf5fjqv9xzn5/LITE_PLUS_708_VITA_GOUGH_STREET_-_AUG_20260131.png",
+      "https://cdn.brandfolder.io/2EZAWJN8/as/39kcc3fxb39v4w8s7p33wg/GS_-_ONE_BEDROOM_-_2801_-_PERSPECTIVE_01.png"
+    ]
+  },
+  "leeds-vita-student-leeds": {
+    "gallery": [
+      "https://www.vitastudent.com/wp-content/uploads/2023/03/VITA_Leeds_Aug2019%2022.jpg?w=828",
+      "https://www.vitastudent.com/wp-content/uploads/2022/12/VITA_Leeds_Aug2019-35-2362x1574-166850d.jpg?w=828",
+      "https://www.vitastudent.com/wp-content/uploads/2023/03/VITA_Leeds_Aug2019%2065.jpg?w=828"
+    ],
+    "rooms": {
+      "deluxe": "https://www.vitastudent.com/wp-content/uploads/2023/03/VITA_Leeds_Aug2019%20100.jpg?w=828"
+    },
+    "superseded": [
+      "https://cdn.brandfolder.io/2EZAWJN8/as/jwvfqg4nw84nkqntnsbrhgc/PREMIUM_ROOM_1201_VITA_LEEDS_PC_-_JULY_20220432.png"
+    ]
+  },
+  "leeds-leeds-portland-crescent": {
+    "gallery": [
+      "https://www.vitastudent.com/wp-content/uploads/2024/08/Leeds-Portland-Crescent-4.jpg?w=828"
+    ],
+    "rooms": {}
+  },
+  "cardiff-vita-student-cardiff": {
+    "gallery": [
+      "https://www.vitastudent.com/wp-content/uploads/2022/12/Cardiff-Vita-internals-86-1536x1024-13ac1c8.jpg?w=828"
+    ],
+    "rooms": {}
+  },
+  "nottingham-vita-student-nottingham": {
+    "gallery": [
+      "https://www.vitastudent.com/wp-content/uploads/2025/05/VITA_NOTTINGHAM_SEP2020_113-1201x800-5b2df79.jpg?w=828"
+    ],
+    "rooms": {}
+  },
+  "liverpool-the-chapel": {
+    "gallery": [
+      "https://www.vitastudent.com/wp-content/uploads/2023/02/LITE_CHAPEL_ROOM_57_VITA_Liverpool_-_AUG_20221507.jpg?w=828",
+      "https://www.vitastudent.com/wp-content/uploads/2022/12/VG_Liverpool_Dec2018_76_RT-1200x800-5b2df79.jpg?w=828",
+      "https://www.vitastudent.com/wp-content/uploads/2022/12/VG_Liverpool_Dec2018_102_RT-1200x800-5b2df79.jpg?w=828"
+    ],
+    "rooms": {
+      "premium": "https://www.vitastudent.com/wp-content/uploads/2023/03/PREMIUM_CHAPEL_ROOM_21_VITA_Liverpool_-_AUG_20221574.jpg?w=828"
+    },
+    "superseded": [
+      "https://cdn.brandfolder.io/2EZAWJN8/as/kb6x97bv78htthvgjbrckn3/Crosshall-517-Premium-studio---Opening-Window_2000x1360_RT.png"
+    ]
+  },
+  "liverpool-tinlings": {
+    "gallery": [
+      "https://www.vitastudent.com/wp-content/uploads/2022/12/VG_Liverpool_Dec2018_78-1200x800-5b2df79.jpg?w=828",
+      "https://www.vitastudent.com/wp-content/uploads/2022/12/Liverpool_-_Pool_table_and_John_Lennon-2695x1574-166850d.jpg?w=828",
+      "https://www.vitastudent.com/wp-content/uploads/2023/03/VG_Liverpool_Dec2018_57_RT.jpg?w=828"
+    ],
+    "rooms": {
+      "classic": "https://www.vitastudent.com/wp-content/uploads/2022/12/CLASSIC_TINLINGS_ROOM_LG09_VITA_Liverpool_-_AUG_20221800.jpg?w=828"
+    },
+    "superseded": [
+      "https://cdn.brandfolder.io/2EZAWJN8/as/4378krrcvc4vfrv4vc495vs/CLASSIC_TINLINGS_ROOM_309_VITA_Liverpool_-_AUG_20221784.png"
+    ]
+  },
+  "liverpool-crosshall-building": {
+    "gallery": [
+      "https://www.vitastudent.com/wp-content/uploads/2022/12/VG_Liverpool_Dec2018_104_RT-1-scaled.jpg?w=828"
+    ],
+    "rooms": {
+      "accessible-room": "https://www.vitastudent.com/wp-content/uploads/2022/12/ACCESSIBLE_CROSSHALL_ROOM_C301_VITA_Liverpool_-_AUG_20221715.jpg?w=828"
+    }
+  },
+  "liverpool-crosshall-street": {
+    "gallery": [
+      "https://www.vitastudent.com/wp-content/uploads/2022/12/Vita_Student_Liverpool_-_Communal_Hub__3-1-scaled.jpg?w=828",
+      "https://www.vitastudent.com/wp-content/uploads/2022/12/VG_Liverpool_Dec2018_75-2361x1574-166850d.jpg?w=828",
+      "https://www.vitastudent.com/wp-content/uploads/2022/12/VITA_Liverpool_AUG2019-50-2362x1574-166850d.jpg?w=828",
+      "https://www.vitastudent.com/wp-content/uploads/2022/12/VG_Liverpool_Dec2018_77-1200x800-5b2df79.jpg?w=828"
+    ],
+    "rooms": {
+      "classic": "https://www.vitastudent.com/wp-content/uploads/2022/12/CLASSIC_TINLINGS_ROOM_LG09_VITA_Liverpool_-_AUG_20221808.jpg?w=828",
+      "premium": "https://www.vitastudent.com/wp-content/uploads/2023/03/PREMIUM_CHAPEL_ROOM_21_VITA_Liverpool_-_AUG_20221559.jpg?w=828"
+    },
+    "superseded": [
+      "https://cdn.brandfolder.io/2EZAWJN8/as/4378krrcvc4vfrv4vc495vs/CLASSIC_TINLINGS_ROOM_309_VITA_Liverpool_-_AUG_20221784.png",
+      "https://cdn.brandfolder.io/2EZAWJN8/as/kb6x97bv78htthvgjbrckn3/Crosshall-517-Premium-studio---Opening-Window_2000x1360_RT.png"
+    ]
+  },
+  "manchester-first-street": {
+    "gallery": [
+      "https://www.vitastudent.com/wp-content/uploads/2023/03/VG_Manc_FirstStreet%20131%20RT_WEB.jpg?w=828"
+    ],
+    "rooms": {}
+  },
+  "manchester-vita-student-manchester-circle-square": {
+    "gallery": [
+      "https://www.vitastudent.com/wp-content/uploads/2023/03/VitaStudent_Manchester_Jan2017%2031%20RT_WEB.jpg?w=828",
+      "https://www.vitastudent.com/wp-content/uploads/2022/12/VitaStudent_Manchester_Jan2017-4-RT_WEB-2000x1333-166850d.jpg?w=828",
+      "https://www.vitastudent.com/wp-content/uploads/2023/03/VitaStudent_Manchester_Jan2017%2027%20RT_WEB.jpg?w=828"
+    ],
+    "rooms": {
+      "lite": "https://www.vitastudent.com/wp-content/uploads/2023/03/VITA_CSQ_MODELS_JUNE2021%20394_RT.jpg?w=828",
+      "premium": "https://www.vitastudent.com/wp-content/uploads/2023/03/Premium%201221%20VITA%20-%20Manchester%20B10%20-%20JULY%2020222965_RT.jpg?w=828"
+    },
+    "superseded": [
+      "https://cdn.brandfolder.io/2EZAWJN8/as/8qkf8wsjfpvj9ff8r5xwrp/VITA_CSQ_MODELS_JUNE2021_399_RT.png"
+    ]
+  },
+  "bristol-zed-alley": {
+    "gallery": [
+      "https://www.vitastudent.com/wp-content/uploads/2022/12/Bristol-Zed-Alley-Ultimate-5.jpg?w=828"
+    ],
+    "rooms": {}
+  },
+  "southampton-richmond-house": {
+    "gallery": [
+      "https://www.vitastudent.com/wp-content/uploads/2023/02/Southampton-Richmond-House-Shared-Space-8.jpg?w=828",
+      "https://www.vitastudent.com/wp-content/uploads/2023/02/Southampton-Richmond-House-Shared-Space-3.jpg?w=828"
+    ],
+    "rooms": {}
+  },
+  "sheffield-telephone-house": {
+    "gallery": [
+      "https://www.vitastudent.com/wp-content/uploads/2022/12/Sheffield_Hub_01.jpg?w=828",
+      "https://www.vitastudent.com/wp-content/uploads/2023/03/VS_Sheffield_Hub%20Space_001%20RT_WEB.jpg?w=828"
+    ],
+    "rooms": {}
+  },
+  "newcastle-westgate": {
+    "gallery": [
+      "https://www.vitastudent.com/wp-content/uploads/2023/03/VG_Newcastle_Dec2018_150_RT.jpg?w=828",
+      "https://www.vitastudent.com/wp-content/uploads/2022/12/VG_Newcastle_Dec2018-160-2361x1574-166850d.jpg?w=828"
+    ],
+    "rooms": {
+      "ultimate-vita": "https://www.vitastudent.com/wp-content/uploads/2022/12/Westgate-Ultimate-1.webp?w=828"
+    },
+    "superseded": [
+      "https://cdn.brandfolder.io/2EZAWJN8/as/8n6ntmn576rgr72kvxq2twn/PREMIUM_ROOM_601_WESTGATE_VITA_NEWCASTLE_-_AUG_20222347.png"
+    ]
+  },
+  "newcastle-vita-student-at-strawberry-place-newcastle": {
+    "gallery": [
+      "https://www.vitastudent.com/wp-content/uploads/2023/03/VG_Newcastle_Dec2018_24_RT_WEB.jpg?w=828",
+      "https://www.vitastudent.com/wp-content/uploads/2023/02/VG_Newcastle_Dec2018-19-2361x1574-166850d.jpg?w=828"
+    ],
+    "rooms": {
+      "ultimate-vita": "https://www.vitastudent.com/wp-content/uploads/2023/03/VG_Newcastle_SP_Ultimate_Vita_84_RT.jpg?w=828"
+    },
+    "superseded": [
+      "https://cdn.brandfolder.io/2EZAWJN8/as/xk59nvc948xzj9kkw8gv8v8k/PREMIUM_ROOM_110_STRAWBS_VITA_NEWCASTLE_-_AUG_20222563.png"
+    ]
+  },
+  "newcastle-newcastle-leazes-park": {
+    "gallery": [
+      "https://www.vitastudent.com/wp-content/uploads/2026/09/1-VS_Newcastle-Leazes-Park-Hub-Spaces_RT-09-2401x1601-ac2f3a6.jpg?w=828"
+    ],
+    "rooms": {}
+  },
+  "glasgow-vita-student-glasgow": {
+    "gallery": [
+      "https://www.vitastudent.com/wp-content/uploads/2023/03/VitaStudent_Glasgow_Jan2017_72_RT.jpg?w=828",
+      "https://www.vitastudent.com/wp-content/uploads/2023/03/VitaStudent_Glasgow_Jan2017%2040%20RT_WEB.jpg?w=828"
+    ],
+    "rooms": {
+      "deluxe": "https://www.vitastudent.com/wp-content/uploads/2023/03/VG_Glasgow_Deluxe%20109%20RT_WEB.jpg?w=828"
+    },
+    "superseded": [
+      "https://cdn.brandfolder.io/2EZAWJN8/as/rnw895wz6b84fm4szgfkzcb/VG_Glasgow_Premium_18_RT.png"
+    ]
+  },
+  "edinburgh-vita-student-edinburgh": {
+    "gallery": [
+      "https://www.vitastudent.com/wp-content/uploads/2023/03/VS_Edinburgh_Hub%20Space_040%20RT_WEB.jpg?w=828"
+    ],
+    "rooms": {}
+  },
+  "edinburgh-edinburgh-iona-street": {
+    "gallery": [
+      "https://www.vitastudent.com/wp-content/uploads/2022/12/Iona-St-2.jpg?w=828",
+      "https://www.vitastudent.com/wp-content/uploads/2022/12/Iona-St-1.jpg?w=828",
+      "https://www.vitastudent.com/wp-content/uploads/2022/12/Iona-St-11.jpg?w=828",
+      "https://www.vitastudent.com/wp-content/uploads/2022/12/Iona-St-3.jpg?w=828"
+    ],
+    "rooms": {
+      "premium": "https://www.vitastudent.com/wp-content/uploads/2022/12/PREMIUM-IS-D-GF23-IONA-STREET-EDINBURGH-VITA-DEC-20230216.jpg?w=828"
+    },
+    "superseded": [
+      "https://cdn.brandfolder.io/2EZAWJN8/as/kzrxg8jhhjgcbt74hw3mtt5p/CLASSICF_IS-D-246_IONA_STREET_EDINBURGH_VITA_-_DEC_20230139.png"
+    ]
+  },
+  "edinburgh-edinburgh-new-waverley": {
+    "gallery": [
+      "https://www.vitastudent.com/wp-content/uploads/2025/07/1-VS_Edinburgh-New-Waverley-Hub-Spaces_RT-15-2400x1600-5397542.jpg?w=828",
+      "https://www.vitastudent.com/wp-content/uploads/2025/07/2-VS_Edinburgh-New-Waverley-Hub-Spaces_RT-08-2401x1600-5397542.jpg?w=828"
+    ],
+    "rooms": {
+      "lite": "https://www.vitastudent.com/wp-content/uploads/2026/09/LITE-536-NEW-WAVERLEY-EDINBURGH-VITA-SEP-20260498-2401x1601-ac2f3a6.jpg?w=828"
+    },
+    "superseded": [
+      "https://cdn.brandfolder.io/2EZAWJN8/as/3gv9zw59jkwmn3qtvj7/CLASSIC_401_NEW_WAVERLEY_EDINBURGH_VITA_-_SEP_20260202.png"
+    ]
+  },
+  "york-vita-student-york": {
+    "gallery": [
+      "https://www.vitastudent.com/wp-content/uploads/2022/12/York_Hub-Space_02.jpg?w=828"
+    ],
+    "rooms": {}
+  },
+  "london-vita-student-lewisham": {
+    "gallery": [
+      "https://www.vitastudent.com/wp-content/uploads/2022/12/VITA_LEWISHAM_NOV2021-250_RET-2360x1574-166850d.jpg?w=828"
+    ],
+    "rooms": {}
+  },
+  "barcelona-vita-student-pedralbes": {
+    "gallery": [
+      "https://www.vitastudent.com/wp-content/uploads/2022/12/HUB_DETAILS_PB_DSC8112_copia_RT.jpg?w=828",
+      "https://www.vitastudent.com/wp-content/uploads/2022/12/BCN-Pedralbes-Hub-27_RT-1574x1051-60d12cb.jpg?w=828"
+    ],
+    "rooms": {}
+  },
+  "barcelona-vita-student-poblenou": {
+    "gallery": [
+      "https://www.vitastudent.com/wp-content/uploads/2022/12/BCN_Poblenou_External-RT-02-1200x798-36b7a2e.jpg?w=828",
+      "https://www.vitastudent.com/wp-content/uploads/2022/12/BCN_Poblenou_External-RT-04-1200x798-36b7a2e.jpg?w=828"
+    ],
+    "rooms": {
+      "ultimate-vita": "https://www.vitastudent.com/wp-content/uploads/2022/12/BCN-Poblenou-Room-1201-5-RT.jpg?w=828"
+    },
+    "superseded": [
+      "https://cdn.brandfolder.io/2EZAWJN8/as/jtbkv53vw6z2q7rxw985vxs/BCN_-_Poblenou_-_Room_1208_6_RT.png"
+    ]
+  },
+  "coventry-warwick-cannon-park": {
+    "gallery": [
+      "https://www.vitastudent.com/wp-content/uploads/2022/12/COMMUNAL_WARWICK_VITA_SEP2022-192_RT-scaled.jpg?w=828"
+    ],
+    "rooms": {}
+  },
+  "coventry-coventry-copper-towers": {
+    "gallery": [
+      "https://www.vitastudent.com/wp-content/uploads/2022/12/Copper-Towers-Shares-Spaces-2.jpg?w=828"
+    ],
+    "rooms": {}
+  },
+  "belfast-belfast-bruce-street": {
+    "gallery": [
+      "https://www.vitastudent.com/wp-content/uploads/2022/12/Vita_Belfast_MR_JLPhoto_HighRes-36-1574x1181-60d12cb-1.jpg?w=828"
+    ],
+    "rooms": {}
+  },
+  "madrid-madrid-oria": {
+    "gallery": [
+      "https://www.vitastudent.com/wp-content/uploads/2026/09/1-VS_Madrid-Oria-Hub-Spaces_RT-18-2401x1600-5397542.jpg?w=828",
+      "https://www.vitastudent.com/wp-content/uploads/2026/09/2-VS_Madrid-Oria-Hub-Spaces_RT-03-2401x1601-ac2f3a6.jpg?w=828"
+    ],
+    "rooms": {}
+  }
+}
