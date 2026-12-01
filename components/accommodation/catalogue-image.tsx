@@ -5,7 +5,7 @@ import { useState, type ComponentPropsWithoutRef } from 'react'
 type CatalogueImageProps = Omit<ComponentPropsWithoutRef<'img'>, 'src'> & { src: string; card?: boolean; original?: boolean }
 
 const cardWidths = [320, 384, 480, 640, 828, 1080]
-const imageWidths = [384, 640, 828, 1200, 1920]
+const imageWidths = [384, 640, 828, 1200]
 
 /** Serve pre-sized local photos and resize Vita photos via their source CDN. */
 export default function CatalogueImage({ src, alt, sizes = '100vw', card = false, original = false, onError, ...props }: CatalogueImageProps) {
@@ -27,7 +27,7 @@ export default function CatalogueImage({ src, alt, sizes = '100vw', card = false
     if (vitaCard) return `${src.replace(/\.[^/.]+$/, '.webp')}?width=${width}`
     return `${src}?width=${width}`
   }
-  const widths = vitaCard ? cardWidths : imageWidths
+  const widths = card ? cardWidths : imageWidths
   const fallback = isVitaWebsite ? optimized(card ? 480 : 828) : vitaCard ? `${src}?width=384` : src
   const localVariant = `/catalogue-media/${card ? 'card' : 'detail'}${src}.webp`
 

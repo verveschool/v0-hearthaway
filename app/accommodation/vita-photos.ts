@@ -9,7 +9,7 @@ export function withVitaRoomPhoto(propertySlug: string, room: AccommodationRoomR
   const category = room.name.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '')
   const source = byProperty[propertySlug]
   const gallery = source?.roomGalleries?.[category]
-  if (gallery?.length) return { ...room, image: gallery[0], images: gallery }
+  if (gallery) return { ...room, image: gallery[0] ?? null, images: gallery, cardCoverUrl: gallery[0] ?? null }
   const image = source?.rooms[category]
   if (!image) return room
   const retained = room.images.filter(url => !source.superseded?.includes(url))
