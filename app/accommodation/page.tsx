@@ -91,26 +91,6 @@ export default async function AccommodationPage({
               advancedFiltersEnabled={false}
               provider={provider}
             />
-
-            <div className="mt-12 flex flex-col items-start justify-between gap-5 rounded-2xl bg-[#00319D] p-6 text-white sm:flex-row sm:items-center sm:p-8">
-              <div>
-                <h2 className="font-heading text-xl font-extrabold sm:text-2xl">
-                  Need help choosing?
-                </h2>
-
-                <p className="mt-2 text-sm leading-relaxed text-white/75">
-                  Our team can help you compare options near your university.
-                </p>
-              </div>
-
-              <Link
-                href="/get-matched"
-                className="brand-cta inline-flex min-h-11 shrink-0 items-center gap-2 px-5 py-3 text-sm font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#00319D]"
-              >
-                Get matched
-                <ArrowRight aria-hidden="true" className="size-4" />
-              </Link>
-            </div>
           </div>
         </section>
       </main>
