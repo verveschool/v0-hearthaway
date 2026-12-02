@@ -4,7 +4,7 @@ Import a complete authorized portfolio and its property/room images with one bat
 
 ## Current scope
 
-The priority order is Scraye, Campus Living Villages, then HousingAnywhere. The owner has confirmed existing working agreements/inventory-sharing discussions with these partners and that they have asked HearthAway to list their inventory. Treat them as existing relationships, not prospects. `partners.json` records the 30 providers advertised on the HearthAway homepage, the five existing source adapters in this repository, and the extra Amber Student entry found only in the repository's partner directory. Backlog tiers are an operational queue, not a statement about contract status.
+The current owner priority is Scraye and Campus Living Villages first, followed by TPP Housing and the smaller direct operators. Homes for Students is being prepared through the StuRents Channel Manager V2 API, subject to live account and permission verification. UniPlaces and HousingAnywhere, plus the very large hostel marketplace whose identity is still to be confirmed, are explicitly deferred until the end. This latest direction supersedes the original importer queue. `partners.json` records the 30 providers advertised on the HearthAway homepage, the five existing source adapters in this repository, the extra Amber Student entry found only in the repository's partner directory, and TPP Housing as a separately owner-requested addition. Backlog tiers are an operational queue, not a statement about contract status.
 
 Configure the intended Supabase catalogue project explicitly. Imports must preserve existing canonical property and room IDs and public slugs.
 
@@ -197,7 +197,9 @@ Operate the MVP as a supervised CLI. Its cooperative lease has serialized heartb
 |---|---|---|
 | Scraye | Authorized agent export or agreed outbound feed | Stable listing and room IDs; rental versus sale; original monthly rent; source referral URL; image reuse scope. Agent brochure sharing and inbound bulk listing uploads are different capabilities. |
 | Campus Living Villages | Partner spreadsheet/feed and image pack, or expressly permitted extraction | Village, room type, academic year, contract length, eligibility, weekly rent and availability. A public UK directory is not a confirmed HearthAway allotment. |
-| HousingAnywhere | Contracted outbound marketplace inventory feed | Listing scope, monthly rent/fees, availability/deletion semantics, images and tracked booking links. Do not implement the inbound JSON feed at developers.housinganywhere.com as an inventory export. |
+| TPP Housing | Website-based acquisition intended; official source not yet identified | Confirm exact provider identity and official URL, then verify complete inventory, stable IDs, terms, image reuse and referral links before implementing. |
+| HousingAnywhere | Contracted outbound marketplace inventory feed; deferred by latest owner direction | Revisit only in the final phase. Confirm feed-use addendum, endpoint/schema, availability/deletion semantics, image hosts and tracked booking links. Do not implement the inbound JSON feed at developers.housinganywhere.com as an inventory export. |
+| UniPlaces | Marketplace / website; deferred by latest owner direction | Revisit only in the final phase after the smaller direct operators are complete and inventory/rights are verified. |
 
 ## Publication gate and scaling
 
