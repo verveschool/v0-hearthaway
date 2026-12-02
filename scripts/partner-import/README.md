@@ -101,7 +101,12 @@ the request cache in private storage. Remove obsolete run directories using the 
 
 The mapping uses the landlord and property IDs for source identity and scopes room IDs to the property. V2 PBSA
 records can describe a room type, so a listing-scoped unit represents records with no individual room details.
-Same-address records are held by the existing duplicate review. Contract IDs use the title, dates and minimum term
+For a reviewed single-building landlord account, the private operator JSON can include a `buildings` array.
+Each entry supplies the `landlord`, a stable `building_id`, `name`, `postcode`, `road_name` and `property_number`
+(use an empty string if StuRents has no number). On each capture, the adapter verifies the mapped address before
+grouping PBSA records into one property. The upstream count still covers every record. Room identity retains the
+source listing ID and individual room ID where present, with photos attached to their source room. Unmapped
+same-address records continue through duplicate review. Contract IDs use the title, dates and minimum term
 because the V2 response does not document a durable ID. Collisions are held for review, and edits to those identifying
 fields can produce a new offer ID. Dated offers retain GB/GBP weekly per-person rent, source stock and restrictions.
 Positive aggregate stock can establish availability for a room-type unit. Availability of an individually named room

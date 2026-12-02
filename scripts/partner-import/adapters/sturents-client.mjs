@@ -99,12 +99,15 @@ export async function captureSturents(client, operator) {
           (page < totalPages ? pagination.next !== page + 1 : ![undefined, null, 0].includes(pagination.next))) {
         throw new Error('Incomplete or inconsistent StuRents V2 properties pagination')
       }
-      for (const property of data.properties) {
-        const id = property?.property_id
+      const properties = data.properties.map(property => {
+        const value = property?.property_id
+        // The V2 schema describes strings, but channel responses also return numeric IDs.
+        const id = Number.isSafeInteger(value) && value > 0 ? String(value) : value
         if (typeof id !== 'string' || !id.trim() || ids.has(id)) throw new Error('Missing or repeated StuRents property ID')
         ids.add(id)
-      }
-      pages.push(data)
+        return { ...property, property_id: id }
+      })
+      pages.push({ version: data.version, pagination, properties })
     }
     accounts.push({ landlord, pages })
   }

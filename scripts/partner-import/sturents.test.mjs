@@ -100,6 +100,19 @@ test('429 defers retries across invocations and keeps credentials out of failure
   assert.equal(requests, 2)
 })
 
+test('numeric IDs in actual V2 responses use the same identity as documented string IDs', async () => {
+  const client = { summary: async () => summary, properties: async () => page([listing(123)]) }
+  const single = { ...operator, landlord_ids: ['A'], expected_count: 1 }
+  const capture = await captureSturents(client, single)
+  assert.equal(capture[0].pages[0].properties[0].property_id, '123')
+  assert.equal(sturentsManifest(capture, partner, observed, 1).properties[0].external_id,
+    manifest([['A', listing('123')]]).properties[0].external_id)
+  client.properties = async () => page([listing(123), listing('123')])
+  await assert.rejects(captureSturents(client, { ...single, expected_count: 2 }), /repeated/)
+  client.properties = async () => page([listing(Number.MAX_SAFE_INTEGER + 1)])
+  await assert.rejects(captureSturents(client, single), /Missing or repeated/)
+})
+
 test('incomplete pages, duplicate IDs and revoked access never produce a complete capture', async () => {
   const single = { ...operator, landlord_ids: ['A'], expected_count: 2 }
   const client = { summary: async () => summary }
@@ -115,6 +128,7 @@ const manifest = (records, observedAt = observed) => sturentsManifest(
 
 test('maps prices, stock, images and explicit room relationships into the importer', () => {
   const stock = listing('Stock', 0)
+  stock.contracts[0].prices = [{ price_per_person_per_week: '180.25', deposit_per_person: '0.00', fee_per_person: '10.00' }]
   const named = listing('Named')
   named.room_details = [{ room_id: '1', room_name: 'Room 1', ensuite: true }, { room_id: '2', room_name: 'Room 2' }]
   named.contracts[0].prices[0].room_name = 'Room 2'
@@ -135,6 +149,30 @@ test('maps prices, stock, images and explicit room relationships into the import
   assert.deepEqual(rooms[1].offers.map(offer => offer.status).sort(), ['unavailable', 'unknown'])
   named.contracts[0].prices[0].room_name = 'wrong'
   assert.throws(() => manifest([['B', named]]), /exactly one/)
+})
+
+test('reviewed PBSA building groups retain room identities and reject address drift', () => {
+  const first = listing('type-1')
+  const second = listing('type-2')
+  first.address = { ...first.address, property_name: 'Example Hall', property_number: '54' }
+  second.address = { ...first.address, property_name: '' }
+  second.room_type = 'Ensuite'
+  second.disabled = true
+  const building = { landlord: 'A', building_id: 'example-hall', name: 'Example Hall',
+    postcode: 'YO1 1AA', road_name: 'Example Road', property_number: '54' }
+  const grouped = records => sturentsManifest([{ landlord: 'A', pages: [page(records)] }], partner, observed, 2, [building])
+  const result = grouped([first, second])
+  assert.equal(result.expected_count, 1)
+  const [property] = result.properties
+  assert.equal(property.name, 'Example Hall')
+  assert.equal(property.address, '54 Example Road')
+  assert.equal(property.rooms.length, 2)
+  assert.notEqual(property.rooms[0].external_id, property.rooms[1].external_id)
+  assert.deepEqual(result, grouped([second, first]))
+  assert.equal(auditManifest(result, { config, now: observed }).counts.create, 1)
+  assert.equal(property.rooms.find(room => room.name === 'Ensuite').offers[0].status, 'unavailable')
+  second.address.postcode = 'YO2 2BB'
+  assert.throws(() => grouped([first, second]), /reviewed building address/)
 })
 
 test('content diffs preserve identifiers and existing catalogue UUIDs across hourly captures', () => {

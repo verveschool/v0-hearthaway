@@ -2,6 +2,8 @@ import { canonicalHash } from '../core.mjs'
 
 function money(value) {
   if (value == null) return null
+  // V2 also serializes monetary values as fixed-point decimal strings.
+  if (typeof value === 'string' && /^\d+(?:\.\d{1,2})?$/.test(value)) value = Number(value)
   const minor = Math.round(value * 100)
   if (typeof value !== 'number' || !Number.isSafeInteger(minor) || minor < 0 || minor / 100 !== value) {
     throw new Error('Invalid StuRents GBP amount')
@@ -116,11 +118,64 @@ function propertyManifest(landlord, property, observedAt) {
   }
 }
 
-export function sturentsManifest(accounts, partner, observedAt, expectedCount) {
-  const properties = accounts.flatMap(({ landlord, pages }) => pages.flatMap(page =>
-    page.properties.map(property => propertyManifest(landlord, property, observedAt)))).sort(byId)
+function buildingManifest(landlord, records, building, observedAt) {
+  // A landlord can cover more than one site. Verify the address on every capture.
+  const { building_id: id, name, postcode, road_name: road, property_number: number = '' } = building
+  const addressKey = value => String(value ?? '').trim().normalize('NFKC').toLowerCase().replace(/\s+/g, ' ')
+  if ([id, name, postcode, road].some(value => typeof value !== 'string' || !value.trim())) {
+    throw new Error('StuRents building mapping needs a stable ID, name, postcode and road')
+  }
+  const sites = new Set(records.map(({ address }) => addressKey(address?.city)))
+  const uprns = new Set(records.map(({ address }) => addressKey(address?.uprn)).filter(Boolean))
+  if (!records.length || sites.size !== 1 || uprns.size > 1 || records.some(property =>
+    property.designation !== 'pbsa' || addressKey(property.address?.postcode) !== addressKey(postcode) ||
+    addressKey(property.address?.road_name) !== addressKey(road) ||
+    addressKey(property.address?.property_number) !== addressKey(number))) {
+    throw new Error('StuRents records no longer match the reviewed building address')
+  }
+  const ordered = [...records].sort((a, b) => Number(a.disabled) - Number(b.disabled) ||
+    a.property_id.localeCompare(b.property_id, 'en'))
+  const listings = ordered.map(property => propertyManifest(landlord, property, observedAt))
+  const first = listings[0]
+  const sourceUrl = new URL(first.source_url)
+  sourceUrl.hash = 'building=' + encodeURIComponent(id)
   return {
-    schema_version: 1, partner, complete: true, expected_count: expectedCount, observed_at: observedAt, properties,
+    ...first,
+    external_id: 'sturents-building:' + canonicalHash([landlord, id]),
+    source_url: sourceUrl.href,
+    listing_reference: id,
+    name,
+    address: [number, road].filter(Boolean).join(' '),
+    property_facts: 'Designation: pbsa',
+    rooms: listings.flatMap((listing, index) => {
+      const property = ordered[index]
+      return listing.rooms.map(room => ({
+        ...room,
+        external_id: listing.external_id + ':' + room.external_id,
+        description: [room.description, listing.property_facts, listing.description].filter(Boolean).join('\n').slice(0, 50000) || null,
+        images: room.images.length ? room.images : listing.images,
+        ...(property.room_details.length && property.room_type ? { name: property.room_type + ' · ' + room.name } : {}),
+      }))
+    }).sort(byId),
+  }
+}
+
+export function sturentsManifest(accounts, partner, observedAt, expectedCount, buildings = []) {
+  const upstreamCount = accounts.reduce((count, { pages }) =>
+    count + pages.reduce((total, page) => total + page.properties.length, 0), 0)
+  if (upstreamCount !== expectedCount) throw new Error('StuRents manifest does not contain the expected upstream records')
+  if (!Array.isArray(buildings) || buildings.some(building => !accounts.some(({ landlord }) => landlord === building?.landlord)) ||
+      new Set(buildings.map(building => building.landlord)).size !== buildings.length) {
+    throw new Error('StuRents building mappings must name distinct approved landlord accounts')
+  }
+  const properties = accounts.flatMap(({ landlord, pages }) => {
+    const records = pages.flatMap(page => page.properties)
+    const building = buildings.find(entry => entry.landlord === landlord)
+    return building ? [buildingManifest(landlord, records, building, observedAt)] :
+      records.map(property => propertyManifest(landlord, property, observedAt))
+  }).sort(byId)
+  return {
+    schema_version: 1, partner, complete: true, expected_count: properties.length, observed_at: observedAt, properties,
   }
 }
 

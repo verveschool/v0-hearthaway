@@ -31,7 +31,7 @@ export async function syncSturents({ mode, partner, baseline, config, operatorPa
     const observedAt = new Date(now()).toISOString()
     const accounts = await captureSturents(client, operator)
     await saveJson(join(run, 'sturents-source.json'), accounts)
-    const manifest = sturentsManifest(accounts, partner, observedAt, operator.expected_count)
+    const manifest = sturentsManifest(accounts, partner, observedAt, operator.expected_count, operator.buildings)
     const input = join(run, 'manifest.json')
     await saveJson(input, manifest)
     const review = join(run, 'review.json')
