@@ -49,6 +49,72 @@ To stage on an approved server, use the same command with `stage` and the server
 
 When projecting a reviewed record, map the selected offer to room.sourceRent with amountMinor, currency and period. Use partnerOffers for each separate contract, retain original photo qualifications privately in the source capture, and use reviewed Supabase Storage URLs for coverImage, gallery and room images. Retain existing catalogue UUIDs, room relationships and editorial fields. The public promotion transaction still requires implementation and review.
 
+## StuRents Channel Manager V2
+
+Homes for Students uses the same batch command and private staging pipeline as other partners.
+The adapter sends only GET requests to the [V2 summary](https://sturents.com/software/developer/channel-summary?version=2)
+and [V2 properties](https://sturents.com/software/developer/properties-list?version=2) endpoints.
+The [general Channel Manager specification](https://api-spec.sturents.com/channel.html) currently describes V3.
+V2 signing follows the [StuRents V2 client](https://github.com/sturents/api-php/blob/2.0.40/src/ChannelClient.php).
+
+After Faraz activates the account, provide `STURENTS_CHANNEL_ID` and `STURENTS_CHANNEL_KEY` through the server's secret
+manager. Keep the operator JSON, current baseline and state directory private and outside the checkout. In the
+operator JSON, use the reviewed StuRents company ID and explicitly list each approved landlord ID under that company.
+Set the independently confirmed count of upstream property records across those accounts, including disabled records.
+
+```json
+{
+  "partner": "homes-for-students",
+  "company_id": "REPLACE_WITH_REVIEWED_COMPANY_ID",
+  "landlord_ids": ["REPLACE_WITH_REVIEWED_LANDLORD_ID"],
+  "expected_count": 1
+}
+```
+
+Run from the repository root on the server. The batch `dry-run` fetches from StuRents and audits the result locally.
+The existing manifest CLI can replay the captured manifest entirely offline.
+
+```sh
+umask 077
+node scripts/partner-import/batch.mjs dry-run homes-for-students "$PRIVATE_DIR/baseline.json" "$PRIVATE_DIR" "$PRIVATE_DIR/sturents-operator.json"
+```
+
+For hourly review, use a server-side scheduler with the server secrets already injected. Example cron entry below.
+Have the scheduler use the same private directory for all operators on the channel and refresh the baseline through
+the existing read-only export when needed. No schedule is installed by this change.
+
+```cron
+0 * * * * cd /srv/hearthaway && umask 077 && /usr/bin/node scripts/partner-import/batch.mjs dry-run homes-for-students /srv/private/import/baseline.json /srv/private/import /srv/private/import/sturents-operator.json
+```
+
+One job at a time owns the private directory. If a process is killed, confirm the worker has exited before removing
+the empty `.sturents.lock` directory. A persisted request cache prevents repeats for at least 15 minutes and
+honours a longer HTTP `Retry-After` on 429. The next scheduled run can resume after the cooldown. Review the expected
+count if inventory changes and review the account list if access changes.
+
+Each run saves `sturents-source.json`, `manifest.json`, `review.json` and `changes.json` as it reaches those steps.
+The change report compares normalized property hashes with the previous successful run, ignoring observation timestamps.
+Missing IDs are recorded for review. Full snapshots remain the staging input, and identical successful batches skip
+restaging against the same target and baseline matches. A changed batch stages through the existing pipeline.
+On staging failure, retry its saved manifest with the existing `stage --resume` command. Keep source captures and
+the request cache in private storage. Remove obsolete run directories using the operator's retention policy.
+
+The mapping uses the landlord and property IDs for source identity and scopes room IDs to the property. V2 PBSA
+records can describe a room type, so a listing-scoped unit represents records with no individual room details.
+Same-address records are held by the existing duplicate review. Contract IDs use the title, dates and minimum term
+because the V2 response does not document a durable ID. Collisions are held for review, and edits to those identifying
+fields can produce a new offer ID. Dated offers retain GB/GBP weekly per-person rent, source stock and restrictions.
+Positive aggregate stock can establish availability for a room-type unit. Availability of an individually named room
+remains unknown when V2 supplies only aggregate stock. Ordered property photos use the original URLs and captions.
+Optional booking URLs, 360 photos, and unmapped fields remain in the private source capture. The manifest source
+URL locates the private API record and is unsuitable as a public referral URL.
+
+For an approved test environment, `batch.mjs stage` uses the existing backend partner registration, permissions and
+image allowlists. The shipped Homes for Students configuration is inactive and its image host must be confirmed against
+the authorized feed. To add an operator, add a standard partner config with `source_type: "sturents-v2"` and the
+operator's approved hosts, then supply a separate private account mapping. GB/GBP is the scope of this mapping.
+Live distribution requires separate confirmation with StuRents.
+
 ## Run the offline pilot now
 
 Requires Node 22 or later. No new dependencies are installed.
