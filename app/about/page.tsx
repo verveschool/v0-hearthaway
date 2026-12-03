@@ -4,6 +4,7 @@ import Footer from '@/components/footer'
 import Link from 'next/link'
 import Image from 'next/image'
 import MatchedCTA from '@/components/matched-cta'
+import { hearthAwayContact } from '@/lib/contact-details'
 import { countries } from '@/lib/country-data'
 
 const values = [
@@ -267,6 +268,23 @@ export default function AboutPage() {
                 buttonText="Get Matched"
                 buttonHref="/get-matched"
               />
+            </div>
+          </div>
+        </section>
+        <section className="bg-white py-16 lg:py-24 px-6" aria-labelledby="company-addresses">
+          <div className="max-w-7xl mx-auto">
+            <h2 id="company-addresses" className="font-heading text-4xl font-bold text-[#1A1A1A] leading-tight mb-8">
+              Company addresses
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div className="bg-[#F7F6F3] rounded-2xl p-7 border border-[#E8E6E1]">
+                <h3 className="font-heading font-bold text-xl text-[#1A1A1A] mb-2">Noida</h3>
+                <p className="text-[#6B6860] leading-relaxed">{hearthAwayContact.address}</p>
+              </div>
+              <div className="bg-[#F7F6F3] rounded-2xl p-7 border border-[#E8E6E1]">
+                <h3 className="font-heading font-bold text-xl text-[#1A1A1A] mb-2">London</h3>
+                <p className="text-[#6B6860] leading-relaxed">{hearthAwayContact.londonAddress}</p>
+              </div>
             </div>
           </div>
         </section>

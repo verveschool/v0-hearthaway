@@ -160,6 +160,10 @@ export default function Footer() {
                   {hearthAwayContact.address}
                 </p>
 
+                <p className="max-w-[220px] text-sm font-medium leading-relaxed">
+                  {hearthAwayContact.londonAddress}
+                </p>
+
                 <p>
                   <Link
                     href="/partners"
