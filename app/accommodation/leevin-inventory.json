@@ -2514,9 +2514,9 @@
           "https://leevinstay.com/wp-content/uploads/2025/10/quarto01.jpg",
           "https://leevinstay.com/wp-content/uploads/2025/10/quarto02.jpg"
         ],
-        "priceFrom": 285,
-        "pricePerNight": 285,
-        "priceLabel": "Est. €285/night · property reference for two adults",
+        "priceFrom": 157,
+        "pricePerNight": 157,
+        "priceLabel": "Est. €157/night · property reference for two adults",
         "available": null,
         "status": null,
         "minimumOccupancy": 1,
@@ -2527,17 +2527,17 @@
         "cardCoverUrl": "https://leevinstay.com/wp-content/uploads/2025/10/quarto01.jpg",
         "priceConfidence": "indicative",
         "priceSourceUrl": "https://www.expedia.ie/Dublin-Hotels-Leevin-Studios.h100428776.Hotel-Information",
-        "pricingBasis": "External property-wide sample for two adults on 28 September 2026, including stated taxes and fees. Actual room type, dates and charges may differ.",
+        "pricingBasis": "External property-wide sample for two adults on 4 January 2027, including stated taxes and fees. Actual room type, dates and charges may differ.",
         "partnerOffers": [
           {
             "id": "external-reference-20261204",
             "rent": {
-              "amountMinor": 28500,
+              "amountMinor": 15700,
               "currency": "EUR",
               "period": "night"
             },
             "conditions": [
-              "External property-wide sample for two adults on 28 September 2026, including stated taxes and fees. Actual room type, dates and charges may differ."
+              "External property-wide sample for two adults on 4 January 2027, including stated taxes and fees. Actual room type, dates and charges may differ."
             ],
             "startDate": null,
             "endDate": null,
@@ -2554,9 +2554,9 @@
           "https://leevinstay.com/wp-content/uploads/2025/10/02.jpg",
           "https://leevinstay.com/wp-content/uploads/2025/10/03.jpg"
         ],
-        "priceFrom": 285,
-        "pricePerNight": 285,
-        "priceLabel": "Est. €285/night · property reference for two adults",
+        "priceFrom": 157,
+        "pricePerNight": 157,
+        "priceLabel": "Est. €157/night · property reference for two adults",
         "available": null,
         "status": null,
         "minimumOccupancy": 2,
@@ -2567,17 +2567,17 @@
         "cardCoverUrl": "https://leevinstay.com/wp-content/uploads/2025/10/01.jpg",
         "priceConfidence": "indicative",
         "priceSourceUrl": "https://www.expedia.ie/Dublin-Hotels-Leevin-Studios.h100428776.Hotel-Information",
-        "pricingBasis": "External property-wide sample for two adults on 28 September 2026, including stated taxes and fees. Actual room type, dates and charges may differ.",
+        "pricingBasis": "External property-wide sample for two adults on 4 January 2027, including stated taxes and fees. Actual room type, dates and charges may differ.",
         "partnerOffers": [
           {
             "id": "external-reference-20261204",
             "rent": {
-              "amountMinor": 28500,
+              "amountMinor": 15700,
               "currency": "EUR",
               "period": "night"
             },
             "conditions": [
-              "External property-wide sample for two adults on 28 September 2026, including stated taxes and fees. Actual room type, dates and charges may differ."
+              "External property-wide sample for two adults on 4 January 2027, including stated taxes and fees. Actual room type, dates and charges may differ."
             ],
             "startDate": null,
             "endDate": null,
@@ -2594,9 +2594,9 @@
           "https://leevinstay.com/wp-content/uploads/2026/01/a2.jpg",
           "https://leevinstay.com/wp-content/uploads/2026/01/a3.jpg"
         ],
-        "priceFrom": 285,
-        "pricePerNight": 285,
-        "priceLabel": "Est. €285/night · property reference for two adults",
+        "priceFrom": 157,
+        "pricePerNight": 157,
+        "priceLabel": "Est. €157/night · property reference for two adults",
         "available": null,
         "status": null,
         "minimumOccupancy": 2,
@@ -2607,17 +2607,17 @@
         "cardCoverUrl": "https://leevinstay.com/wp-content/uploads/2026/01/a1.jpg",
         "priceConfidence": "indicative",
         "priceSourceUrl": "https://www.expedia.ie/Dublin-Hotels-Leevin-Studios.h100428776.Hotel-Information",
-        "pricingBasis": "External property-wide sample for two adults on 28 September 2026, including stated taxes and fees. Actual room type, dates and charges may differ.",
+        "pricingBasis": "External property-wide sample for two adults on 4 January 2027, including stated taxes and fees. Actual room type, dates and charges may differ.",
         "partnerOffers": [
           {
             "id": "external-reference-20261204",
             "rent": {
-              "amountMinor": 28500,
+              "amountMinor": 15700,
               "currency": "EUR",
               "period": "night"
             },
             "conditions": [
-              "External property-wide sample for two adults on 28 September 2026, including stated taxes and fees. Actual room type, dates and charges may differ."
+              "External property-wide sample for two adults on 4 January 2027, including stated taxes and fees. Actual room type, dates and charges may differ."
             ],
             "startDate": null,
             "endDate": null,
@@ -2644,10 +2644,10 @@
     "depositNote": null,
     "distance": null,
     "universities": [],
-    "propertyPriceFrom": 285,
-    "propertyPriceLabel": "Est. €285/night · property reference for two adults",
+    "propertyPriceFrom": 157,
+    "propertyPriceLabel": "Est. €157/night · property reference for two adults",
     "propertyPriceConfidence": "indicative",
-    "propertyPricingBasis": "External property-wide sample for two adults on 28 September 2026, including stated taxes and fees. Actual room type, dates and charges may differ.",
+    "propertyPricingBasis": "External property-wide sample for two adults on 4 January 2027, including stated taxes and fees. Actual room type, dates and charges may differ.",
     "propertyPriceSourceUrl": "https://www.expedia.ie/Dublin-Hotels-Leevin-Studios.h100428776.Hotel-Information"
   }
 ]
