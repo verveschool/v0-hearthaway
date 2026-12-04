@@ -9,13 +9,46 @@ import Navigation from '@/components/navigation'
 import PageBanner from '@/components/page-banner'
 import { getProviderPage, providerPages } from '@/lib/provider-pages'
 
+const LEEVIN_SOCIAL_IMAGE = 'https://media-cdn.holidaycheck.com/image/fetch/w_640%2Ch_480%2Cc_fit%2Cq_auto%2Cf_auto/https%3A%2F%2Fi.travelapi.com%2Flodging%2F101000000%2F100620000%2F100615100%2F100615042%2F176adf9a.jpg'
+
 export const dynamic = 'force-dynamic'
 type Props = { params: Promise<{ slug: string }> }
 export function generateStaticParams() { return providerPages.map(({ slug }) => ({ slug })) }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const provider = getProviderPage((await params).slug)
   if (!provider) return { title: 'Provider not found' }
-  return { title: `${provider.name} accommodation | HearthAway`, description: `Explore ${provider.name} properties and room types listed on HearthAway and compare costs, locations and tenancy terms.`, alternates: { canonical: `/providers/${provider.slug}` } }
+
+  const title = `${provider.name} accommodation | HearthAway`
+  const description = `Explore ${provider.name} properties and room types listed on HearthAway and compare costs, locations and tenancy terms.`
+
+  return {
+    title,
+    description,
+    alternates: { canonical: `/providers/${provider.slug}` },
+    ...(provider.slug === 'leevin-stay'
+      ? {
+          openGraph: {
+            title: 'Leevin Stay accommodation',
+            description: 'Explore Leevin Stay properties on HearthAway.',
+            url: 'https://www.hearthaway.com/providers/leevin-stay',
+            siteName: 'HearthAway',
+            type: 'website',
+            images: [{
+              url: LEEVIN_SOCIAL_IMAGE,
+              width: 640,
+              height: 480,
+              alt: 'Leevin Stay rooftop terrace with the original Leevin Terrace mural',
+            }],
+          },
+          twitter: {
+            card: 'summary_large_image',
+            title: 'Leevin Stay accommodation',
+            description: 'Explore Leevin Stay properties on HearthAway.',
+            images: [LEEVIN_SOCIAL_IMAGE],
+          },
+        }
+      : {}),
+  }
 }
 export default async function ProviderPage({ params }: Props) {
   const provider = getProviderPage((await params).slug)
