@@ -37,7 +37,8 @@ export default async function ProviderPage({ params }: Props) {
           {result.listings.length ? <div className="mt-5 space-y-4">
             <LandingPropertyCards listings={result.listings} />
             <p className="text-sm text-[#4C4A45]">{PRICE_AVAILABILITY_NOTICE}</p>
-            <Link href={catalogueUrl} className="inline-block font-semibold text-[#00319D] underline underline-offset-4">Browse all {provider.name} properties</Link>
+            <Link href={`/accommodation/rooms?provider=${encodeURIComponent(provider.catalogue)}`} className="block font-semibold text-[#00319D] underline underline-offset-4">Browse all {provider.name} rooms</Link>
+            {result.total > result.listings.length && <Link href={catalogueUrl} className="inline-block font-semibold text-[#00319D] underline underline-offset-4">Browse all {provider.name} properties</Link>}
           </div> : <p className="mt-4 rounded-xl border border-[#E8E6E1] bg-white p-5 text-[#4C4A45]">There are currently no {provider.name} properties listed on HearthAway.</p>}
         </section>
         <section aria-labelledby="provider-terms" className="rounded-2xl border border-[#E8E6E1] bg-white p-6 sm:p-8">

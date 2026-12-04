@@ -1,5 +1,6 @@
 'use client'
 
+import { providerPages } from '@/lib/provider-pages'
 import { getCardPriceLabel, photoNotice, PRICE_AVAILABILITY_NOTICE } from '@/app/accommodation/presentation'
 import { cardCover } from '@/app/accommodation/card-cover'
 import CardGallery from './card-gallery'
@@ -73,13 +74,11 @@ export function PropertyCard({ listing, filters, compact = false }: {
           <h2 className="font-heading text-xl font-extrabold leading-snug text-[#1A1A1A] group-hover:text-[#00319D] sm:text-2xl">
             {listing.name}
           </h2>
-          {buildingNames.length ? <p className="mt-2 text-sm font-medium leading-relaxed text-[#6B6860]">{buildingNames.join(' · ')}</p> : null}
-          {listing.address ? (
             <p className="mt-3 flex items-start gap-2 text-sm leading-relaxed text-[#6B6860]">
               <MapPin aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-[#00319D]" />
-              <span>{listing.address}</span>
+              <span>{listing.address || [listing.city, listing.country].filter(Boolean).join(', ')}</span>
             </p>
-          ) : null}
+          {buildingNames.length ? <p className="mt-2 text-sm font-medium leading-relaxed text-[#6B6860]">{buildingNames.join(' · ')}</p> : null}
           {listing.description ? <p className="mt-4 line-clamp-3 text-sm leading-relaxed text-[#4C4A45]">{listing.description}</p> : null}
         </div>
 
@@ -141,12 +140,20 @@ export default function AccommodationListings({
     return () => observer.disconnect()
   }, [hasMore])
 
-  const clearUrl = provider ? `/accommodation?provider=${encodeURIComponent(provider)}` : '/accommodation'
+  const clearUrl = '/accommodation'
 
   return (
     <div>
-      <form method="get" className="grid gap-3 rounded-2xl border border-[#E8E6E1] bg-white p-4 sm:grid-cols-[minmax(0,1fr)_220px_auto] sm:items-end sm:p-5">
-        {provider ? <input type="hidden" name="provider" value={provider} /> : null}
+      <form method="get" className="grid gap-3 rounded-2xl border border-[#E8E6E1] bg-white p-4 sm:grid-cols-2 lg:grid-cols-4 sm:items-end sm:p-5">
+        <label className="flex flex-col gap-2 text-sm font-semibold text-[#333333]">
+          Provider
+          <select name="provider" defaultValue={provider ?? ''} className="min-h-11 rounded-xl border border-[#D8D5CE] bg-white px-3 text-base font-normal focus-visible:ring-2 focus-visible:ring-[#00319D]">
+            <option value="">All providers</option>
+            {[...providerPages, { slug: 'stacey', name: 'STACEY' }, { slug: 'vita-student', name: 'Vita Student' }].map(option =>
+              <option key={option.slug} value={option.slug}>{option.name}</option>
+            )}
+          </select>
+        </label>
         <label className="flex flex-col gap-2 text-sm font-semibold text-[#333333]">
           <span>Search properties</span>
           <input
