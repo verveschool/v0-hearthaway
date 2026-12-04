@@ -206,6 +206,7 @@ test('scheduled entry produces existing importer review and skips an identical s
   await writeFile(baseline, '{"properties":[]}')
   await writeFile(operatorPath, JSON.stringify({ ...operator, landlord_ids: ['A'], expected_count: 1 }))
   let stageCalls = 0
+  let record = listing('A')
   let time = Date.parse(observed)
   const options = {
     mode: 'stage', partner, baseline, config: configPath.pathname, operatorPath, root, run,
@@ -215,7 +216,7 @@ test('scheduled entry produces existing importer review and skips an identical s
       HEARTHAWAY_IMPORT_PROJECT_REF: 'abcdefghijklmnopqrst', HEARTHAWAY_IMPORT_SERVER_KEY: 'sb_secret_test_only',
     },
     now: () => time,
-    fetcher: async url => Response.json(url.pathname.endsWith('/summary') ? summary : page([listing('A')])),
+    fetcher: async url => Response.json(url.pathname.endsWith('/summary') ? summary : page([record])),
     importCommand: async args => {
       if (args[0] === 'stage') {
         stageCalls++
@@ -234,4 +235,37 @@ test('scheduled entry produces existing importer review and skips an identical s
   assert.equal(stageCalls, 1)
   assert.deepEqual(JSON.parse(await readFile(join(second, 'changes.json'), 'utf8')),
     { added: [], changed: [], missing: [], stage_reused: true, stage_run: 'run-1' })
+
+  const followup = async (name, mode = 'stage') => {
+    time += 24 * 60 * 60_000
+    const directory = join(root, name)
+    await mkdir(directory)
+    const status = await syncSturents({ ...options, run: directory, mode })
+    const report = JSON.parse(await readFile(join(directory, 'snapshot-review.json'), 'utf8'))
+    return { status, report }
+  }
+
+  record = listing('A')
+  record.contracts[0].prices[0].price_per_person_per_week = 195
+  const updated = await followup('price-update', 'dry-run')
+  assert.equal(updated.status, 0)
+  assert.equal(updated.report.room_count, 1)
+  assert.equal(updated.report.offer_count, 1)
+  assert.deepEqual(updated.report.changed_prices.map(({ previous_minor, current_minor }) => [previous_minor, current_minor]), [[18025, 19500]])
+
+  record.contracts[0].start_date = '2025-01-01'
+  record.contracts[0].end_date = '2025-12-30'
+  const expired = await followup('expired-price', 'dry-run')
+  assert.equal(expired.status, 0)
+  assert.equal(expired.report.missing_offers.length, 1)
+  assert.deepEqual(expired.report.held_prices.map(item => item.reasons), [['expired_contract']])
+
+  record.address.property_name = 'Beaverbank Place'
+  record.address.city = 'Edinburgh'
+  const withdrawn = await followup('withdrawn')
+  assert.equal(withdrawn.status, 1)
+  assert.equal(stageCalls, 1)
+  assert.ok(withdrawn.report.withdrawn.some(item => item.property_id === 'A' && item.city === 'Edinburgh'))
+  const state = JSON.parse(await readFile(join(root, partner + '-sturents-state.json'), 'utf8'))
+  assert.equal(state.observed_at, withdrawn.report.compared_with)
 })

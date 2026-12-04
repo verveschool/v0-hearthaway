@@ -57,47 +57,26 @@ and [V2 properties](https://sturents.com/software/developer/properties-list?vers
 The [general Channel Manager specification](https://api-spec.sturents.com/channel.html) currently describes V3.
 V2 signing follows the [StuRents V2 client](https://github.com/sturents/api-php/blob/2.0.40/src/ChannelClient.php).
 
-After Faraz activates the account, provide `STURENTS_CHANNEL_ID` and `STURENTS_CHANNEL_KEY` through the server's secret
-manager. Keep the operator JSON, current baseline and state directory private and outside the checkout. In the
-operator JSON, use the reviewed StuRents company ID and explicitly list each approved landlord ID under that company.
-Set the independently confirmed count of upstream property records across those accounts, including disabled records.
-
-```json
-{
-  "partner": "homes-for-students",
-  "company_id": "REPLACE_WITH_REVIEWED_COMPANY_ID",
-  "landlord_ids": ["REPLACE_WITH_REVIEWED_LANDLORD_ID"],
-  "expected_count": 1
-}
-```
-
-Run from the repository root on the server. The batch `dry-run` fetches from StuRents and audits the result locally.
-The existing manifest CLI can replay the captured manifest entirely offline.
-
-```sh
-umask 077
-node scripts/partner-import/batch.mjs dry-run homes-for-students "$PRIVATE_DIR/baseline.json" "$PRIVATE_DIR" "$PRIVATE_DIR/sturents-operator.json"
-```
-
-For hourly review, use a server-side scheduler with the server secrets already injected. Example cron entry below.
-Have the scheduler use the same private directory for all operators on the channel and refresh the baseline through
-the existing read-only export when needed. No schedule is installed by this change.
-
-```cron
-0 * * * * cd /srv/hearthaway && umask 077 && /usr/bin/node scripts/partner-import/batch.mjs dry-run homes-for-students /srv/private/import/baseline.json /srv/private/import /srv/private/import/sturents-operator.json
-```
+StuRents confirmed that HearthAway is Live, the channel keys were regenerated, and Homes for Students can select
+the distributed accounts. Confirm the actual account selection in Channel Manager before using the feed.
+Use the [first live review runbook](../../docs/sturents-first-live-import.md) for the private operator JSON, secure
+commands, daily schedule, acceptance checks and staging permissions. Daily review uses complete snapshots;
+StuRents V2 has no incremental fetch mode.
 
 One job at a time owns the private directory. If a process is killed, confirm the worker has exited before removing
 the empty `.sturents.lock` directory. A persisted request cache prevents repeats for at least 15 minutes and
 honours a longer HTTP `Retry-After` on 429. The next scheduled run can resume after the cooldown. Review the expected
 count if inventory changes and review the account list if access changes.
 
-Each run saves `sturents-source.json`, `manifest.json`, `review.json` and `changes.json` as it reaches those steps.
-The change report compares normalized property hashes with the previous successful run, ignoring observation timestamps.
-Missing IDs are recorded for review. Full snapshots remain the staging input, and identical successful batches skip
-restaging against the same target and baseline matches. A changed batch stages through the existing pipeline.
-On staging failure, retry its saved manifest with the existing `stage --resume` command. Keep source captures and
-the request cache in private storage. Remove obsolete run directories using the operator's retention policy.
+Each run saves `sturents-source.json`, `manifest.json`, `review.json`, `changes.json` and `snapshot-review.json`
+as it reaches those steps. The change report compares normalized property hashes with the previous successful run
+in the same account scope, ignoring observation timestamps. The snapshot review also records room and offer removals,
+price changes, rates held from public use and withdrawn-property matches. A withdrawal match blocks the batch and
+preserves the prior checkpoint. Missing IDs are review candidates. Full snapshots remain the staging input, and
+identical successful batches skip restaging against the same target and baseline matches. On staging failure,
+retry its saved manifest with the existing `stage --resume` command after reviewing the matching snapshot evidence.
+Keep source captures and the request cache in private storage. Remove obsolete run directories using the operator's
+retention policy.
 
 The mapping uses the landlord and property IDs for source identity and scopes room IDs to the property. V2 PBSA
 records can describe a room type, so a listing-scoped unit represents records with no individual room details.
