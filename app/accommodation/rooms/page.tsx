@@ -12,7 +12,7 @@ import Footer from '@/components/footer'
 import {
   getAccommodationProviderName,
 } from '@/app/accommodation/listing-data'
-import { getCardPriceLabel, getRoomPriceDisplay } from '@/app/accommodation/presentation'
+import { getCardPriceLabel, getRoomPriceDisplay, PRICE_AVAILABILITY_NOTICE } from '@/app/accommodation/presentation'
 
 const getCities = cache(catalogueCities)
 const getRoomPage = cache((provider: string | undefined, city: string, query: string, page: string | undefined, sort: string | undefined) =>
@@ -142,6 +142,8 @@ export default async function RoomsPage({ searchParams }: RoomsPageProps) {
           <p className="mt-6 text-sm text-[#6B6860]">
             {result?.total ?? rooms.length} room {(result?.total ?? rooms.length) === 1 ? 'type' : 'types'}
           </p>
+
+          <p className="mt-2 text-xs text-[#6B6860]">{PRICE_AVAILABILITY_NOTICE}</p>
 
           {rooms.length ? (
             <div className="mt-5 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
