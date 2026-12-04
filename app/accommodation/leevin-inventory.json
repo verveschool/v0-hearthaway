@@ -13,9 +13,9 @@
         "description": "Quadruple accommodation in St Joseph, Dublin, with access to a shared kitchen and common areas. Bills, Wi-Fi and weekly cleaning are included. Contact HearthAway for current dates and terms.",
         "image": null,
         "images": [],
-        "priceFrom": null,
+        "priceFrom": 203,
         "pricePerNight": null,
-        "priceLabel": null,
+        "priceLabel": "€203/week per person · 9+ weeks (2027)",
         "available": null,
         "status": null,
         "minimumOccupancy": null,
@@ -27,16 +27,63 @@
         "configuration": "Quadruple",
         "sourceUrl": "https://leevinstay.com/stay-student/",
         "catalogueSlug": "leevin-dublin-st-joseph--quadruple",
-        "cardCoverUrl": null
+        "cardCoverUrl": null,
+        "priceConfidence": "indicative",
+        "priceSourceUrl": "https://leevinstay.com/stay-student/",
+        "pricingBasis": "Leevin Stay’s 2027 rate per person per week for stays of nine weeks or more. Shorter stays have different weekly rates. Confirm current availability and terms. Mixed-gender rooms may have a lower rate.",
+        "partnerOffers": [
+          {
+            "id": "leevin-2027-shared-4-1",
+            "rent": {
+              "amountMinor": 24500,
+              "currency": "EUR",
+              "period": "week"
+            },
+            "conditions": [
+              "2027 · 1–3 weeks · €245 per person per week"
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          },
+          {
+            "id": "leevin-2027-shared-4-4",
+            "rent": {
+              "amountMinor": 22400,
+              "currency": "EUR",
+              "period": "week"
+            },
+            "conditions": [
+              "2027 · 4–8 weeks · €224 per person per week"
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          },
+          {
+            "id": "leevin-2027-shared-4-9",
+            "rent": {
+              "amountMinor": 20300,
+              "currency": "EUR",
+              "period": "week"
+            },
+            "conditions": [
+              "2027 · 9+ weeks · €203 per person per week"
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          }
+        ]
       },
       {
         "name": "Triple",
         "description": "Triple accommodation in St Joseph, Dublin, with access to a shared kitchen and common areas. Bills, Wi-Fi and weekly cleaning are included. Contact HearthAway for current dates and terms.",
         "image": null,
         "images": [],
-        "priceFrom": null,
+        "priceFrom": 224,
         "pricePerNight": null,
-        "priceLabel": null,
+        "priceLabel": "€224/week per person · 9+ weeks (2027)",
         "available": null,
         "status": null,
         "minimumOccupancy": null,
@@ -48,16 +95,63 @@
         "configuration": "Triple",
         "sourceUrl": "https://leevinstay.com/stay-student/",
         "catalogueSlug": "leevin-dublin-st-joseph--triple",
-        "cardCoverUrl": null
+        "cardCoverUrl": null,
+        "priceConfidence": "indicative",
+        "priceSourceUrl": "https://leevinstay.com/stay-student/",
+        "pricingBasis": "Leevin Stay’s 2027 rate per person per week for stays of nine weeks or more. Shorter stays have different weekly rates. Confirm current availability and terms. Mixed-gender rooms may have a lower rate.",
+        "partnerOffers": [
+          {
+            "id": "leevin-2027-shared-3-1",
+            "rent": {
+              "amountMinor": 27300,
+              "currency": "EUR",
+              "period": "week"
+            },
+            "conditions": [
+              "2027 · 1–3 weeks · €273 per person per week"
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          },
+          {
+            "id": "leevin-2027-shared-3-4",
+            "rent": {
+              "amountMinor": 25200,
+              "currency": "EUR",
+              "period": "week"
+            },
+            "conditions": [
+              "2027 · 4–8 weeks · €252 per person per week"
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          },
+          {
+            "id": "leevin-2027-shared-3-9",
+            "rent": {
+              "amountMinor": 22400,
+              "currency": "EUR",
+              "period": "week"
+            },
+            "conditions": [
+              "2027 · 9+ weeks · €224 per person per week"
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          }
+        ]
       },
       {
         "name": "Twin",
         "description": "Twin accommodation in St Joseph, Dublin, with access to a shared kitchen and common areas. Bills, Wi-Fi and weekly cleaning are included. Contact HearthAway for current dates and terms.",
         "image": null,
         "images": [],
-        "priceFrom": null,
+        "priceFrom": 238,
         "pricePerNight": null,
-        "priceLabel": null,
+        "priceLabel": "€238/week per person · 9+ weeks (2027)",
         "available": null,
         "status": null,
         "minimumOccupancy": null,
@@ -69,7 +163,54 @@
         "configuration": "Twin",
         "sourceUrl": "https://leevinstay.com/stay-student/",
         "catalogueSlug": "leevin-dublin-st-joseph--twin",
-        "cardCoverUrl": null
+        "cardCoverUrl": null,
+        "priceConfidence": "indicative",
+        "priceSourceUrl": "https://leevinstay.com/stay-student/",
+        "pricingBasis": "Leevin Stay’s 2027 rate per person per week for stays of nine weeks or more. Shorter stays have different weekly rates. Confirm current availability and terms. Mixed-gender rooms may have a lower rate.",
+        "partnerOffers": [
+          {
+            "id": "leevin-2027-shared-2-1",
+            "rent": {
+              "amountMinor": 29400,
+              "currency": "EUR",
+              "period": "week"
+            },
+            "conditions": [
+              "2027 · 1–3 weeks · €294 per person per week"
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          },
+          {
+            "id": "leevin-2027-shared-2-4",
+            "rent": {
+              "amountMinor": 26600,
+              "currency": "EUR",
+              "period": "week"
+            },
+            "conditions": [
+              "2027 · 4–8 weeks · €266 per person per week"
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          },
+          {
+            "id": "leevin-2027-shared-2-9",
+            "rent": {
+              "amountMinor": 23800,
+              "currency": "EUR",
+              "period": "week"
+            },
+            "conditions": [
+              "2027 · 9+ weeks · €238 per person per week"
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          }
+        ]
       }
     ],
     "buildings": [],
@@ -92,7 +233,12 @@
     "contractTerms": [],
     "depositNote": null,
     "distance": null,
-    "universities": []
+    "universities": [],
+    "propertyPriceFrom": 203,
+    "propertyPriceLabel": "€203/week per person · 9+ weeks (2027)",
+    "propertyPriceConfidence": "indicative",
+    "propertyPricingBasis": "Leevin Stay’s 2027 rate per person per week for stays of nine weeks or more. Shorter stays have different weekly rates. Confirm current availability and terms. Mixed-gender rooms may have a lower rate.",
+    "propertyPriceSourceUrl": "https://leevinstay.com/stay-student/"
   },
   {
     "name": "Richmond",
@@ -108,9 +254,9 @@
         "description": "Quadruple accommodation in Richmond, Dublin, with access to a shared kitchen and common areas. Bills, Wi-Fi and weekly cleaning are included. Contact HearthAway for current dates and terms.",
         "image": null,
         "images": [],
-        "priceFrom": null,
+        "priceFrom": 203,
         "pricePerNight": null,
-        "priceLabel": null,
+        "priceLabel": "€203/week per person · 9+ weeks (2027)",
         "available": null,
         "status": null,
         "minimumOccupancy": null,
@@ -122,16 +268,63 @@
         "configuration": "Quadruple",
         "sourceUrl": "https://leevinstay.com/stay-student/",
         "catalogueSlug": "leevin-dublin-richmond--quadruple",
-        "cardCoverUrl": null
+        "cardCoverUrl": null,
+        "priceConfidence": "indicative",
+        "priceSourceUrl": "https://leevinstay.com/stay-student/",
+        "pricingBasis": "Leevin Stay’s 2027 rate per person per week for stays of nine weeks or more. Shorter stays have different weekly rates. Confirm current availability and terms. Mixed-gender rooms may have a lower rate.",
+        "partnerOffers": [
+          {
+            "id": "leevin-2027-shared-4-1",
+            "rent": {
+              "amountMinor": 24500,
+              "currency": "EUR",
+              "period": "week"
+            },
+            "conditions": [
+              "2027 · 1–3 weeks · €245 per person per week"
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          },
+          {
+            "id": "leevin-2027-shared-4-4",
+            "rent": {
+              "amountMinor": 22400,
+              "currency": "EUR",
+              "period": "week"
+            },
+            "conditions": [
+              "2027 · 4–8 weeks · €224 per person per week"
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          },
+          {
+            "id": "leevin-2027-shared-4-9",
+            "rent": {
+              "amountMinor": 20300,
+              "currency": "EUR",
+              "period": "week"
+            },
+            "conditions": [
+              "2027 · 9+ weeks · €203 per person per week"
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          }
+        ]
       },
       {
         "name": "Triple",
         "description": "Triple accommodation in Richmond, Dublin, with access to a shared kitchen and common areas. Bills, Wi-Fi and weekly cleaning are included. Contact HearthAway for current dates and terms.",
         "image": null,
         "images": [],
-        "priceFrom": null,
+        "priceFrom": 224,
         "pricePerNight": null,
-        "priceLabel": null,
+        "priceLabel": "€224/week per person · 9+ weeks (2027)",
         "available": null,
         "status": null,
         "minimumOccupancy": null,
@@ -143,16 +336,63 @@
         "configuration": "Triple",
         "sourceUrl": "https://leevinstay.com/stay-student/",
         "catalogueSlug": "leevin-dublin-richmond--triple",
-        "cardCoverUrl": null
+        "cardCoverUrl": null,
+        "priceConfidence": "indicative",
+        "priceSourceUrl": "https://leevinstay.com/stay-student/",
+        "pricingBasis": "Leevin Stay’s 2027 rate per person per week for stays of nine weeks or more. Shorter stays have different weekly rates. Confirm current availability and terms. Mixed-gender rooms may have a lower rate.",
+        "partnerOffers": [
+          {
+            "id": "leevin-2027-shared-3-1",
+            "rent": {
+              "amountMinor": 27300,
+              "currency": "EUR",
+              "period": "week"
+            },
+            "conditions": [
+              "2027 · 1–3 weeks · €273 per person per week"
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          },
+          {
+            "id": "leevin-2027-shared-3-4",
+            "rent": {
+              "amountMinor": 25200,
+              "currency": "EUR",
+              "period": "week"
+            },
+            "conditions": [
+              "2027 · 4–8 weeks · €252 per person per week"
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          },
+          {
+            "id": "leevin-2027-shared-3-9",
+            "rent": {
+              "amountMinor": 22400,
+              "currency": "EUR",
+              "period": "week"
+            },
+            "conditions": [
+              "2027 · 9+ weeks · €224 per person per week"
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          }
+        ]
       },
       {
         "name": "Twin",
         "description": "Twin accommodation in Richmond, Dublin, with access to a shared kitchen and common areas. Bills, Wi-Fi and weekly cleaning are included. Contact HearthAway for current dates and terms.",
         "image": null,
         "images": [],
-        "priceFrom": null,
+        "priceFrom": 238,
         "pricePerNight": null,
-        "priceLabel": null,
+        "priceLabel": "€238/week per person · 9+ weeks (2027)",
         "available": null,
         "status": null,
         "minimumOccupancy": null,
@@ -164,16 +404,63 @@
         "configuration": "Twin",
         "sourceUrl": "https://leevinstay.com/stay-student/",
         "catalogueSlug": "leevin-dublin-richmond--twin",
-        "cardCoverUrl": null
+        "cardCoverUrl": null,
+        "priceConfidence": "indicative",
+        "priceSourceUrl": "https://leevinstay.com/stay-student/",
+        "pricingBasis": "Leevin Stay’s 2027 rate per person per week for stays of nine weeks or more. Shorter stays have different weekly rates. Confirm current availability and terms. Mixed-gender rooms may have a lower rate.",
+        "partnerOffers": [
+          {
+            "id": "leevin-2027-shared-2-1",
+            "rent": {
+              "amountMinor": 29400,
+              "currency": "EUR",
+              "period": "week"
+            },
+            "conditions": [
+              "2027 · 1–3 weeks · €294 per person per week"
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          },
+          {
+            "id": "leevin-2027-shared-2-4",
+            "rent": {
+              "amountMinor": 26600,
+              "currency": "EUR",
+              "period": "week"
+            },
+            "conditions": [
+              "2027 · 4–8 weeks · €266 per person per week"
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          },
+          {
+            "id": "leevin-2027-shared-2-9",
+            "rent": {
+              "amountMinor": 23800,
+              "currency": "EUR",
+              "period": "week"
+            },
+            "conditions": [
+              "2027 · 9+ weeks · €238 per person per week"
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          }
+        ]
       },
       {
         "name": "Private room",
         "description": "Private room accommodation in Richmond, Dublin, with access to a shared kitchen and common areas. Bills, Wi-Fi and weekly cleaning are included. Contact HearthAway for current dates and terms.",
         "image": null,
         "images": [],
-        "priceFrom": null,
+        "priceFrom": 287,
         "pricePerNight": null,
-        "priceLabel": null,
+        "priceLabel": "€287/week per person · 9+ weeks (2027)",
         "available": null,
         "status": null,
         "minimumOccupancy": null,
@@ -185,7 +472,54 @@
         "configuration": "Private room",
         "sourceUrl": "https://leevinstay.com/stay-student/",
         "catalogueSlug": "leevin-dublin-richmond--private-room",
-        "cardCoverUrl": null
+        "cardCoverUrl": null,
+        "priceConfidence": "indicative",
+        "priceSourceUrl": "https://leevinstay.com/stay-student/",
+        "pricingBasis": "Leevin Stay’s 2027 rate per person per week for stays of nine weeks or more. Shorter stays have different weekly rates. Confirm current availability and terms.",
+        "partnerOffers": [
+          {
+            "id": "leevin-2027-private-1",
+            "rent": {
+              "amountMinor": 35000,
+              "currency": "EUR",
+              "period": "week"
+            },
+            "conditions": [
+              "2027 · 1–3 weeks · €350 per person per week"
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          },
+          {
+            "id": "leevin-2027-private-4",
+            "rent": {
+              "amountMinor": 31500,
+              "currency": "EUR",
+              "period": "week"
+            },
+            "conditions": [
+              "2027 · 4–8 weeks · €315 per person per week"
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          },
+          {
+            "id": "leevin-2027-private-9",
+            "rent": {
+              "amountMinor": 28700,
+              "currency": "EUR",
+              "period": "week"
+            },
+            "conditions": [
+              "2027 · 9+ weeks · €287 per person per week"
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          }
+        ]
       }
     ],
     "buildings": [],
@@ -208,7 +542,12 @@
     "contractTerms": [],
     "depositNote": null,
     "distance": null,
-    "universities": []
+    "universities": [],
+    "propertyPriceFrom": 203,
+    "propertyPriceLabel": "€203/week per person · 9+ weeks (2027)",
+    "propertyPriceConfidence": "indicative",
+    "propertyPricingBasis": "Leevin Stay’s 2027 rate per person per week for stays of nine weeks or more. Shorter stays have different weekly rates. Confirm current availability and terms. Mixed-gender rooms may have a lower rate.",
+    "propertyPriceSourceUrl": "https://leevinstay.com/stay-student/"
   },
   {
     "name": "Glandore",
@@ -224,9 +563,9 @@
         "description": "Quadruple accommodation in Glandore, Cork, with access to a shared kitchen and common areas. Bills, Wi-Fi and weekly cleaning are included. Contact HearthAway for current dates and terms.",
         "image": null,
         "images": [],
-        "priceFrom": null,
+        "priceFrom": 161,
         "pricePerNight": null,
-        "priceLabel": null,
+        "priceLabel": "€161/week per person · 9+ weeks (2027)",
         "available": null,
         "status": null,
         "minimumOccupancy": null,
@@ -238,16 +577,63 @@
         "configuration": "Quadruple",
         "sourceUrl": "https://leevinstay.com/stay-student/",
         "catalogueSlug": "leevin-cork-glandore--quadruple",
-        "cardCoverUrl": null
+        "cardCoverUrl": null,
+        "priceConfidence": "indicative",
+        "priceSourceUrl": "https://leevinstay.com/stay-student/",
+        "pricingBasis": "Leevin Stay’s 2027 rate per person per week for stays of nine weeks or more. Shorter stays have different weekly rates. Confirm current availability and terms. Mixed-gender rooms may have a lower rate.",
+        "partnerOffers": [
+          {
+            "id": "leevin-2027-shared-4-1",
+            "rent": {
+              "amountMinor": 18900,
+              "currency": "EUR",
+              "period": "week"
+            },
+            "conditions": [
+              "2027 · 1–3 weeks · €189 per person per week"
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          },
+          {
+            "id": "leevin-2027-shared-4-4",
+            "rent": {
+              "amountMinor": 17500,
+              "currency": "EUR",
+              "period": "week"
+            },
+            "conditions": [
+              "2027 · 4–8 weeks · €175 per person per week"
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          },
+          {
+            "id": "leevin-2027-shared-4-9",
+            "rent": {
+              "amountMinor": 16100,
+              "currency": "EUR",
+              "period": "week"
+            },
+            "conditions": [
+              "2027 · 9+ weeks · €161 per person per week"
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          }
+        ]
       },
       {
         "name": "Triple",
         "description": "Triple accommodation in Glandore, Cork, with access to a shared kitchen and common areas. Bills, Wi-Fi and weekly cleaning are included. Contact HearthAway for current dates and terms.",
         "image": null,
         "images": [],
-        "priceFrom": null,
+        "priceFrom": 168,
         "pricePerNight": null,
-        "priceLabel": null,
+        "priceLabel": "€168/week per person · 9+ weeks (2027)",
         "available": null,
         "status": null,
         "minimumOccupancy": null,
@@ -259,16 +645,63 @@
         "configuration": "Triple",
         "sourceUrl": "https://leevinstay.com/stay-student/",
         "catalogueSlug": "leevin-cork-glandore--triple",
-        "cardCoverUrl": null
+        "cardCoverUrl": null,
+        "priceConfidence": "indicative",
+        "priceSourceUrl": "https://leevinstay.com/stay-student/",
+        "pricingBasis": "Leevin Stay’s 2027 rate per person per week for stays of nine weeks or more. Shorter stays have different weekly rates. Confirm current availability and terms. Mixed-gender rooms may have a lower rate.",
+        "partnerOffers": [
+          {
+            "id": "leevin-2027-shared-3-1",
+            "rent": {
+              "amountMinor": 20300,
+              "currency": "EUR",
+              "period": "week"
+            },
+            "conditions": [
+              "2027 · 1–3 weeks · €203 per person per week"
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          },
+          {
+            "id": "leevin-2027-shared-3-4",
+            "rent": {
+              "amountMinor": 18200,
+              "currency": "EUR",
+              "period": "week"
+            },
+            "conditions": [
+              "2027 · 4–8 weeks · €182 per person per week"
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          },
+          {
+            "id": "leevin-2027-shared-3-9",
+            "rent": {
+              "amountMinor": 16800,
+              "currency": "EUR",
+              "period": "week"
+            },
+            "conditions": [
+              "2027 · 9+ weeks · €168 per person per week"
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          }
+        ]
       },
       {
         "name": "Twin",
         "description": "Twin accommodation in Glandore, Cork, with access to a shared kitchen and common areas. Bills, Wi-Fi and weekly cleaning are included. Contact HearthAway for current dates and terms.",
         "image": null,
         "images": [],
-        "priceFrom": null,
+        "priceFrom": 189,
         "pricePerNight": null,
-        "priceLabel": null,
+        "priceLabel": "€189/week per person · 9+ weeks (2027)",
         "available": null,
         "status": null,
         "minimumOccupancy": null,
@@ -280,16 +713,63 @@
         "configuration": "Twin",
         "sourceUrl": "https://leevinstay.com/stay-student/",
         "catalogueSlug": "leevin-cork-glandore--twin",
-        "cardCoverUrl": null
+        "cardCoverUrl": null,
+        "priceConfidence": "indicative",
+        "priceSourceUrl": "https://leevinstay.com/stay-student/",
+        "pricingBasis": "Leevin Stay’s 2027 rate per person per week for stays of nine weeks or more. Shorter stays have different weekly rates. Confirm current availability and terms. Mixed-gender rooms may have a lower rate.",
+        "partnerOffers": [
+          {
+            "id": "leevin-2027-shared-2-1",
+            "rent": {
+              "amountMinor": 22400,
+              "currency": "EUR",
+              "period": "week"
+            },
+            "conditions": [
+              "2027 · 1–3 weeks · €224 per person per week"
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          },
+          {
+            "id": "leevin-2027-shared-2-4",
+            "rent": {
+              "amountMinor": 20300,
+              "currency": "EUR",
+              "period": "week"
+            },
+            "conditions": [
+              "2027 · 4–8 weeks · €203 per person per week"
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          },
+          {
+            "id": "leevin-2027-shared-2-9",
+            "rent": {
+              "amountMinor": 18900,
+              "currency": "EUR",
+              "period": "week"
+            },
+            "conditions": [
+              "2027 · 9+ weeks · €189 per person per week"
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          }
+        ]
       },
       {
         "name": "Private double",
         "description": "Private double accommodation in Glandore, Cork, with access to a shared kitchen and common areas. Bills, Wi-Fi and weekly cleaning are included. Contact HearthAway for current dates and terms.",
         "image": null,
         "images": [],
-        "priceFrom": null,
+        "priceFrom": 231,
         "pricePerNight": null,
-        "priceLabel": null,
+        "priceLabel": "€231/week per person · 9+ weeks (2027)",
         "available": null,
         "status": null,
         "minimumOccupancy": null,
@@ -301,7 +781,54 @@
         "configuration": "Private double",
         "sourceUrl": "https://leevinstay.com/stay-student/",
         "catalogueSlug": "leevin-cork-glandore--private-double",
-        "cardCoverUrl": null
+        "cardCoverUrl": null,
+        "priceConfidence": "indicative",
+        "priceSourceUrl": "https://leevinstay.com/stay-student/",
+        "pricingBasis": "Leevin Stay’s 2027 rate per person per week for stays of nine weeks or more. Shorter stays have different weekly rates. Confirm current availability and terms.",
+        "partnerOffers": [
+          {
+            "id": "leevin-2027-private-1",
+            "rent": {
+              "amountMinor": 28000,
+              "currency": "EUR",
+              "period": "week"
+            },
+            "conditions": [
+              "2027 · 1–3 weeks · €280 per person per week"
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          },
+          {
+            "id": "leevin-2027-private-4",
+            "rent": {
+              "amountMinor": 25200,
+              "currency": "EUR",
+              "period": "week"
+            },
+            "conditions": [
+              "2027 · 4–8 weeks · €252 per person per week"
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          },
+          {
+            "id": "leevin-2027-private-9",
+            "rent": {
+              "amountMinor": 23100,
+              "currency": "EUR",
+              "period": "week"
+            },
+            "conditions": [
+              "2027 · 9+ weeks · €231 per person per week"
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          }
+        ]
       }
     ],
     "buildings": [],
@@ -324,7 +851,12 @@
     "contractTerms": [],
     "depositNote": null,
     "distance": null,
-    "universities": []
+    "universities": [],
+    "propertyPriceFrom": 161,
+    "propertyPriceLabel": "€161/week per person · 9+ weeks (2027)",
+    "propertyPriceConfidence": "indicative",
+    "propertyPricingBasis": "Leevin Stay’s 2027 rate per person per week for stays of nine weeks or more. Shorter stays have different weekly rates. Confirm current availability and terms. Mixed-gender rooms may have a lower rate.",
+    "propertyPriceSourceUrl": "https://leevinstay.com/stay-student/"
   },
   {
     "name": "Sunview",
@@ -340,9 +872,9 @@
         "description": "Twin (standard) accommodation in Sunview, Cork, with access to a shared kitchen and common areas. Bills, Wi-Fi and weekly cleaning are included. Contact HearthAway for current dates and terms.",
         "image": null,
         "images": [],
-        "priceFrom": null,
+        "priceFrom": 189,
         "pricePerNight": null,
-        "priceLabel": null,
+        "priceLabel": "€189/week per person · 9+ weeks (2027)",
         "available": null,
         "status": null,
         "minimumOccupancy": null,
@@ -354,16 +886,63 @@
         "configuration": "Twin (standard)",
         "sourceUrl": "https://leevinstay.com/stay-student/",
         "catalogueSlug": "leevin-cork-sunview--twin-standard",
-        "cardCoverUrl": null
+        "cardCoverUrl": null,
+        "priceConfidence": "indicative",
+        "priceSourceUrl": "https://leevinstay.com/stay-student/",
+        "pricingBasis": "Leevin Stay’s 2027 rate per person per week for stays of nine weeks or more. Shorter stays have different weekly rates. Confirm current availability and terms. Mixed-gender rooms may have a lower rate.",
+        "partnerOffers": [
+          {
+            "id": "leevin-2027-shared-2-1",
+            "rent": {
+              "amountMinor": 22400,
+              "currency": "EUR",
+              "period": "week"
+            },
+            "conditions": [
+              "2027 · 1–3 weeks · €224 per person per week"
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          },
+          {
+            "id": "leevin-2027-shared-2-4",
+            "rent": {
+              "amountMinor": 20300,
+              "currency": "EUR",
+              "period": "week"
+            },
+            "conditions": [
+              "2027 · 4–8 weeks · €203 per person per week"
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          },
+          {
+            "id": "leevin-2027-shared-2-9",
+            "rent": {
+              "amountMinor": 18900,
+              "currency": "EUR",
+              "period": "week"
+            },
+            "conditions": [
+              "2027 · 9+ weeks · €189 per person per week"
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          }
+        ]
       },
       {
         "name": "Twin ensuite",
         "description": "Twin ensuite accommodation in Sunview, Cork, with access to a shared kitchen and common areas. Bills, Wi-Fi and weekly cleaning are included. Contact HearthAway for current dates and terms.",
         "image": null,
         "images": [],
-        "priceFrom": null,
+        "priceFrom": 224,
         "pricePerNight": null,
-        "priceLabel": null,
+        "priceLabel": "€224/week per person · 9+ weeks (2027)",
         "available": null,
         "status": null,
         "minimumOccupancy": null,
@@ -375,16 +954,63 @@
         "configuration": "Twin ensuite",
         "sourceUrl": "https://leevinstay.com/stay-student/",
         "catalogueSlug": "leevin-cork-sunview--twin-ensuite",
-        "cardCoverUrl": null
+        "cardCoverUrl": null,
+        "priceConfidence": "indicative",
+        "priceSourceUrl": "https://leevinstay.com/stay-student/",
+        "pricingBasis": "Leevin Stay’s 2027 rate per person per week for stays of nine weeks or more. Shorter stays have different weekly rates. Confirm current availability and terms. Mixed-gender rooms may have a lower rate.",
+        "partnerOffers": [
+          {
+            "id": "leevin-2027-shared-2-ensuite-1",
+            "rent": {
+              "amountMinor": 24500,
+              "currency": "EUR",
+              "period": "week"
+            },
+            "conditions": [
+              "2027 · 1–3 weeks · €245 per person per week"
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          },
+          {
+            "id": "leevin-2027-shared-2-ensuite-4",
+            "rent": {
+              "amountMinor": 22400,
+              "currency": "EUR",
+              "period": "week"
+            },
+            "conditions": [
+              "2027 · 4–8 weeks · €224 per person per week"
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          },
+          {
+            "id": "leevin-2027-shared-2-ensuite-9",
+            "rent": {
+              "amountMinor": 22400,
+              "currency": "EUR",
+              "period": "week"
+            },
+            "conditions": [
+              "2027 · 9+ weeks · €224 per person per week"
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          }
+        ]
       },
       {
         "name": "Triple (standard)",
         "description": "Triple (standard) accommodation in Sunview, Cork, with access to a shared kitchen and common areas. Bills, Wi-Fi and weekly cleaning are included. Contact HearthAway for current dates and terms.",
         "image": null,
         "images": [],
-        "priceFrom": null,
+        "priceFrom": 168,
         "pricePerNight": null,
-        "priceLabel": null,
+        "priceLabel": "€168/week per person · 9+ weeks (2027)",
         "available": null,
         "status": null,
         "minimumOccupancy": null,
@@ -396,16 +1022,63 @@
         "configuration": "Triple (standard)",
         "sourceUrl": "https://leevinstay.com/stay-student/",
         "catalogueSlug": "leevin-cork-sunview--triple-standard",
-        "cardCoverUrl": null
+        "cardCoverUrl": null,
+        "priceConfidence": "indicative",
+        "priceSourceUrl": "https://leevinstay.com/stay-student/",
+        "pricingBasis": "Leevin Stay’s 2027 rate per person per week for stays of nine weeks or more. Shorter stays have different weekly rates. Confirm current availability and terms. Mixed-gender rooms may have a lower rate.",
+        "partnerOffers": [
+          {
+            "id": "leevin-2027-shared-3-1",
+            "rent": {
+              "amountMinor": 20300,
+              "currency": "EUR",
+              "period": "week"
+            },
+            "conditions": [
+              "2027 · 1–3 weeks · €203 per person per week"
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          },
+          {
+            "id": "leevin-2027-shared-3-4",
+            "rent": {
+              "amountMinor": 18200,
+              "currency": "EUR",
+              "period": "week"
+            },
+            "conditions": [
+              "2027 · 4–8 weeks · €182 per person per week"
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          },
+          {
+            "id": "leevin-2027-shared-3-9",
+            "rent": {
+              "amountMinor": 16800,
+              "currency": "EUR",
+              "period": "week"
+            },
+            "conditions": [
+              "2027 · 9+ weeks · €168 per person per week"
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          }
+        ]
       },
       {
         "name": "Triple ensuite",
         "description": "Triple ensuite accommodation in Sunview, Cork, with access to a shared kitchen and common areas. Bills, Wi-Fi and weekly cleaning are included. Contact HearthAway for current dates and terms.",
         "image": null,
         "images": [],
-        "priceFrom": null,
+        "priceFrom": 189,
         "pricePerNight": null,
-        "priceLabel": null,
+        "priceLabel": "€189/week per person · 9+ weeks (2027)",
         "available": null,
         "status": null,
         "minimumOccupancy": null,
@@ -417,7 +1090,54 @@
         "configuration": "Triple ensuite",
         "sourceUrl": "https://leevinstay.com/stay-student/",
         "catalogueSlug": "leevin-cork-sunview--triple-ensuite",
-        "cardCoverUrl": null
+        "cardCoverUrl": null,
+        "priceConfidence": "indicative",
+        "priceSourceUrl": "https://leevinstay.com/stay-student/",
+        "pricingBasis": "Leevin Stay’s 2027 rate per person per week for stays of nine weeks or more. Shorter stays have different weekly rates. Confirm current availability and terms. Mixed-gender rooms may have a lower rate.",
+        "partnerOffers": [
+          {
+            "id": "leevin-2027-shared-3-ensuite-1",
+            "rent": {
+              "amountMinor": 22400,
+              "currency": "EUR",
+              "period": "week"
+            },
+            "conditions": [
+              "2027 · 1–3 weeks · €224 per person per week"
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          },
+          {
+            "id": "leevin-2027-shared-3-ensuite-4",
+            "rent": {
+              "amountMinor": 20300,
+              "currency": "EUR",
+              "period": "week"
+            },
+            "conditions": [
+              "2027 · 4–8 weeks · €203 per person per week"
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          },
+          {
+            "id": "leevin-2027-shared-3-ensuite-9",
+            "rent": {
+              "amountMinor": 18900,
+              "currency": "EUR",
+              "period": "week"
+            },
+            "conditions": [
+              "2027 · 9+ weeks · €189 per person per week"
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          }
+        ]
       }
     ],
     "buildings": [],
@@ -440,7 +1160,12 @@
     "contractTerms": [],
     "depositNote": null,
     "distance": null,
-    "universities": []
+    "universities": [],
+    "propertyPriceFrom": 168,
+    "propertyPriceLabel": "€168/week per person · 9+ weeks (2027)",
+    "propertyPriceConfidence": "indicative",
+    "propertyPricingBasis": "Leevin Stay’s 2027 rate per person per week for stays of nine weeks or more. Shorter stays have different weekly rates. Confirm current availability and terms. Mixed-gender rooms may have a lower rate.",
+    "propertyPriceSourceUrl": "https://leevinstay.com/stay-student/"
   },
   {
     "name": "Saint Nicholas",
@@ -456,9 +1181,9 @@
         "description": "Twin accommodation in Saint Nicholas, Cork, with access to a shared kitchen and common areas. Bills, Wi-Fi and weekly cleaning are included. Contact HearthAway for current dates and terms.",
         "image": null,
         "images": [],
-        "priceFrom": null,
+        "priceFrom": 189,
         "pricePerNight": null,
-        "priceLabel": null,
+        "priceLabel": "€189/week per person · 9+ weeks (2027)",
         "available": null,
         "status": null,
         "minimumOccupancy": null,
@@ -470,16 +1195,63 @@
         "configuration": "Twin",
         "sourceUrl": "https://leevinstay.com/stay-student/",
         "catalogueSlug": "leevin-cork-saint-nicholas--twin",
-        "cardCoverUrl": null
+        "cardCoverUrl": null,
+        "priceConfidence": "indicative",
+        "priceSourceUrl": "https://leevinstay.com/stay-student/",
+        "pricingBasis": "Leevin Stay’s 2027 rate per person per week for stays of nine weeks or more. Shorter stays have different weekly rates. Confirm current availability and terms. Mixed-gender rooms may have a lower rate.",
+        "partnerOffers": [
+          {
+            "id": "leevin-2027-shared-2-1",
+            "rent": {
+              "amountMinor": 22400,
+              "currency": "EUR",
+              "period": "week"
+            },
+            "conditions": [
+              "2027 · 1–3 weeks · €224 per person per week"
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          },
+          {
+            "id": "leevin-2027-shared-2-4",
+            "rent": {
+              "amountMinor": 20300,
+              "currency": "EUR",
+              "period": "week"
+            },
+            "conditions": [
+              "2027 · 4–8 weeks · €203 per person per week"
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          },
+          {
+            "id": "leevin-2027-shared-2-9",
+            "rent": {
+              "amountMinor": 18900,
+              "currency": "EUR",
+              "period": "week"
+            },
+            "conditions": [
+              "2027 · 9+ weeks · €189 per person per week"
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          }
+        ]
       },
       {
         "name": "Quadruple",
         "description": "Quadruple accommodation in Saint Nicholas, Cork, with access to a shared kitchen and common areas. Bills, Wi-Fi and weekly cleaning are included. Contact HearthAway for current dates and terms.",
         "image": null,
         "images": [],
-        "priceFrom": null,
+        "priceFrom": 161,
         "pricePerNight": null,
-        "priceLabel": null,
+        "priceLabel": "€161/week per person · 9+ weeks (2027)",
         "available": null,
         "status": null,
         "minimumOccupancy": null,
@@ -491,16 +1263,63 @@
         "configuration": "Quadruple",
         "sourceUrl": "https://leevinstay.com/stay-student/",
         "catalogueSlug": "leevin-cork-saint-nicholas--quadruple",
-        "cardCoverUrl": null
+        "cardCoverUrl": null,
+        "priceConfidence": "indicative",
+        "priceSourceUrl": "https://leevinstay.com/stay-student/",
+        "pricingBasis": "Leevin Stay’s 2027 rate per person per week for stays of nine weeks or more. Shorter stays have different weekly rates. Confirm current availability and terms. Mixed-gender rooms may have a lower rate.",
+        "partnerOffers": [
+          {
+            "id": "leevin-2027-shared-4-1",
+            "rent": {
+              "amountMinor": 18900,
+              "currency": "EUR",
+              "period": "week"
+            },
+            "conditions": [
+              "2027 · 1–3 weeks · €189 per person per week"
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          },
+          {
+            "id": "leevin-2027-shared-4-4",
+            "rent": {
+              "amountMinor": 17500,
+              "currency": "EUR",
+              "period": "week"
+            },
+            "conditions": [
+              "2027 · 4–8 weeks · €175 per person per week"
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          },
+          {
+            "id": "leevin-2027-shared-4-9",
+            "rent": {
+              "amountMinor": 16100,
+              "currency": "EUR",
+              "period": "week"
+            },
+            "conditions": [
+              "2027 · 9+ weeks · €161 per person per week"
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          }
+        ]
       },
       {
         "name": "Triple",
         "description": "Triple accommodation in Saint Nicholas, Cork, with access to a shared kitchen and common areas. Bills, Wi-Fi and weekly cleaning are included. Contact HearthAway for current dates and terms.",
         "image": null,
         "images": [],
-        "priceFrom": null,
+        "priceFrom": 168,
         "pricePerNight": null,
-        "priceLabel": null,
+        "priceLabel": "€168/week per person · 9+ weeks (2027)",
         "available": null,
         "status": null,
         "minimumOccupancy": null,
@@ -512,16 +1331,63 @@
         "configuration": "Triple",
         "sourceUrl": "https://leevinstay.com/stay-student/",
         "catalogueSlug": "leevin-cork-saint-nicholas--triple",
-        "cardCoverUrl": null
+        "cardCoverUrl": null,
+        "priceConfidence": "indicative",
+        "priceSourceUrl": "https://leevinstay.com/stay-student/",
+        "pricingBasis": "Leevin Stay’s 2027 rate per person per week for stays of nine weeks or more. Shorter stays have different weekly rates. Confirm current availability and terms. Mixed-gender rooms may have a lower rate.",
+        "partnerOffers": [
+          {
+            "id": "leevin-2027-shared-3-1",
+            "rent": {
+              "amountMinor": 20300,
+              "currency": "EUR",
+              "period": "week"
+            },
+            "conditions": [
+              "2027 · 1–3 weeks · €203 per person per week"
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          },
+          {
+            "id": "leevin-2027-shared-3-4",
+            "rent": {
+              "amountMinor": 18200,
+              "currency": "EUR",
+              "period": "week"
+            },
+            "conditions": [
+              "2027 · 4–8 weeks · €182 per person per week"
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          },
+          {
+            "id": "leevin-2027-shared-3-9",
+            "rent": {
+              "amountMinor": 16800,
+              "currency": "EUR",
+              "period": "week"
+            },
+            "conditions": [
+              "2027 · 9+ weeks · €168 per person per week"
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          }
+        ]
       },
       {
         "name": "Private double",
         "description": "Private double accommodation in Saint Nicholas, Cork, with access to a shared kitchen and common areas. Bills, Wi-Fi and weekly cleaning are included. Contact HearthAway for current dates and terms.",
         "image": null,
         "images": [],
-        "priceFrom": null,
+        "priceFrom": 231,
         "pricePerNight": null,
-        "priceLabel": null,
+        "priceLabel": "€231/week per person · 9+ weeks (2027)",
         "available": null,
         "status": null,
         "minimumOccupancy": null,
@@ -533,7 +1399,54 @@
         "configuration": "Private double",
         "sourceUrl": "https://leevinstay.com/stay-student/",
         "catalogueSlug": "leevin-cork-saint-nicholas--private-double",
-        "cardCoverUrl": null
+        "cardCoverUrl": null,
+        "priceConfidence": "indicative",
+        "priceSourceUrl": "https://leevinstay.com/stay-student/",
+        "pricingBasis": "Leevin Stay’s 2027 rate per person per week for stays of nine weeks or more. Shorter stays have different weekly rates. Confirm current availability and terms.",
+        "partnerOffers": [
+          {
+            "id": "leevin-2027-private-1",
+            "rent": {
+              "amountMinor": 28000,
+              "currency": "EUR",
+              "period": "week"
+            },
+            "conditions": [
+              "2027 · 1–3 weeks · €280 per person per week"
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          },
+          {
+            "id": "leevin-2027-private-4",
+            "rent": {
+              "amountMinor": 25200,
+              "currency": "EUR",
+              "period": "week"
+            },
+            "conditions": [
+              "2027 · 4–8 weeks · €252 per person per week"
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          },
+          {
+            "id": "leevin-2027-private-9",
+            "rent": {
+              "amountMinor": 23100,
+              "currency": "EUR",
+              "period": "week"
+            },
+            "conditions": [
+              "2027 · 9+ weeks · €231 per person per week"
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          }
+        ]
       }
     ],
     "buildings": [],
@@ -556,7 +1469,12 @@
     "contractTerms": [],
     "depositNote": null,
     "distance": null,
-    "universities": []
+    "universities": [],
+    "propertyPriceFrom": 161,
+    "propertyPriceLabel": "€161/week per person · 9+ weeks (2027)",
+    "propertyPriceConfidence": "indicative",
+    "propertyPricingBasis": "Leevin Stay’s 2027 rate per person per week for stays of nine weeks or more. Shorter stays have different weekly rates. Confirm current availability and terms. Mixed-gender rooms may have a lower rate.",
+    "propertyPriceSourceUrl": "https://leevinstay.com/stay-student/"
   },
   {
     "name": "Mungret",
@@ -572,9 +1490,9 @@
         "description": "Twin accommodation in Mungret, Limerick, with access to a shared kitchen and common areas. Bills, Wi-Fi and weekly cleaning are included. Contact HearthAway for current dates and terms.",
         "image": null,
         "images": [],
-        "priceFrom": null,
+        "priceFrom": 147,
         "pricePerNight": null,
-        "priceLabel": null,
+        "priceLabel": "€147/week per person · 9+ weeks (2027)",
         "available": null,
         "status": null,
         "minimumOccupancy": null,
@@ -586,16 +1504,63 @@
         "configuration": "Twin",
         "sourceUrl": "https://leevinstay.com/stay-student/",
         "catalogueSlug": "leevin-limerick-mungret--twin",
-        "cardCoverUrl": null
+        "cardCoverUrl": null,
+        "priceConfidence": "indicative",
+        "priceSourceUrl": "https://leevinstay.com/stay-student/",
+        "pricingBasis": "Leevin Stay’s 2027 rate per person per week for stays of nine weeks or more. Shorter stays have different weekly rates. Confirm current availability and terms. Mixed-gender rooms may have a lower rate.",
+        "partnerOffers": [
+          {
+            "id": "leevin-2027-shared-2-1",
+            "rent": {
+              "amountMinor": 16100,
+              "currency": "EUR",
+              "period": "week"
+            },
+            "conditions": [
+              "2027 · 1–3 weeks · €161 per person per week"
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          },
+          {
+            "id": "leevin-2027-shared-2-4",
+            "rent": {
+              "amountMinor": 15400,
+              "currency": "EUR",
+              "period": "week"
+            },
+            "conditions": [
+              "2027 · 4–8 weeks · €154 per person per week"
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          },
+          {
+            "id": "leevin-2027-shared-2-9",
+            "rent": {
+              "amountMinor": 14700,
+              "currency": "EUR",
+              "period": "week"
+            },
+            "conditions": [
+              "2027 · 9+ weeks · €147 per person per week"
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          }
+        ]
       },
       {
         "name": "Quadruple",
         "description": "Quadruple accommodation in Mungret, Limerick, with access to a shared kitchen and common areas. Bills, Wi-Fi and weekly cleaning are included. Contact HearthAway for current dates and terms.",
         "image": null,
         "images": [],
-        "priceFrom": null,
+        "priceFrom": 140,
         "pricePerNight": null,
-        "priceLabel": null,
+        "priceLabel": "€140/week per person · 9+ weeks (2027)",
         "available": null,
         "status": null,
         "minimumOccupancy": null,
@@ -607,16 +1572,63 @@
         "configuration": "Quadruple",
         "sourceUrl": "https://leevinstay.com/stay-student/",
         "catalogueSlug": "leevin-limerick-mungret--quadruple",
-        "cardCoverUrl": null
+        "cardCoverUrl": null,
+        "priceConfidence": "indicative",
+        "priceSourceUrl": "https://leevinstay.com/stay-student/",
+        "pricingBasis": "Leevin Stay’s 2027 rate per person per week for stays of nine weeks or more. Shorter stays have different weekly rates. Confirm current availability and terms. Mixed-gender rooms may have a lower rate.",
+        "partnerOffers": [
+          {
+            "id": "leevin-2027-shared-4-1",
+            "rent": {
+              "amountMinor": 15400,
+              "currency": "EUR",
+              "period": "week"
+            },
+            "conditions": [
+              "2027 · 1–3 weeks · €154 per person per week"
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          },
+          {
+            "id": "leevin-2027-shared-4-4",
+            "rent": {
+              "amountMinor": 14700,
+              "currency": "EUR",
+              "period": "week"
+            },
+            "conditions": [
+              "2027 · 4–8 weeks · €147 per person per week"
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          },
+          {
+            "id": "leevin-2027-shared-4-9",
+            "rent": {
+              "amountMinor": 14000,
+              "currency": "EUR",
+              "period": "week"
+            },
+            "conditions": [
+              "2027 · 9+ weeks · €140 per person per week"
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          }
+        ]
       },
       {
         "name": "Semi-private quadruple",
         "description": "Semi-private quadruple accommodation in Mungret, Limerick, with access to a shared kitchen and common areas. Bills, Wi-Fi and weekly cleaning are included. Contact HearthAway for current dates and terms.",
         "image": null,
         "images": [],
-        "priceFrom": null,
+        "priceFrom": 168,
         "pricePerNight": null,
-        "priceLabel": null,
+        "priceLabel": "€168/week per person · 9+ weeks (2027)",
         "available": null,
         "status": null,
         "minimumOccupancy": null,
@@ -628,7 +1640,54 @@
         "configuration": "Semi-private quadruple",
         "sourceUrl": "https://leevinstay.com/stay-student/",
         "catalogueSlug": "leevin-limerick-mungret--semi-private-quadruple",
-        "cardCoverUrl": null
+        "cardCoverUrl": null,
+        "priceConfidence": "indicative",
+        "priceSourceUrl": "https://leevinstay.com/stay-student/",
+        "pricingBasis": "Leevin Stay’s 2027 rate per person per week for stays of nine weeks or more. Shorter stays have different weekly rates. Confirm current availability and terms.",
+        "partnerOffers": [
+          {
+            "id": "leevin-2027-semi-private-1",
+            "rent": {
+              "amountMinor": 18200,
+              "currency": "EUR",
+              "period": "week"
+            },
+            "conditions": [
+              "2027 · 1–3 weeks · €182 per person per week"
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          },
+          {
+            "id": "leevin-2027-semi-private-4",
+            "rent": {
+              "amountMinor": 17500,
+              "currency": "EUR",
+              "period": "week"
+            },
+            "conditions": [
+              "2027 · 4–8 weeks · €175 per person per week"
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          },
+          {
+            "id": "leevin-2027-semi-private-9",
+            "rent": {
+              "amountMinor": 16800,
+              "currency": "EUR",
+              "period": "week"
+            },
+            "conditions": [
+              "2027 · 9+ weeks · €168 per person per week"
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          }
+        ]
       }
     ],
     "buildings": [],
@@ -651,7 +1710,12 @@
     "contractTerms": [],
     "depositNote": null,
     "distance": null,
-    "universities": []
+    "universities": [],
+    "propertyPriceFrom": 140,
+    "propertyPriceLabel": "€140/week per person · 9+ weeks (2027)",
+    "propertyPriceConfidence": "indicative",
+    "propertyPricingBasis": "Leevin Stay’s 2027 rate per person per week for stays of nine weeks or more. Shorter stays have different weekly rates. Confirm current availability and terms. Mixed-gender rooms may have a lower rate.",
+    "propertyPriceSourceUrl": "https://leevinstay.com/stay-student/"
   },
   {
     "name": "Johns",
@@ -667,9 +1731,9 @@
         "description": "Twin (standard) accommodation in Johns, Limerick, with access to a shared kitchen and common areas. Bills, Wi-Fi and weekly cleaning are included. Contact HearthAway for current dates and terms.",
         "image": null,
         "images": [],
-        "priceFrom": null,
+        "priceFrom": 147,
         "pricePerNight": null,
-        "priceLabel": null,
+        "priceLabel": "€147/week per person · 9+ weeks (2027)",
         "available": null,
         "status": null,
         "minimumOccupancy": null,
@@ -681,16 +1745,63 @@
         "configuration": "Twin (standard)",
         "sourceUrl": "https://leevinstay.com/stay-student/",
         "catalogueSlug": "leevin-limerick-johns--twin-standard",
-        "cardCoverUrl": null
+        "cardCoverUrl": null,
+        "priceConfidence": "indicative",
+        "priceSourceUrl": "https://leevinstay.com/stay-student/",
+        "pricingBasis": "Leevin Stay’s 2027 rate per person per week for stays of nine weeks or more. Shorter stays have different weekly rates. Confirm current availability and terms. Mixed-gender rooms may have a lower rate.",
+        "partnerOffers": [
+          {
+            "id": "leevin-2027-shared-2-1",
+            "rent": {
+              "amountMinor": 16100,
+              "currency": "EUR",
+              "period": "week"
+            },
+            "conditions": [
+              "2027 · 1–3 weeks · €161 per person per week"
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          },
+          {
+            "id": "leevin-2027-shared-2-4",
+            "rent": {
+              "amountMinor": 15400,
+              "currency": "EUR",
+              "period": "week"
+            },
+            "conditions": [
+              "2027 · 4–8 weeks · €154 per person per week"
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          },
+          {
+            "id": "leevin-2027-shared-2-9",
+            "rent": {
+              "amountMinor": 14700,
+              "currency": "EUR",
+              "period": "week"
+            },
+            "conditions": [
+              "2027 · 9+ weeks · €147 per person per week"
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          }
+        ]
       },
       {
         "name": "Twin Plus",
         "description": "Twin Plus accommodation in Johns, Limerick, with access to a shared kitchen and common areas. Bills, Wi-Fi and weekly cleaning are included. Contact HearthAway for current dates and terms.",
         "image": null,
         "images": [],
-        "priceFrom": null,
+        "priceFrom": 161,
         "pricePerNight": null,
-        "priceLabel": null,
+        "priceLabel": "€161/week per person · 9+ weeks (2027)",
         "available": null,
         "status": null,
         "minimumOccupancy": null,
@@ -702,16 +1813,63 @@
         "configuration": "Twin Plus",
         "sourceUrl": "https://leevinstay.com/stay-student/",
         "catalogueSlug": "leevin-limerick-johns--twin-plus",
-        "cardCoverUrl": null
+        "cardCoverUrl": null,
+        "priceConfidence": "indicative",
+        "priceSourceUrl": "https://leevinstay.com/stay-student/",
+        "pricingBasis": "Leevin Stay’s 2027 rate per person per week for stays of nine weeks or more. Shorter stays have different weekly rates. Confirm current availability and terms. Mixed-gender rooms may have a lower rate.",
+        "partnerOffers": [
+          {
+            "id": "leevin-2027-shared-2-plus-1",
+            "rent": {
+              "amountMinor": 17500,
+              "currency": "EUR",
+              "period": "week"
+            },
+            "conditions": [
+              "2027 · 1–3 weeks · €175 per person per week"
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          },
+          {
+            "id": "leevin-2027-shared-2-plus-4",
+            "rent": {
+              "amountMinor": 16800,
+              "currency": "EUR",
+              "period": "week"
+            },
+            "conditions": [
+              "2027 · 4–8 weeks · €168 per person per week"
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          },
+          {
+            "id": "leevin-2027-shared-2-plus-9",
+            "rent": {
+              "amountMinor": 16100,
+              "currency": "EUR",
+              "period": "week"
+            },
+            "conditions": [
+              "2027 · 9+ weeks · €161 per person per week"
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          }
+        ]
       },
       {
         "name": "Private single",
         "description": "Private single accommodation in Johns, Limerick, with access to a shared kitchen and common areas. Bills, Wi-Fi and weekly cleaning are included. Contact HearthAway for current dates and terms.",
         "image": null,
         "images": [],
-        "priceFrom": null,
+        "priceFrom": 189,
         "pricePerNight": null,
-        "priceLabel": null,
+        "priceLabel": "€189/week per person · 9+ weeks (2027)",
         "available": null,
         "status": null,
         "minimumOccupancy": null,
@@ -723,7 +1881,54 @@
         "configuration": "Private single",
         "sourceUrl": "https://leevinstay.com/stay-student/",
         "catalogueSlug": "leevin-limerick-johns--private-single",
-        "cardCoverUrl": null
+        "cardCoverUrl": null,
+        "priceConfidence": "indicative",
+        "priceSourceUrl": "https://leevinstay.com/stay-student/",
+        "pricingBasis": "Leevin Stay’s 2027 rate per person per week for stays of nine weeks or more. Shorter stays have different weekly rates. Confirm current availability and terms.",
+        "partnerOffers": [
+          {
+            "id": "leevin-2027-private-1",
+            "rent": {
+              "amountMinor": 20300,
+              "currency": "EUR",
+              "period": "week"
+            },
+            "conditions": [
+              "2027 · 1–3 weeks · €203 per person per week"
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          },
+          {
+            "id": "leevin-2027-private-4",
+            "rent": {
+              "amountMinor": 19600,
+              "currency": "EUR",
+              "period": "week"
+            },
+            "conditions": [
+              "2027 · 4–8 weeks · €196 per person per week"
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          },
+          {
+            "id": "leevin-2027-private-9",
+            "rent": {
+              "amountMinor": 18900,
+              "currency": "EUR",
+              "period": "week"
+            },
+            "conditions": [
+              "2027 · 9+ weeks · €189 per person per week"
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          }
+        ]
       }
     ],
     "buildings": [],
@@ -746,7 +1951,12 @@
     "contractTerms": [],
     "depositNote": null,
     "distance": null,
-    "universities": []
+    "universities": [],
+    "propertyPriceFrom": 147,
+    "propertyPriceLabel": "€147/week per person · 9+ weeks (2027)",
+    "propertyPriceConfidence": "indicative",
+    "propertyPricingBasis": "Leevin Stay’s 2027 rate per person per week for stays of nine weeks or more. Shorter stays have different weekly rates. Confirm current availability and terms. Mixed-gender rooms may have a lower rate.",
+    "propertyPriceSourceUrl": "https://leevinstay.com/stay-student/"
   },
   {
     "name": "Leevin Hostel Dublin",
@@ -771,9 +1981,9 @@
           "https://leevinstay.com/wp-content/uploads/2026/02/unnamed-1.jpg",
           "https://leevinstay.com/wp-content/uploads/2026/02/unnamed.jpg"
         ],
-        "priceFrom": null,
-        "pricePerNight": null,
-        "priceLabel": null,
+        "priceFrom": 126,
+        "pricePerNight": 126,
+        "priceLabel": "Est. US$126/night · per room",
         "available": null,
         "status": null,
         "minimumOccupancy": 1,
@@ -781,7 +1991,26 @@
         "academicYear": null,
         "sourceUrl": "https://leevinstay.com/leevin-hostel-dublin/",
         "catalogueSlug": "leevin-dublin-hostel-dublin--private-room",
-        "cardCoverUrl": "https://leevinstay.com/wp-content/uploads/2026/02/unnamed-1.jpg"
+        "cardCoverUrl": "https://leevinstay.com/wp-content/uploads/2026/02/unnamed-1.jpg",
+        "priceConfidence": "indicative",
+        "priceSourceUrl": "https://brokepackr.com/hostels/dublin/leevin-hostel-mountjoy",
+        "pricingBasis": "External hostel snapshot, sampled in 2026. Room-category starting reference, in US dollars; dates, availability and charges may differ.",
+        "partnerOffers": [
+          {
+            "id": "external-reference-20261204",
+            "rent": {
+              "amountMinor": 12600,
+              "currency": "USD",
+              "period": "night"
+            },
+            "conditions": [
+              "External hostel snapshot, sampled in 2026. Room-category starting reference, in US dollars; dates, availability and charges may differ."
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          }
+        ]
       },
       {
         "name": "Small rooms",
@@ -792,9 +2021,9 @@
           "https://leevinstay.com/wp-content/uploads/2026/02/Copy-of-IMG_3685.jpg",
           "https://leevinstay.com/wp-content/uploads/2026/02/Copy-of-IMG_8985.jpg"
         ],
-        "priceFrom": null,
-        "pricePerNight": null,
-        "priceLabel": null,
+        "priceFrom": 40,
+        "pricePerNight": 40,
+        "priceLabel": "Est. US$40/night · per bed",
         "available": null,
         "status": null,
         "minimumOccupancy": 2,
@@ -802,7 +2031,26 @@
         "academicYear": null,
         "sourceUrl": "https://leevinstay.com/leevin-hostel-dublin/",
         "catalogueSlug": "leevin-dublin-hostel-dublin--small-rooms",
-        "cardCoverUrl": "https://leevinstay.com/wp-content/uploads/2025/09/quarto02.jpg"
+        "cardCoverUrl": "https://leevinstay.com/wp-content/uploads/2025/09/quarto02.jpg",
+        "priceConfidence": "indicative",
+        "priceSourceUrl": "https://brokepackr.com/hostels/dublin/leevin-hostel-mountjoy",
+        "pricingBasis": "External hostel snapshot, sampled in 2026. Room-category starting reference, in US dollars; dates, availability and charges may differ.",
+        "partnerOffers": [
+          {
+            "id": "external-reference-20261204",
+            "rent": {
+              "amountMinor": 4000,
+              "currency": "USD",
+              "period": "night"
+            },
+            "conditions": [
+              "External hostel snapshot, sampled in 2026. Room-category starting reference, in US dollars; dates, availability and charges may differ."
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          }
+        ]
       },
       {
         "name": "Medium rooms",
@@ -812,9 +2060,9 @@
           "https://leevinstay.com/wp-content/uploads/2026/02/efefefe.jpg",
           "https://leevinstay.com/wp-content/uploads/2026/02/I2A2666-copy.jpg"
         ],
-        "priceFrom": null,
-        "pricePerNight": null,
-        "priceLabel": null,
+        "priceFrom": 33,
+        "pricePerNight": 33,
+        "priceLabel": "Est. US$33/night · per bed",
         "available": null,
         "status": null,
         "minimumOccupancy": 6,
@@ -822,7 +2070,26 @@
         "academicYear": null,
         "sourceUrl": "https://leevinstay.com/leevin-hostel-dublin/",
         "catalogueSlug": "leevin-dublin-hostel-dublin--medium-rooms",
-        "cardCoverUrl": "https://leevinstay.com/wp-content/uploads/2026/02/efefefe.jpg"
+        "cardCoverUrl": "https://leevinstay.com/wp-content/uploads/2026/02/efefefe.jpg",
+        "priceConfidence": "indicative",
+        "priceSourceUrl": "https://brokepackr.com/hostels/dublin/leevin-hostel-mountjoy",
+        "pricingBasis": "External hostel snapshot, sampled in 2026. Room-category starting reference, in US dollars; dates, availability and charges may differ.",
+        "partnerOffers": [
+          {
+            "id": "external-reference-20261204",
+            "rent": {
+              "amountMinor": 3300,
+              "currency": "USD",
+              "period": "night"
+            },
+            "conditions": [
+              "External hostel snapshot, sampled in 2026. Room-category starting reference, in US dollars; dates, availability and charges may differ."
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          }
+        ]
       },
       {
         "name": "Large rooms",
@@ -833,9 +2100,9 @@
           "https://leevinstay.com/wp-content/uploads/2026/02/Copy-of-IMG_8971.jpg",
           "https://leevinstay.com/wp-content/uploads/2025/09/quarto04.jpg"
         ],
-        "priceFrom": null,
-        "pricePerNight": null,
-        "priceLabel": null,
+        "priceFrom": 32,
+        "pricePerNight": 32,
+        "priceLabel": "Est. US$32/night · per bed",
         "available": null,
         "status": null,
         "minimumOccupancy": 8,
@@ -843,7 +2110,26 @@
         "academicYear": null,
         "sourceUrl": "https://leevinstay.com/leevin-hostel-dublin/",
         "catalogueSlug": "leevin-dublin-hostel-dublin--large-rooms",
-        "cardCoverUrl": "https://leevinstay.com/wp-content/uploads/2026/02/I2A2671-copy.jpg"
+        "cardCoverUrl": "https://leevinstay.com/wp-content/uploads/2026/02/I2A2671-copy.jpg",
+        "priceConfidence": "indicative",
+        "priceSourceUrl": "https://brokepackr.com/hostels/dublin/leevin-hostel-mountjoy",
+        "pricingBasis": "External hostel snapshot, sampled in 2026. Room-category starting reference, in US dollars; dates, availability and charges may differ.",
+        "partnerOffers": [
+          {
+            "id": "external-reference-20261204",
+            "rent": {
+              "amountMinor": 3200,
+              "currency": "USD",
+              "period": "night"
+            },
+            "conditions": [
+              "External hostel snapshot, sampled in 2026. Room-category starting reference, in US dollars; dates, availability and charges may differ."
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          }
+        ]
       }
     ],
     "buildings": [],
@@ -862,7 +2148,12 @@
     "contractTerms": [],
     "depositNote": null,
     "distance": null,
-    "universities": []
+    "universities": [],
+    "propertyPriceFrom": 32,
+    "propertyPriceLabel": "Est. US$32/night · per bed",
+    "propertyPriceConfidence": "indicative",
+    "propertyPricingBasis": "External hostel snapshot, sampled in 2026. Room-category starting reference, in US dollars; dates, availability and charges may differ.",
+    "propertyPriceSourceUrl": "https://brokepackr.com/hostels/dublin/leevin-hostel-mountjoy"
   },
   {
     "name": "Leevin Hostel Barcelona",
@@ -889,9 +2180,9 @@
           "https://leevinstay.com/wp-content/uploads/2026/01/leevin_bcn_room_121_09.jpg",
           "https://leevinstay.com/wp-content/uploads/2026/01/leevin_bcn_room_223_01.jpg"
         ],
-        "priceFrom": null,
-        "pricePerNight": null,
-        "priceLabel": null,
+        "priceFrom": 26,
+        "pricePerNight": 26,
+        "priceLabel": "Est. €26/night · private room starting reference",
         "available": null,
         "status": null,
         "minimumOccupancy": 1,
@@ -899,7 +2190,26 @@
         "academicYear": null,
         "sourceUrl": "https://leevinstay.com/hostel-barcelona/",
         "catalogueSlug": "leevin-barcelona-hostel-barcelona--private-room",
-        "cardCoverUrl": "https://leevinstay.com/wp-content/uploads/2025/09/quarto03-1.jpg"
+        "cardCoverUrl": "https://leevinstay.com/wp-content/uploads/2025/09/quarto03-1.jpg",
+        "priceConfidence": "indicative",
+        "priceSourceUrl": "https://airconnect.live/en/hostels/spain/barcelona/leevin-barcelona",
+        "pricingBasis": "External Hostelworld property-wide starting price recorded 1 December 2026. This is a property-level reference; the exact room and dates may cost more.",
+        "partnerOffers": [
+          {
+            "id": "external-reference-20261204",
+            "rent": {
+              "amountMinor": 2600,
+              "currency": "EUR",
+              "period": "night"
+            },
+            "conditions": [
+              "External Hostelworld property-wide starting price recorded 1 December 2026. This is a property-level reference; the exact room and dates may cost more."
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          }
+        ]
       },
       {
         "name": "Small rooms",
@@ -911,9 +2221,9 @@
           "https://leevinstay.com/wp-content/uploads/2026/01/leevin_bcn_room_112_05.jpg",
           "https://leevinstay.com/wp-content/uploads/2026/01/leevin_bcn_room_115_010.jpg"
         ],
-        "priceFrom": null,
-        "pricePerNight": null,
-        "priceLabel": null,
+        "priceFrom": 26,
+        "pricePerNight": 26,
+        "priceLabel": "Est. €26/night · dorm bed starting reference",
         "available": null,
         "status": null,
         "minimumOccupancy": 2,
@@ -921,7 +2231,26 @@
         "academicYear": null,
         "sourceUrl": "https://leevinstay.com/hostel-barcelona/",
         "catalogueSlug": "leevin-barcelona-hostel-barcelona--small-rooms",
-        "cardCoverUrl": "https://leevinstay.com/wp-content/uploads/2025/09/quarto01-1.jpg"
+        "cardCoverUrl": "https://leevinstay.com/wp-content/uploads/2025/09/quarto01-1.jpg",
+        "priceConfidence": "indicative",
+        "priceSourceUrl": "https://airconnect.live/en/hostels/spain/barcelona/leevin-barcelona",
+        "pricingBasis": "External Hostelworld property-wide starting price recorded 1 December 2026. This is a property-level reference; the exact room and dates may cost more.",
+        "partnerOffers": [
+          {
+            "id": "external-reference-20261204",
+            "rent": {
+              "amountMinor": 2600,
+              "currency": "EUR",
+              "period": "night"
+            },
+            "conditions": [
+              "External Hostelworld property-wide starting price recorded 1 December 2026. This is a property-level reference; the exact room and dates may cost more."
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          }
+        ]
       },
       {
         "name": "Medium rooms",
@@ -934,9 +2263,9 @@
           "https://leevinstay.com/wp-content/uploads/2026/01/leevin_bcn_room_209_09.jpg",
           "https://leevinstay.com/wp-content/uploads/2026/01/leevin_bcn_room_209_028.jpg"
         ],
-        "priceFrom": null,
-        "pricePerNight": null,
-        "priceLabel": null,
+        "priceFrom": 26,
+        "pricePerNight": 26,
+        "priceLabel": "Est. €26/night · dorm bed starting reference",
         "available": null,
         "status": null,
         "minimumOccupancy": 5,
@@ -944,7 +2273,26 @@
         "academicYear": null,
         "sourceUrl": "https://leevinstay.com/hostel-barcelona/",
         "catalogueSlug": "leevin-barcelona-hostel-barcelona--medium-rooms",
-        "cardCoverUrl": "https://leevinstay.com/wp-content/uploads/2025/09/quarto02-1.jpg"
+        "cardCoverUrl": "https://leevinstay.com/wp-content/uploads/2025/09/quarto02-1.jpg",
+        "priceConfidence": "indicative",
+        "priceSourceUrl": "https://airconnect.live/en/hostels/spain/barcelona/leevin-barcelona",
+        "pricingBasis": "External Hostelworld property-wide starting price recorded 1 December 2026. This is a property-level reference; the exact room and dates may cost more.",
+        "partnerOffers": [
+          {
+            "id": "external-reference-20261204",
+            "rent": {
+              "amountMinor": 2600,
+              "currency": "EUR",
+              "period": "night"
+            },
+            "conditions": [
+              "External Hostelworld property-wide starting price recorded 1 December 2026. This is a property-level reference; the exact room and dates may cost more."
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          }
+        ]
       }
     ],
     "buildings": [],
@@ -963,7 +2311,12 @@
     "contractTerms": [],
     "depositNote": null,
     "distance": null,
-    "universities": []
+    "universities": [],
+    "propertyPriceFrom": 26,
+    "propertyPriceLabel": "Est. €26/night · private room starting reference",
+    "propertyPriceConfidence": "indicative",
+    "propertyPricingBasis": "External Hostelworld property-wide starting price recorded 1 December 2026. This is a property-level reference; the exact room and dates may cost more.",
+    "propertyPriceSourceUrl": "https://airconnect.live/en/hostels/spain/barcelona/leevin-barcelona"
   },
   {
     "name": "Leevin Guest House Faro",
@@ -995,9 +2348,9 @@
           "https://leevinstay.com/wp-content/uploads/2026/01/Layer-3-1.jpg",
           "https://leevinstay.com/wp-content/uploads/2025/09/quarto01-3.jpg"
         ],
-        "priceFrom": null,
-        "pricePerNight": null,
-        "priceLabel": null,
+        "priceFrom": 28,
+        "pricePerNight": 28,
+        "priceLabel": "Est. €28/night · property reference for two adults",
         "available": null,
         "status": null,
         "minimumOccupancy": 1,
@@ -1005,7 +2358,26 @@
         "academicYear": null,
         "sourceUrl": "https://leevinstay.com/guesthouse-faro/",
         "catalogueSlug": "leevin-faro-guest-house-faro--couple-rooms",
-        "cardCoverUrl": "https://leevinstay.com/wp-content/uploads/2026/01/Layer-1-1.jpg"
+        "cardCoverUrl": "https://leevinstay.com/wp-content/uploads/2026/01/Layer-1-1.jpg",
+        "priceConfidence": "indicative",
+        "priceSourceUrl": "https://www.google.pt/travel/hotels/entity/ChoIn9LFgY6r1tuLARoNL2cvMTF0c3A1bW54cxAB?gl=pt&gsas=1&hl=en&ts=CAEaIgoCGgASHBIUCgcI6g8QBxgdEgcI6g8QBxgfGAIyAhAAOAEqCQoFOgNFVVIaAA",
+        "pricingBasis": "External property-wide sample for two adults, 16–17 November. Room category, year and charges need confirmation.",
+        "partnerOffers": [
+          {
+            "id": "external-reference-20261204",
+            "rent": {
+              "amountMinor": 2800,
+              "currency": "EUR",
+              "period": "night"
+            },
+            "conditions": [
+              "External property-wide sample for two adults, 16–17 November. Room category, year and charges need confirmation."
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          }
+        ]
       },
       {
         "name": "Friends Room",
@@ -1017,9 +2389,9 @@
           "https://leevinstay.com/wp-content/uploads/2026/01/Layer-1.jpg",
           "https://leevinstay.com/wp-content/uploads/2025/09/quarto04-2.jpg"
         ],
-        "priceFrom": null,
-        "pricePerNight": null,
-        "priceLabel": null,
+        "priceFrom": 28,
+        "pricePerNight": 28,
+        "priceLabel": "Est. €28/night · property reference for two adults",
         "available": null,
         "status": null,
         "minimumOccupancy": 1,
@@ -1027,7 +2399,26 @@
         "academicYear": null,
         "sourceUrl": "https://leevinstay.com/guesthouse-faro/",
         "catalogueSlug": "leevin-faro-guest-house-faro--friends-room",
-        "cardCoverUrl": "https://leevinstay.com/wp-content/uploads/2026/01/Layer-3.jpg"
+        "cardCoverUrl": "https://leevinstay.com/wp-content/uploads/2026/01/Layer-3.jpg",
+        "priceConfidence": "indicative",
+        "priceSourceUrl": "https://www.google.pt/travel/hotels/entity/ChoIn9LFgY6r1tuLARoNL2cvMTF0c3A1bW54cxAB?gl=pt&gsas=1&hl=en&ts=CAEaIgoCGgASHBIUCgcI6g8QBxgdEgcI6g8QBxgfGAIyAhAAOAEqCQoFOgNFVVIaAA",
+        "pricingBasis": "External property-wide sample for two adults, 16–17 November. Room category, year and charges need confirmation.",
+        "partnerOffers": [
+          {
+            "id": "external-reference-20261204",
+            "rent": {
+              "amountMinor": 2800,
+              "currency": "EUR",
+              "period": "night"
+            },
+            "conditions": [
+              "External property-wide sample for two adults, 16–17 November. Room category, year and charges need confirmation."
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          }
+        ]
       },
       {
         "name": "Family Rooms",
@@ -1039,9 +2430,9 @@
           "https://leevinstay.com/wp-content/uploads/2026/01/Layer-1-2.jpg",
           "https://leevinstay.com/wp-content/uploads/2025/09/quarto03-2.jpg"
         ],
-        "priceFrom": null,
-        "pricePerNight": null,
-        "priceLabel": null,
+        "priceFrom": 28,
+        "pricePerNight": 28,
+        "priceLabel": "Est. €28/night · property reference for two adults",
         "available": null,
         "status": null,
         "minimumOccupancy": 1,
@@ -1049,7 +2440,26 @@
         "academicYear": null,
         "sourceUrl": "https://leevinstay.com/guesthouse-faro/",
         "catalogueSlug": "leevin-faro-guest-house-faro--family-rooms",
-        "cardCoverUrl": "https://leevinstay.com/wp-content/uploads/2026/01/Layer-3-2.jpg"
+        "cardCoverUrl": "https://leevinstay.com/wp-content/uploads/2026/01/Layer-3-2.jpg",
+        "priceConfidence": "indicative",
+        "priceSourceUrl": "https://www.google.pt/travel/hotels/entity/ChoIn9LFgY6r1tuLARoNL2cvMTF0c3A1bW54cxAB?gl=pt&gsas=1&hl=en&ts=CAEaIgoCGgASHBIUCgcI6g8QBxgdEgcI6g8QBxgfGAIyAhAAOAEqCQoFOgNFVVIaAA",
+        "pricingBasis": "External property-wide sample for two adults, 16–17 November. Room category, year and charges need confirmation.",
+        "partnerOffers": [
+          {
+            "id": "external-reference-20261204",
+            "rent": {
+              "amountMinor": 2800,
+              "currency": "EUR",
+              "period": "night"
+            },
+            "conditions": [
+              "External property-wide sample for two adults, 16–17 November. Room category, year and charges need confirmation."
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          }
+        ]
       }
     ],
     "buildings": [],
@@ -1068,7 +2478,12 @@
     "contractTerms": [],
     "depositNote": null,
     "distance": null,
-    "universities": []
+    "universities": [],
+    "propertyPriceFrom": 28,
+    "propertyPriceLabel": "Est. €28/night · property reference for two adults",
+    "propertyPriceConfidence": "indicative",
+    "propertyPricingBasis": "External property-wide sample for two adults, 16–17 November. Room category, year and charges need confirmation.",
+    "propertyPriceSourceUrl": "https://www.google.pt/travel/hotels/entity/ChoIn9LFgY6r1tuLARoNL2cvMTF0c3A1bW54cxAB?gl=pt&gsas=1&hl=en&ts=CAEaIgoCGgASHBIUCgcI6g8QBxgdEgcI6g8QBxgfGAIyAhAAOAEqCQoFOgNFVVIaAA"
   },
   {
     "name": "Leevin Corporate Dublin",
@@ -1099,9 +2514,9 @@
           "https://leevinstay.com/wp-content/uploads/2025/10/quarto01.jpg",
           "https://leevinstay.com/wp-content/uploads/2025/10/quarto02.jpg"
         ],
-        "priceFrom": null,
-        "pricePerNight": null,
-        "priceLabel": null,
+        "priceFrom": 157,
+        "pricePerNight": 157,
+        "priceLabel": "Est. €157/night · property reference for two adults",
         "available": null,
         "status": null,
         "minimumOccupancy": 1,
@@ -1109,7 +2524,26 @@
         "academicYear": null,
         "sourceUrl": "https://leevinstay.com/leevin-stay-corporate/",
         "catalogueSlug": "leevin-dublin-corporate-dublin--private-apartments",
-        "cardCoverUrl": "https://leevinstay.com/wp-content/uploads/2025/10/quarto01.jpg"
+        "cardCoverUrl": "https://leevinstay.com/wp-content/uploads/2025/10/quarto01.jpg",
+        "priceConfidence": "indicative",
+        "priceSourceUrl": "https://www.expedia.ie/Dublin-Hotels-Leevin-Studios.h100428776.Hotel-Information",
+        "pricingBasis": "External property-wide sample for two adults on 4 January 2027, including stated taxes and fees. Actual room type, dates and charges may differ.",
+        "partnerOffers": [
+          {
+            "id": "external-reference-20261204",
+            "rent": {
+              "amountMinor": 15700,
+              "currency": "EUR",
+              "period": "night"
+            },
+            "conditions": [
+              "External property-wide sample for two adults on 4 January 2027, including stated taxes and fees. Actual room type, dates and charges may differ."
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          }
+        ]
       },
       {
         "name": "Deluxe Double Studio",
@@ -1120,9 +2554,9 @@
           "https://leevinstay.com/wp-content/uploads/2025/10/02.jpg",
           "https://leevinstay.com/wp-content/uploads/2025/10/03.jpg"
         ],
-        "priceFrom": null,
-        "pricePerNight": null,
-        "priceLabel": null,
+        "priceFrom": 157,
+        "pricePerNight": 157,
+        "priceLabel": "Est. €157/night · property reference for two adults",
         "available": null,
         "status": null,
         "minimumOccupancy": 2,
@@ -1130,7 +2564,26 @@
         "academicYear": null,
         "sourceUrl": "https://leevinstay.com/leevin-stay-corporate/",
         "catalogueSlug": "leevin-dublin-corporate-dublin--deluxe-double-studio",
-        "cardCoverUrl": "https://leevinstay.com/wp-content/uploads/2025/10/01.jpg"
+        "cardCoverUrl": "https://leevinstay.com/wp-content/uploads/2025/10/01.jpg",
+        "priceConfidence": "indicative",
+        "priceSourceUrl": "https://www.expedia.ie/Dublin-Hotels-Leevin-Studios.h100428776.Hotel-Information",
+        "pricingBasis": "External property-wide sample for two adults on 4 January 2027, including stated taxes and fees. Actual room type, dates and charges may differ.",
+        "partnerOffers": [
+          {
+            "id": "external-reference-20261204",
+            "rent": {
+              "amountMinor": 15700,
+              "currency": "EUR",
+              "period": "night"
+            },
+            "conditions": [
+              "External property-wide sample for two adults on 4 January 2027, including stated taxes and fees. Actual room type, dates and charges may differ."
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          }
+        ]
       },
       {
         "name": "2 Bed Apartments",
@@ -1141,9 +2594,9 @@
           "https://leevinstay.com/wp-content/uploads/2026/01/a2.jpg",
           "https://leevinstay.com/wp-content/uploads/2026/01/a3.jpg"
         ],
-        "priceFrom": null,
-        "pricePerNight": null,
-        "priceLabel": null,
+        "priceFrom": 157,
+        "pricePerNight": 157,
+        "priceLabel": "Est. €157/night · property reference for two adults",
         "available": null,
         "status": null,
         "minimumOccupancy": 2,
@@ -1151,7 +2604,26 @@
         "academicYear": null,
         "sourceUrl": "https://leevinstay.com/leevin-stay-corporate/",
         "catalogueSlug": "leevin-dublin-corporate-dublin--2-bed-apartments",
-        "cardCoverUrl": "https://leevinstay.com/wp-content/uploads/2026/01/a1.jpg"
+        "cardCoverUrl": "https://leevinstay.com/wp-content/uploads/2026/01/a1.jpg",
+        "priceConfidence": "indicative",
+        "priceSourceUrl": "https://www.expedia.ie/Dublin-Hotels-Leevin-Studios.h100428776.Hotel-Information",
+        "pricingBasis": "External property-wide sample for two adults on 4 January 2027, including stated taxes and fees. Actual room type, dates and charges may differ.",
+        "partnerOffers": [
+          {
+            "id": "external-reference-20261204",
+            "rent": {
+              "amountMinor": 15700,
+              "currency": "EUR",
+              "period": "night"
+            },
+            "conditions": [
+              "External property-wide sample for two adults on 4 January 2027, including stated taxes and fees. Actual room type, dates and charges may differ."
+            ],
+            "startDate": null,
+            "endDate": null,
+            "availability": null
+          }
+        ]
       }
     ],
     "buildings": [],
@@ -1171,6 +2643,11 @@
     "contractTerms": [],
     "depositNote": null,
     "distance": null,
-    "universities": []
+    "universities": [],
+    "propertyPriceFrom": 157,
+    "propertyPriceLabel": "Est. €157/night · property reference for two adults",
+    "propertyPriceConfidence": "indicative",
+    "propertyPricingBasis": "External property-wide sample for two adults on 4 January 2027, including stated taxes and fees. Actual room type, dates and charges may differ.",
+    "propertyPriceSourceUrl": "https://www.expedia.ie/Dublin-Hotels-Leevin-Studios.h100428776.Hotel-Information"
   }
 ]
