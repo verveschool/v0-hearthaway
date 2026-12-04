@@ -173,27 +173,6 @@ export default function CountryHubPage({ country }: CountryHubPageProps) {
           </div>
         </section>
 
-        {/* CTA */}
-        <section className="bg-white py-14 px-6">
-          <div className="max-w-7xl mx-auto">
-            <div className="bg-[#00319D] rounded-2xl p-8 lg:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
-              <div className="max-w-xl">
-                <h3 className="font-heading font-bold text-2xl lg:text-3xl text-white mb-3 text-balance">
-                  Ready to find student accommodation in {country.name}?
-                </h3>
-                <p className="text-white/70 text-base leading-relaxed">
-                  Tell us your university, budget, and move-in timeline. We&apos;ll help you compare suitable options before you arrive.
-                </p>
-              </div>
-              <Link
-                href="/get-matched"
-                className="brand-cta flex-shrink-0 px-8 py-4 font-bold text-base shadow-lg"
-              >
-                Get Matched
-              </Link>
-            </div>
-          </div>
-        </section>
       </main>
       <Footer />
     </>
