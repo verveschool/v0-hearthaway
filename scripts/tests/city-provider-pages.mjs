@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict'
+
+const origin = process.env.TEST_ORIGIN ?? 'http://127.0.0.1:3672'
+async function page(path) {
+  const response = await fetch(`${origin}${path}`)
+  return { response, html: await response.text() }
+}
+for (const [slug, provider] of [['iglu', 'iglu'], ['leevin-stay', 'leevin-stay'], ['neon-wood', 'neonwood'], ['scraye', 'scraye'], ['study-inn', 'study-inn']]) {
+  const { response, html } = await page(`/providers/${slug}`)
+  assert.equal(response.status, 200, slug)
+  assert.match(html, new RegExp(`fixture-${provider}`), `${slug} shows its own property`)
+  assert.ok(html.includes(`https://www.hearthaway.com/providers/${slug}`), `${slug} canonical`)
+  assert.ok(!html.includes('fixture-iglu') || provider === 'iglu', `${slug} excludes Iglu`) 
+}
+assert.equal((await page('/providers/unknown-provider')).response.status, 404)
+const berlin = await page('/cities/berlin')
+assert.equal(berlin.response.status, 200)
+assert.ok(berlin.html.includes('fixture-neonwood'))
+assert.ok(berlin.html.includes('https://www.hearthaway.com/cities/berlin'))
+assert.ok(!berlin.html.includes('fixture-wrong-country'), 'Berlin excludes a same-name listing in a different country')
+assert.equal((await page('/cities/london-ontario')).response.status, 404)
+const sitemap = await page('/sitemap.xml')
+for (const slug of ['iglu', 'leevin-stay', 'neon-wood', 'scraye', 'study-inn']) assert.ok(sitemap.html.includes(`/providers/${slug}`))
+console.log('City and provider page checks passed')

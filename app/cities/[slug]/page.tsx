@@ -1,5 +1,3 @@
-import CatalogueImage from '@/components/accommodation/catalogue-image'
-import { cardCover } from '@/app/accommodation/card-cover'
 import { catalogueDatabaseEnabled, cataloguePropertyPage } from '@/app/accommodation/catalogue-server'
 import type { Metadata } from 'next'
 import Link from 'next/link'
@@ -26,12 +24,6 @@ type CityPageProps = {
   params: Promise<{
     slug: string
   }>
-}
-
-function toSentenceCase(text: string) {
-  const trimmed = text.trim()
-  if (!trimmed) return trimmed
-  return trimmed.charAt(0).toUpperCase() + trimmed.slice(1)
 }
 
 function toTitleCase(text: string) {
@@ -73,7 +65,8 @@ export async function generateMetadata({ params }: CityPageProps): Promise<Metad
 
   return {
     title: `${city.name} Student Housing | HearthAway`,
-    description: `Explore student housing in ${city.name}, ${city.country}. See rent ranges, student areas, and universities near campus.`,
+    description: `Explore student housing in ${city.name}, ${city.country}. Compare locations and browse available properties.`,
+    alternates: { canonical: `/cities/${city.slug}` },
   }
 }
 
@@ -87,21 +80,13 @@ export default async function CityPage({ params }: CityPageProps) {
 
   const isLondon = city.slug === 'london'
   const isManchester = city.slug === 'manchester'
-  const hasCityGuide = isLondon || isManchester
   const cityUniversities = getUniversitiesByCity(city.name)
-    .filter((university) => !hasCityGuide || university.citySlug === city.slug)
+    .filter((university) => university.citySlug === city.slug)
   const listings = catalogueDatabaseEnabled()
-    ? (await cataloguePropertyPage({ city: city.name })).listings
-    : accommodationListings.filter(property => property.city.toLowerCase() === city.name.toLowerCase()).slice(0, 12)
-  const cityProperties = hasCityGuide ? [] : listings.map((property) => ({
-    ...property,
-    primaryListingSlug: property.slug,
-    image: cardCover(property.slug, property.cardCoverUrl) ?? '',
-    roomTypes: property.roomTypes.map((room) => room.name),
-  }))
-  const countryName = city.country
+    ? (await cataloguePropertyPage({ city: city.name, country: city.country })).listings
+    : accommodationListings.filter(property => property.city.toLowerCase() === city.name.toLowerCase() && property.country?.toLowerCase() === city.country.toLowerCase()).slice(0, 12)
   const listingCity = listings[0]?.city
-  const bannerAction = hasCityGuide && listings.length > 0
+  const bannerAction = listings.length > 0
     ? { label: `See ${city.name} properties`, href: '#city-properties' }
     : listingCity
       ? { label: 'Browse local properties', href: `/accommodation?city=${encodeURIComponent(listingCity)}` }
@@ -113,7 +98,7 @@ export default async function CityPage({ params }: CityPageProps) {
     <>
       <Navigation />
       <main>
-        <PageBanner title={hasCityGuide ? `Student accommodation in ${city.name}` : `Student life in ${city.name}`} action={bannerAction} />
+        <PageBanner title={`Student accommodation in ${city.name}`} action={bannerAction} />
 
         <DestinationGuideLink country={findActiveCountryForPlace(city.countryCode)} />
 
@@ -122,72 +107,18 @@ export default async function CityPage({ params }: CityPageProps) {
             <div className="space-y-5">
               {isLondon ? <LondonHousingGuide /> : isManchester ? <ManchesterHousingGuide /> : (
                 <>
-                  <section className="rounded-2xl border border-[#E8E6E1] bg-white p-8 lg:p-10">
-                    <h2 className="font-heading font-bold text-2xl text-[#1A1A1A] mb-4">
-                      Student housing in {city.name}
-                    </h2>
-                    <p className="mb-4 text-sm font-semibold text-[#6B6860]">
-                      {countryName} · {city.universities} universities
-                    </p>
-
-                    <p className="text-[#6B6860] text-base leading-relaxed mb-4">
-                      {toSentenceCase(city.description)}
-                    </p>
-
-                    {toSentenceCase(city.studentPositioning) !== toSentenceCase(city.description) ? (
-                      <p className="text-[#6B6860] text-base leading-relaxed">{toSentenceCase(city.studentPositioning)}</p>
-                    ) : null}
+                  <section className="rounded-2xl border border-[#E8E6E1] bg-white p-6 sm:p-8 lg:p-10">
+                    <h2 className="font-heading text-2xl font-bold text-[#1A1A1A]">Finding a student home in {city.name}</h2>
+                    <p className="mt-3 leading-relaxed text-[#4C4A45]">Start with your teaching location, then compare the full journey from each property at the times you expect to travel.</p>
                   </section>
-
-                  <section className="rounded-2xl border border-[#E8E6E1] bg-[#F7F6F3] p-8 lg:p-10">
-                    <h2 className="font-heading font-bold text-2xl text-[#1A1A1A] mb-4">
-                      Typical Rent And Budgeting
-                    </h2>
-
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-                      <div className="rounded-2xl bg-white border border-[#E8E6E1] p-6">
-                        <div className="text-xs text-[#6B6860] font-bold tracking-widest uppercase mb-2">
-                          Indicative rent range
-                        </div>
-                        <div className="font-heading font-extrabold text-3xl text-[#00319D]">
-                          {city.avgRent}
-                        </div>
-                      </div>
-
-                      <div className="rounded-2xl bg-white border border-[#E8E6E1] p-6">
-                        <div className="text-xs text-[#6B6860] font-bold tracking-widest uppercase mb-2">
-                          Monthly budget anchor
-                        </div>
-                        <div className="font-heading font-extrabold text-3xl text-[#00319D]">
-                          {city.rentBudgeting.averageMonthlyRent}
-                        </div>
-                      </div>
-                    </div>
-
-                    <p className="text-[#6B6860] text-base leading-relaxed">
-                      {toSentenceCase(city.rentBudgeting.summary)}
-                    </p>
+                  <section className="rounded-2xl border border-[#E8E6E1] bg-[#F7F6F3] p-6 sm:p-8 lg:p-10">
+                    <h2 className="font-heading text-2xl font-bold text-[#1A1A1A]">Compare neighbourhoods in {city.name}</h2>
+                    <p className="mt-3 leading-relaxed text-[#4C4A45]">Consider the areas below alongside your own campus location. Check the route, travel time and transport costs for each address before choosing.</p>
+                    <ul className="mt-5 flex flex-wrap gap-3">{city.bestAreasForStudents.topNeighbourhoods.map((area) => <li key={area} className="rounded-xl border border-[#E8E6E1] bg-white px-4 py-3 font-medium text-[#00319D]">{toTitleCase(area)}</li>)}</ul>
                   </section>
-
-                  <section className="rounded-2xl border border-[#E8E6E1] bg-white p-8 lg:p-10">
-                    <h2 className="font-heading font-bold text-2xl text-[#1A1A1A] mb-4">
-                      Student Neighbourhoods In {city.name}
-                    </h2>
-
-                    <p className="text-[#6B6860] text-base leading-relaxed mb-6">
-                      {toSentenceCase(city.bestAreasForStudents.summary)}
-                    </p>
-
-                    <div className="flex flex-wrap gap-3">
-                      {city.bestAreasForStudents.topNeighbourhoods.map((area) => (
-                        <div
-                          key={area}
-                          className="px-4 py-3 rounded-xl bg-[#F7F6F3] border border-[#E8E6E1] text-[#00319D] font-medium"
-                        >
-                          {toTitleCase(area)}
-                        </div>
-                      ))}
-                    </div>
+                  <section className="rounded-2xl border border-[#E8E6E1] bg-white p-6 sm:p-8 lg:p-10">
+                    <h2 className="font-heading text-2xl font-bold text-[#1A1A1A]">Compare the full cost of your room</h2>
+                    <p className="mt-3 leading-relaxed text-[#4C4A45]">Look beyond the advertised rent: check the length of the agreement, deposit, payment dates, included bills and travel costs. Confirm the final terms for the room and dates you choose.</p>
                   </section>
                 </>
               )}
@@ -232,13 +163,13 @@ export default async function CityPage({ params }: CityPageProps) {
                   </div>
                   {listings.length > 0 ? <Link href={`/accommodation?city=${encodeURIComponent(city.name)}`} className="shrink-0 text-sm font-bold text-[#00319D] hover:underline">View all in {city.name}</Link> : null}
                 </div>
-                {hasCityGuide && listings.length > 0 ? (
+                {listings.length > 0 ? (
                   <div className="mt-6">
                     <LandingPropertyCards listings={listings} />
                     <p className="mt-3 text-sm text-[#4C4A45]">{PRICE_AVAILABILITY_NOTICE}</p>
                     <Link href={`/accommodation/rooms?city=${encodeURIComponent(city.name)}`} className="mt-5 inline-block text-sm font-bold text-[#00319D] underline underline-offset-4">Browse {city.name} room types</Link>
                   </div>
-                ) : cityProperties.length > 0 ? <div className="mt-6 grid gap-4 sm:grid-cols-2">{cityProperties.map((property) => <Link key={property.slug} href={`/accommodation/property/${property.primaryListingSlug}`} className="group overflow-hidden rounded-2xl border border-[#E8E6E1] bg-[#F7F6F3] hover:border-[#FCC20A] transition-colors"><div className="h-32 overflow-hidden bg-[#00319D]">{property.image ? <CatalogueImage card src={property.image} alt={property.name} className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" loading="lazy" decoding="async" /> : <div aria-hidden="true" className="h-full w-full bg-[#E8E6E1]" />}</div><div className="p-4"><h3 className="font-heading font-bold text-[#1A1A1A]">{property.name}</h3><p className="mt-1 text-xs text-[#6B6860]">{property.roomTypes.slice(0, 2).join(' · ')}</p><p className="mt-3 text-sm font-bold text-[#00319D]">{property.propertyPriceLabel ? `From ${property.propertyPriceLabel.split(" · 2027/28")[0]}` : 'Ask for a quote'}</p></div></Link>)}</div> : <div className="mt-5">
+                ) : <div className="mt-5">
                   <p className="text-[#6B6860]">We don’t have public property listings for {city.name} yet.</p>
                   <Link href={`/get-matched?city=${encodeURIComponent(city.slug)}#matching-form`} className="mt-3 inline-flex font-bold text-[#00319D] underline">Ask an advisor about {city.name}</Link>
                 </div>}
