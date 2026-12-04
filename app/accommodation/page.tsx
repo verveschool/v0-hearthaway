@@ -10,7 +10,18 @@ import Footer from '@/components/footer'
 import AccommodationListings from '@/components/accommodation/accommodation-listings'
 import type { PropertyFilters } from './property-filters'
 
-const unfilteredPropertyPage = cache((page: string | undefined) => cataloguePropertyPage({ page }))
+const getCities = cache(catalogueCities)
+const getPropertyPage = cache((provider: string | undefined, city: string | undefined, query: string | undefined, page: string | undefined, sort: string | undefined) =>
+  cataloguePropertyPage({ provider, city, query, page, sort }),
+)
+
+async function resolveCatalogue(params: CatalogueSearchParams) {
+  const parsed = catalogueParameters(params)
+  const cities = await getCities(parsed.provider === 'neon-wood' ? 'neonwood' : parsed.provider)
+  const city = cities.find((item) => item.toLowerCase() === parsed.city?.toLowerCase()) ?? (parsed.city || 'all')
+  const result = await getPropertyPage(parsed.databaseProvider, city === 'all' ? undefined : city, parsed.query, parsed.page, parsed.sort)
+  return { ...parsed, cities, city, result }
+}
 
 type AccommodationPageProps = {
   searchParams: Promise<CatalogueSearchParams>
@@ -26,21 +37,21 @@ function catalogueParameters(params: CatalogueSearchParams) {
   const databaseProvider = provider === 'neon-wood'
     ? 'neonwood'
     : ['stacey', 'vita-student', 'iglu', 'study-inn', 'scraye'].find((value) => value === provider)
-  const filtered = Boolean(legacyProvider || databaseProvider || (city && city !== 'all') || query || sort === 'price-asc' || sort === 'price-desc')
-  return { provider, city, query, page, sort, databaseProvider, filtered, legacyProvider }
+  return { provider, city, query, page, sort, databaseProvider, legacyProvider }
 }
 
 export async function generateMetadata({ searchParams }: AccommodationPageProps): Promise<Metadata> {
-  const { page, filtered } = catalogueParameters(await searchParams)
+  const { result, databaseProvider, city, query, sort } = await resolveCatalogue(await searchParams)
   return {
     title: 'Student Properties | HearthAway',
     description: 'Explore student properties by city, compare their details, and browse student room types.',
-    alternates: await catalogueIndexAlternates('/accommodation', page, filtered, unfilteredPropertyPage),
+    alternates: catalogueIndexAlternates('/accommodation', result.current, { provider: databaseProvider === 'neonwood' ? 'neon-wood' : databaseProvider, city: city === 'all' ? undefined : city, query, sort }),
   }
 }
 
 export default async function AccommodationPage({ searchParams }: AccommodationPageProps) {
-  const { provider, city, query, page, sort, databaseProvider, filtered, legacyProvider } = catalogueParameters(await searchParams)
+  const params = await searchParams
+  const { provider, city, query, page, sort, legacyProvider } = catalogueParameters(params)
   const filters: PropertyFilters = {}
 
   if (legacyProvider) {
@@ -53,12 +64,8 @@ export default async function AccommodationPage({ searchParams }: AccommodationP
     permanentRedirect(`/accommodation?${params.toString()}`)
   }
 
-  const cities = await catalogueCities(provider === 'neon-wood' ? 'neonwood' : provider)
-  const initialCity = cities.find((item) => item.toLowerCase() === city?.toLowerCase()) ?? (city || 'all')
+  const { cities, city: initialCity, result: databasePage } = await resolveCatalogue(params)
   const initialQuery = query ?? ''
-  const databasePage = filtered
-    ? await cataloguePropertyPage({ provider: databaseProvider, city: initialCity === 'all' ? undefined : initialCity, query: initialQuery, page, sort })
-    : await unfilteredPropertyPage(page)
   const pageUrl = (target: number) => {
     const pagination = new URLSearchParams()
     if (target > 1) pagination.set('page', String(target))

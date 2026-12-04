@@ -80,22 +80,15 @@ test('legacy paths permanently redirect to the matching inventory; unknown slugs
   }
 })
 
-test('catalogue filters and sorting retain their URLs and point to their respective index', async () => {
-  for (const [path, provider] of [
-    ['/accommodation', 'vita-student'],
-    ['/accommodation/rooms', 'scraye'],
-  ]) {
-    await assertCanonical(path, path)
-    for (const query of [
-      'city=London',
-      'query=Lewisham',
-      'sort=price-asc&page=2',
-      `provider=${provider}&city=London&page=2`,
-      'page=1&utm_source=canonical-test',
-    ]) {
-      await assertCanonical(`${path}?${query}`, path)
-    }
+test('filtered pages canonicalize equivalent parameters without collapsing result sets', async () => {
+  for (const path of ['/accommodation', '/accommodation/rooms']) {
+    await assertCanonical(`${path}?city=london&utm_source=campaign`, `${path}?city=London`)
+    await assertCanonical(`${path}?city=London&page=002&utm_source=campaign`, `${path}?city=London&page=2`)
+    await assertCanonical(`${path}?page=2&sort=price-asc&city=London`, `${path}?city=London&sort=price-asc&page=2`)
+    await assertCanonical(`${path}?city=London&page=9999`, `${path}?city=London&page=2`)
+    await assertCanonical(`${path}?city=London&page=invalid`, `${path}?city=London`)
   }
+  await assertCanonical('/accommodation?provider=vita-student&city=London&page=2', '/accommodation?provider=vita-student&city=London&page=2')
 })
 
 test('unfiltered pagination stays crawlable and canonicalizes equivalent page numbers', async () => {
