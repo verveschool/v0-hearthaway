@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { countries } from '@/lib/country-data'
 import { cities, universities } from '@/lib/place-data'
+import { providerPages } from '@/lib/provider-pages'
 import { getMovingAbroadHref, movingAbroadArticles } from '@/lib/moving-abroad-data'
 import { cataloguePublishedSlugs } from '@/app/accommodation/catalogue-server'
 
@@ -24,6 +25,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/partners',
     '/providers/stacey',
     '/providers/vita-student',
+    ...providerPages.map(({ slug }) => `/providers/${slug}`),
     '/careers',
     '/contact',
     '/privacy',

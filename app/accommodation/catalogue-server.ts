@@ -91,7 +91,7 @@ function contains(query: string) {
   return '%' + query.trim().slice(0, 100).toLowerCase().replace(/[\\%_*]/g, '\\$&') + '%'
 }
 
-type Filters = { provider?: string; city?: string; query?: string; page?: string; sort?: string }
+type Filters = { provider?: string; city?: string; country?: string; query?: string; page?: string; sort?: string }
 
 export type CatalogueSearchParams = Record<string, string | string[] | undefined>
 
@@ -146,12 +146,13 @@ export async function catalogueProviderProperties(provider: AccommodationListing
   }
 }
 
-export async function cataloguePropertyPage({ provider, city, query, page, sort }: Filters) {
+export async function cataloguePropertyPage({ provider, city, country, query, page, sort }: Filters) {
   const client = catalogueClient()
   const filtered = (head = false) => {
     let request = publicProperties(client, 'exact', head)
     if (provider) request = request.eq('provider', provider)
     if (city) request = request.eq('city', city)
+    if (country) request = request.eq('country', country)
     if (query) request = request.like('search_text', contains(query))
     return request
   }
