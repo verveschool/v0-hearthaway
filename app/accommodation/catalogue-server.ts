@@ -81,7 +81,7 @@ export async function catalogueRoom(slug: string): Promise<AccommodationRoomList
   const parent = await catalogueClient().from(properties).select(propertyColumns).eq('id', data.property_id).single<Property>()
   if (parent.error) throw parent.error
   return {
-    slug,
+    slug: data.slug,
     property: { ...withLewishamPropertyDetails(vitaPropertyRate(withVitaPropertyPhotos(parent.data.payload))), catalogueId: parent.data.id, roomTypes: [] },
     room: displayRoom(data),
   }

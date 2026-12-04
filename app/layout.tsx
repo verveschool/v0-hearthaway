@@ -5,6 +5,7 @@ import { Manrope } from 'next/font/google'
 import { HousingChat } from '@/components/housing-chat'
 import NavigationFeedback from '@/components/navigation-feedback'
 import { Suspense } from 'react'
+import { siteOrigin } from '@/lib/site-origin'
 import './globals.css'
 
 const manrope = Manrope({
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
   // below) against the current deployment's preview URL rather than the production
   // domain. That mismatch is what lets social platforms cache a broken or stale
   // preview image against the wrong host across deployments.
-  metadataBase: new URL('https://hearthaway.com'),
+  metadataBase: new URL(siteOrigin),
   title: 'HearthAway | Student Properties and Rooms',
   description:
     'Explore student properties by city, compare property details, browse student room types, and manage your housing plans with a private HearthAway account.',
