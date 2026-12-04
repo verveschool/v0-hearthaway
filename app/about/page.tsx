@@ -4,7 +4,6 @@ import Footer from '@/components/footer'
 import Link from 'next/link'
 import Image from 'next/image'
 import MatchedCTA from '@/components/matched-cta'
-import { hearthAwayContact } from '@/lib/contact-details'
 import { countries } from '@/lib/country-data'
 
 const values = [
@@ -278,12 +277,20 @@ export default function AboutPage() {
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div className="bg-[#F7F6F3] rounded-2xl p-7 border border-[#E8E6E1]">
-                <h3 className="font-heading font-bold text-xl text-[#1A1A1A] mb-2">Noida</h3>
-                <p className="text-[#6B6860] leading-relaxed">{hearthAwayContact.address}</p>
+                <h3 className="font-heading font-bold text-xl text-[#1A1A1A] mb-2">Central London</h3>
+                <address className="not-italic text-[#6B6860] leading-relaxed">
+                  <span className="block">4th Floor, Silverstream House</span>
+                  <span className="block">45 Fitzroy Street, Fitzrovia</span>
+                  <span className="block">London W1T 6EB, United Kingdom</span>
+                </address>
               </div>
               <div className="bg-[#F7F6F3] rounded-2xl p-7 border border-[#E8E6E1]">
-                <h3 className="font-heading font-bold text-xl text-[#1A1A1A] mb-2">London</h3>
-                <p className="text-[#6B6860] leading-relaxed">{hearthAwayContact.londonAddress}</p>
+                <h3 className="font-heading font-bold text-xl text-[#1A1A1A] mb-2">Noida</h3>
+                <address className="not-italic text-[#6B6860] leading-relaxed">
+                  <span className="block">Plot No. 20, Block H-1/A, Sector 63</span>
+                  <span className="block">Noida, Gautam Buddha Nagar</span>
+                  <span className="block">Uttar Pradesh 201301, India</span>
+                </address>
               </div>
             </div>
           </div>
