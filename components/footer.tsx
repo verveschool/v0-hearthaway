@@ -157,13 +157,25 @@ export default function Footer() {
                   </a>
                 </p>
 
-                <p className="max-w-[220px] text-sm font-medium leading-relaxed">
-                  {hearthAwayContact.address}
-                </p>
+                <div className="space-y-3 text-sm font-medium leading-relaxed">
+                  <div>
+                    <h4 className="font-semibold text-[#171717]">Central London</h4>
+                    <address className="not-italic">
+                      <span className="block">4th Floor, Silverstream House</span>
+                      <span className="block">45 Fitzroy Street, Fitzrovia</span>
+                      <span className="block">London W1T 6EB, United Kingdom</span>
+                    </address>
+                  </div>
 
-                <p className="max-w-[220px] text-sm font-medium leading-relaxed">
-                  {hearthAwayContact.londonAddress}
-                </p>
+                  <div>
+                    <h4 className="font-semibold text-[#171717]">Noida</h4>
+                    <address className="not-italic">
+                      <span className="block">Plot No. 20, Block H-1/A, Sector 63</span>
+                      <span className="block">Noida, Gautam Buddha Nagar</span>
+                      <span className="block">Uttar Pradesh 201301, India</span>
+                    </address>
+                  </div>
+                </div>
 
                 <p>
                   <Link
