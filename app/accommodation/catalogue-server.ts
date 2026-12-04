@@ -133,7 +133,7 @@ function publicProperties(client: ReturnType<typeof catalogueClient>, count?: 'e
   return client.from(properties).select(propertyColumns, { count, head }).is('payload->>redirectPropertySlug', null)
 }
 
-export async function catalogueProviderProperties(provider: AccommodationListingRecord['provider']) {
+export async function catalogueProviderProperties(provider: string) {
   const client = catalogueClient()
   const listings: AccommodationListingRecord[] = []
   const batchSize = 100

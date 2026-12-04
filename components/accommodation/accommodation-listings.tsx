@@ -1,6 +1,6 @@
 'use client'
 
-import { providerPages } from '@/lib/provider-pages'
+import { accommodationPartners, getAccommodationPartner } from '@/app/accommodation/partner-directory'
 import { getCardPriceLabel, photoNotice, PRICE_AVAILABILITY_NOTICE } from '@/app/accommodation/presentation'
 import { cardCover } from '@/app/accommodation/card-cover'
 import CardGallery from './card-gallery'
@@ -111,6 +111,7 @@ export default function AccommodationListings({
   const [selectedCity, setSelectedCity] = useState(initialCity)
   const [searchQuery, setSearchQuery] = useState(initialQuery)
   const normalizedQuery = searchQuery.trim().toLocaleLowerCase()
+  const selectedPartner = provider && getAccommodationPartner(provider)
   const visibleListings = serverPage ? listings : filterProperties(listings.filter((listing) => {
     const matchesCity = selectedCity === 'all' || listing.city.toLocaleLowerCase() === selectedCity.toLocaleLowerCase()
     if (!matchesCity || !normalizedQuery) return matchesCity
@@ -144,12 +145,17 @@ export default function AccommodationListings({
 
   return (
     <div>
+      {selectedPartner && (
+        <Link href={`/providers/${selectedPartner.slug}`} className="mb-4 inline-block font-semibold text-[#00319D] underline underline-offset-4">
+          About {selectedPartner.name} and their properties
+        </Link>
+      )}
       <form method="get" className="grid gap-3 rounded-2xl border border-[#E8E6E1] bg-white p-4 sm:grid-cols-2 lg:grid-cols-4 sm:items-end sm:p-5">
         <label className="flex flex-col gap-2 text-sm font-semibold text-[#333333]">
           Provider
           <select name="provider" defaultValue={provider ?? ''} className="min-h-11 rounded-xl border border-[#D8D5CE] bg-white px-3 text-base font-normal focus-visible:ring-2 focus-visible:ring-[#00319D]">
             <option value="">All providers</option>
-            {[...providerPages, { slug: 'stacey', name: 'STACEY' }, { slug: 'vita-student', name: 'Vita Student' }].map(option =>
+            {accommodationPartners.map(option =>
               <option key={option.slug} value={option.slug}>{option.name}</option>
             )}
           </select>

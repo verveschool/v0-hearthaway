@@ -23,13 +23,15 @@ const destinationLinks = [
 ]
 
 const accommodationLinks = [
+  { label: 'All Providers', href: '/providers' },
   { label: 'All Properties', href: '/accommodation' },
   { label: 'All Rooms', href: '/accommodation/rooms' },
   { label: 'Vita Student', href: '/providers/vita-student' },
   { label: 'STACEY', href: '/providers/stacey' },
-      { label: 'Leevin Stay', href: '/providers/leevin-stay' },
+  { label: 'Leevin Stay', href: '/providers/leevin-stay' },
   { label: 'Iglu', href: '/providers/iglu' },
-  { label: 'Neon Wood', href: '/providers/neon-wood' },  { label: 'Study Inn', href: '/providers/study-inn' },
+  { label: 'Neon Wood', href: '/providers/neon-wood' },
+  { label: 'Study Inn', href: '/providers/study-inn' },
   ...scrayePreviewLinks,
 ]
 

@@ -50,6 +50,14 @@ for (const [provider, city, country] of [['iglu','Sydney','Australia'],['leevin-
   const slug = `fixture-${provider}`
   properties.push({ id: slug, slug, city, country, weekly_gbp: null, payload: { ...properties[0].payload, key: slug, slug, city, country, provider, name: `Example ${provider}` } })
 }
+// A second city extends this provider beyond the general catalogue page size.
+for (let index = 0; index < 20; index++) {
+  const slug = `fixture-leevin-cork-${index}`
+  properties.push({
+    id: slug, slug, city: 'Cork', country: 'Ireland', weekly_gbp: null,
+    payload: { ...properties[0].payload, key: slug, slug, name: `Cork house ${index}`, city: 'Cork', country: 'Ireland', provider: 'leevin-stay' },
+  })
+}
 properties.push({id:'fixture-wrong-country', slug:'fixture-wrong-country', city:'Berlin', country:'United Kingdom', weekly_gbp:null, payload:{...properties[0].payload, slug:'fixture-wrong-country', city:'Berlin', country:'United Kingdom'}})
 const rooms = properties.filter((property) => property.id !== 'alias').map((property) => ({
   id: property.id, slug: `${property.slug}--classic`, property_id: property.id, weekly_gbp: 260,

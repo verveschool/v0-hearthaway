@@ -1,3 +1,4 @@
+import { getAccommodationPartner, getCataloguePartner } from '../partner-directory'
 import { cardCover } from '../card-cover'
 import { catalogueCities, cataloguePageSize, catalogueRoomPage, catalogueSearchParam, type CatalogueSearchParams } from '../catalogue-server'
 
@@ -33,7 +34,8 @@ type RoomsPageProps = {
 
 function catalogueParameters(params: CatalogueSearchParams) {
   const requestedProvider = catalogueSearchParam(params.provider)
-  const provider = ['scraye', 'leevin-stay', 'stacey', 'vita-student', 'iglu', 'neonwood', 'study-inn'].find(value => value === requestedProvider)
+  const partner = requestedProvider && (getAccommodationPartner(requestedProvider) ?? getCataloguePartner(requestedProvider))
+  const provider = partner ? partner.catalogueKey ?? partner.slug : undefined
   const scraye = provider === 'scraye'
   const city = catalogueSearchParam(params.city)?.trim().slice(0, 120) ?? ''
   const query = catalogueSearchParam(params.query)?.trim().slice(0, 100) ?? ''
