@@ -28,17 +28,6 @@ type CityPageProps = {
   }>
 }
 
-function toTitleCase(text: string) {
-  return text
-    .trim()
-    .split(/\s+/)
-    .map((word) => {
-      if (!word) return word
-      return word.charAt(0).toUpperCase() + word.slice(1)
-    })
-    .join(' ')
-}
-
 export async function generateMetadata({ params }: CityPageProps): Promise<Metadata> {
   const { slug } = await params
   const city = getCityBySlug(slug)
@@ -112,11 +101,6 @@ export default async function CityPage({ params }: CityPageProps) {
                   <section className="rounded-2xl border border-[#E8E6E1] bg-white p-6 sm:p-8 lg:p-10">
                     <h2 className="font-heading text-2xl font-bold text-[#1A1A1A]">Finding a student home in {city.name}</h2>
                     <p className="mt-3 leading-relaxed text-[#4C4A45]">Start with your teaching location, then compare the full journey from each property at the times you expect to travel.</p>
-                  </section>
-                  <section className="rounded-2xl border border-[#E8E6E1] bg-[#F7F6F3] p-6 sm:p-8 lg:p-10">
-                    <h2 className="font-heading text-2xl font-bold text-[#1A1A1A]">Compare neighbourhoods in {city.name}</h2>
-                    <p className="mt-3 leading-relaxed text-[#4C4A45]">Consider the areas below alongside your own campus location. Check the route, travel time and transport costs for each address before choosing.</p>
-                    <ul className="mt-5 flex flex-wrap gap-3">{city.bestAreasForStudents.topNeighbourhoods.map((area) => <li key={area} className="rounded-xl border border-[#E8E6E1] bg-white px-4 py-3 font-medium text-[#00319D]">{toTitleCase(area)}</li>)}</ul>
                   </section>
                   <section className="rounded-2xl border border-[#E8E6E1] bg-white p-6 sm:p-8 lg:p-10">
                     <h2 className="font-heading text-2xl font-bold text-[#1A1A1A]">Compare the full cost of your room</h2>
