@@ -141,7 +141,7 @@ export default async function PropertyDetailPage({
     : null
 
   const additionalImages = gallery.slice(1)
-  const mapQuery = getDisplayAddress(property)
+  const mapQuery = property.provider === 'leevin-stay' && (!property.address || property.slug === 'leevin-faro-guest-house-faro') ? null : getDisplayAddress(property)
   const cityUniversities = getUniversitiesByCity(property.city)
 
   const mentionedUniversityNames = cityUniversities
@@ -224,12 +224,12 @@ export default async function PropertyDetailPage({
           {/* Property location and price */}
           <header>
             <p className="text-sm font-semibold text-[#00319D]">
-              {[property.city, property.country].filter(Boolean).join(', ')}
+              {property.provider === 'leevin-stay' ? 'Leevin Stay' : [property.city, property.country].filter(Boolean).join(', ')}
             </p>
 
             <p className="mt-3 text-lg font-bold text-[#00319D]">{property.propertyPriceLabel ? `From ${getCardPriceLabel(property.propertyPriceLabel)}` : 'Ask for a quote'}</p>
 
-            {property.address ? (
+            {property.address || property.provider === 'leevin-stay' ? (
               <p className="mt-4 flex items-start gap-2 text-sm leading-relaxed text-[#6B6860] sm:text-base">
                 <MapPin
                   aria-hidden="true"
