@@ -13,6 +13,8 @@ import Footer from '@/components/footer'
 import LandingPropertyCards from '@/components/accommodation/landing-property-cards'
 import LondonHousingGuide from '@/components/cities/london-housing-guide'
 import ManchesterHousingGuide from '@/components/cities/manchester-housing-guide'
+import ResearchedHousingGuide from '@/components/cities/researched-housing-guide'
+import { researchedCityGuides } from '@/lib/researched-city-guides'
 
 export const dynamic = 'force-dynamic'
 
@@ -105,7 +107,7 @@ export default async function CityPage({ params }: CityPageProps) {
         <section className="bg-white py-14 px-6">
           <div className="max-w-5xl mx-auto">
             <div className="space-y-5">
-              {isLondon ? <LondonHousingGuide /> : isManchester ? <ManchesterHousingGuide /> : (
+              {isLondon ? <LondonHousingGuide /> : isManchester ? <ManchesterHousingGuide /> : researchedCityGuides[city.slug] ? <ResearchedHousingGuide slug={city.slug} city={city.name} /> : (
                 <>
                   <section className="rounded-2xl border border-[#E8E6E1] bg-white p-6 sm:p-8 lg:p-10">
                     <h2 className="font-heading text-2xl font-bold text-[#1A1A1A]">Finding a student home in {city.name}</h2>

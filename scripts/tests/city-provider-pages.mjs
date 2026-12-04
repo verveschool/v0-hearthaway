@@ -19,6 +19,12 @@ assert.ok(berlin.html.includes('fixture-neonwood'))
 assert.ok(berlin.html.includes('https://www.hearthaway.com/cities/berlin'))
 assert.ok(!berlin.html.includes('fixture-wrong-country'), 'Berlin excludes a same-name listing in a different country')
 assert.equal((await page('/cities/london-ontario')).response.status, 404)
+for (const slug of ['birmingham', 'leeds', 'liverpool', 'sydney', 'melbourne', 'brisbane']) {
+  const result = await page(`/cities/${slug}`)
+  assert.equal(result.response.status, 200, slug)
+  assert.ok(result.html.includes('Where to live near your'), `${slug} researched guide`)
+  assert.match(result.html, /target="_blank" rel="noopener noreferrer"/, `${slug} external source opens in a new tab`)
+}
 const sitemap = await page('/sitemap.xml')
 for (const slug of ['iglu', 'leevin-stay', 'neon-wood', 'scraye', 'study-inn']) assert.ok(sitemap.html.includes(`/providers/${slug}`))
 console.log('City and provider page checks passed')
