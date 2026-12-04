@@ -10,7 +10,7 @@ import {
   SalesNoteForm,
   ServiceRequestStatusForm,
 } from '@/components/account/team-forms'
-import { accommodationRoomListings } from '@/app/accommodation/listing-data'
+import { catalogueRecommendationRooms } from '@/app/accommodation/catalogue-server'
 import { createClient } from '@/lib/supabase/server'
 
 export const metadata: Metadata = {
@@ -116,8 +116,7 @@ export default async function TeamPage() {
       notesByStudent.set(note.student_id, notes)
     }
   }
-  const recommendationRooms = accommodationRoomListings
-    .map((room) => ({ slug: room.slug, name: room.room.name, city: room.property.city }))
+  const recommendationRooms = (await catalogueRecommendationRooms())
     .sort((first, second) => first.city.localeCompare(second.city) || first.name.localeCompare(second.name))
 
   return (

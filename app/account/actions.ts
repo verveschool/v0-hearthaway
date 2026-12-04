@@ -1,7 +1,7 @@
 'use server'
 
 import { createClient } from '@/lib/supabase/server'
-import { getAccommodationRoomBySlug } from '@/app/accommodation/listing-data'
+import { catalogueRoom } from '@/app/accommodation/catalogue-server'
 
 type ActionState = {
   status: 'success' | 'error'
@@ -49,7 +49,7 @@ export async function saveRoomAction(_previous: ActionState, formData: FormData)
   const { supabase, user } = await getAuthenticatedClient()
   const roomSlug = textValue(formData, 'room_slug', 240)
   if (!user) return { status: 'error', message: 'Sign in to save a room.' }
-  if (!getAccommodationRoomBySlug(roomSlug)) return { status: 'error', message: 'This room is no longer available.' }
+  if (!(await catalogueRoom(roomSlug))) return { status: 'error', message: 'This room is no longer available.' }
 
   const { error } = await supabase.from('saved_rooms').insert({ student_id: user.id, room_slug: roomSlug })
   if (error?.code === '23505') return { status: 'success', message: 'This room is already in your saved rooms.' }
@@ -87,7 +87,7 @@ export async function addRoomToShortlistAction(_previous: ActionState, formData:
   const roomSlug = textValue(formData, 'room_slug', 240)
   const shortlistId = textValue(formData, 'shortlist_id', 80)
   if (!user) return { status: 'error', message: 'Sign in to update your shortlist.' }
-  if (!getAccommodationRoomBySlug(roomSlug) || !shortlistId) return { status: 'error', message: 'Choose a valid room and shortlist.' }
+  if (!(await catalogueRoom(roomSlug)) || !shortlistId) return { status: 'error', message: 'Choose a valid room and shortlist.' }
 
   const { error } = await supabase.from('shortlist_items').insert({ shortlist_id: shortlistId, room_slug: roomSlug })
   if (error?.code === '23505') return { status: 'success', message: 'This room is already in that shortlist.' }
@@ -124,7 +124,7 @@ export async function requestRoomBookingAction(_previous: ActionState, formData:
   const roomSlug = textValue(formData, 'room_slug', 240)
   const message = textValue(formData, 'message', 1200)
   if (!user) return { status: 'error', message: 'Sign in to request a booking.' }
-  if (!getAccommodationRoomBySlug(roomSlug)) return { status: 'error', message: 'This room is no longer available.' }
+  if (!(await catalogueRoom(roomSlug))) return { status: 'error', message: 'This room is no longer available.' }
 
   const { error } = await supabase.from('booking_requests').insert({ student_id: user.id, room_slug: roomSlug, message })
   return error

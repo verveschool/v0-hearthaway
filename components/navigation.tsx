@@ -45,6 +45,7 @@ const navLinks: NavLink[] = [
       { label: 'All Rooms', href: '/accommodation/rooms', dividerAfter: true },
       { label: 'Vita Student', href: '/accommodation?provider=vita-student' },
       { label: 'STACEY', href: '/providers/stacey' },
+      { label: 'Leevin Stay', href: '/accommodation?provider=leevin-stay' },
       { label: 'Iglu', href: '/accommodation?provider=iglu' },
       { label: 'Neon Wood', href: '/accommodation?provider=neon-wood' },  { label: 'Study Inn', href: '/accommodation?provider=study-inn' },
       ...scrayePreviewLinks,

@@ -36,7 +36,7 @@ function catalogueParameters(params: CatalogueSearchParams) {
   const legacyProvider = provider === 'neonhomes' || provider === 'neon-homes' || provider === 'neonwood' || provider === 'tannhaus'
   const databaseProvider = provider === 'neon-wood'
     ? 'neonwood'
-    : ['stacey', 'vita-student', 'iglu', 'study-inn', 'scraye'].find((value) => value === provider)
+    : ['stacey', 'vita-student', 'iglu', 'study-inn', 'scraye', 'leevin-stay'].find((value) => value === provider)
   return { provider, city, query, page, sort, databaseProvider, legacyProvider }
 }
 
