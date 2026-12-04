@@ -18,10 +18,7 @@ import {
 } from '@/components/account/forms'
 import { createClient } from '@/lib/supabase/server'
 import { StudentJourneyForms } from '@/components/account/student-journey-forms'
-import {
-  accommodationRoomListings,
-  getAccommodationRoomBySlug,
-} from '@/app/accommodation/listing-data'
+import { catalogueRoom } from '@/app/accommodation/catalogue-server'
 
 export const metadata: Metadata = {
   title: 'My HearthAway Account',
@@ -235,10 +232,19 @@ export default async function AccountPage({
     ),
   }
 
+  const referencedSlugs = [...new Set([
+    ...(savedResult.data ?? []).map(item => item.room_slug),
+    ...(shortlistItemsResult.data ?? []).map(item => item.room_slug),
+    ...(recommendationResult.data ?? []).map(item => item.room_slug),
+    ...(bookingResult.data ?? []).map(item => item.room_slug),
+  ].filter((slug): slug is string => Boolean(slug)))]
+  const resolvedRooms = await Promise.all(referencedSlugs.map(slug => catalogueRoom(slug)))
+  const roomBySlug = new Map(resolvedRooms.filter(room => room !== null).map(room => [room.slug, room]))
+
   const savedRooms = (savedResult.data ?? [])
     .map((saved) => ({
       ...saved,
-      room: getAccommodationRoomBySlug(saved.room_slug),
+      room: roomBySlug.get(saved.room_slug) ?? null,
     }))
     .filter((item) => item.room)
 
@@ -253,7 +259,7 @@ export default async function AccountPage({
   const recommendations = (recommendationResult.data ?? [])
     .map((item) => ({
       ...item,
-      room: getAccommodationRoomBySlug(item.room_slug),
+      room: roomBySlug.get(item.room_slug) ?? null,
     }))
     .filter((item) => item.room)
 
@@ -273,10 +279,6 @@ export default async function AccountPage({
   )
 
   const advisor = advisorResult.data?.[0] ?? null
-
-  const roomBySlug = new Map(
-    accommodationRoomListings.map((room) => [room.slug, room])
-  )
 
   const serviceNames = new Map(
     serviceCatalog.map((service) => [service.slug, service.name])

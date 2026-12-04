@@ -235,3 +235,38 @@ export async function catalogueCities(provider?: string) {
   }
   return [...result].sort()
 }
+
+export async function cataloguePublishedSlugs() {
+  const client = catalogueClient()
+  const propertySlugs: string[] = []
+  const roomSlugs: string[] = []
+  for (let offset = 0; ; offset += 500) {
+    const { data, error } = await client.from(properties).select('slug')
+      .is('payload->>redirectPropertySlug', null).order('id').range(offset, offset + 499)
+    if (error) throw error
+    propertySlugs.push(...(data ?? []).map(row => row.slug))
+    if (!data || data.length < 500) break
+  }
+  for (let offset = 0; ; offset += 500) {
+    const { data, error } = await client.from(rooms).select('slug')
+      .order('id').range(offset, offset + 499)
+    if (error) throw error
+    roomSlugs.push(...(data ?? []).map(row => row.slug))
+    if (!data || data.length < 500) break
+  }
+  return { propertySlugs, roomSlugs }
+}
+
+export async function catalogueRecommendationRooms() {
+  const client = catalogueClient()
+  const result: Array<{ slug: string; name: string; city: string }> = []
+  for (let offset = 0; ; offset += 500) {
+    const { data, error } = await client.from(rooms)
+      .select('slug,payload,ha_catalogue_properties!inner(city)')
+      .order('id').range(offset, offset + 499)
+      .returns<Array<{ slug: string; payload: Pick<AccommodationRoomRecord, 'name'>; ha_catalogue_properties: { city: string } }>>()
+    if (error) throw error
+    result.push(...(data ?? []).map(row => ({ slug: row.slug, name: row.payload.name, city: row.ha_catalogue_properties.city })))
+    if (!data || data.length < 500) return result
+  }
+}

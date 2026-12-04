@@ -21,9 +21,9 @@ const getRoomPage = cache((provider: string | undefined, city: string, query: st
 
 async function resolveCatalogue(params: CatalogueSearchParams) {
   const parsed = catalogueParameters(params)
-  const cities = await getCities(parsed.scraye ? 'scraye' : undefined)
+  const cities = await getCities(parsed.provider)
   const city = cities.find((item) => item.toLowerCase() === parsed.city.toLowerCase()) ?? parsed.city
-  const result = await getRoomPage(parsed.scraye ? 'scraye' : undefined, city, parsed.query.toLocaleLowerCase(), parsed.page, parsed.sort)
+  const result = await getRoomPage(parsed.provider, city, parsed.query.toLocaleLowerCase(), parsed.page, parsed.sort)
   return { ...parsed, city, cities, result }
 }
 
@@ -32,25 +32,27 @@ type RoomsPageProps = {
 }
 
 function catalogueParameters(params: CatalogueSearchParams) {
-  const scraye = catalogueSearchParam(params.provider) === 'scraye'
+  const requestedProvider = catalogueSearchParam(params.provider)
+  const provider = ['scraye', 'leevin-stay', 'stacey', 'vita-student', 'iglu', 'neonwood', 'study-inn'].find(value => value === requestedProvider)
+  const scraye = provider === 'scraye'
   const city = catalogueSearchParam(params.city)?.trim().slice(0, 120) ?? ''
   const query = catalogueSearchParam(params.query)?.trim().slice(0, 100) ?? ''
   const page = catalogueSearchParam(params.page)
   const sort = catalogueSearchParam(params.sort)
-  return { scraye, city, query, page, sort }
+  return { scraye, provider, city, query, page, sort }
 }
 
 export async function generateMetadata({ searchParams }: RoomsPageProps): Promise<Metadata> {
-  const { result, scraye, city, query, sort } = await resolveCatalogue(await searchParams)
+  const { result, provider, city, query, sort } = await resolveCatalogue(await searchParams)
   return {
     title: 'Student Room Types | HearthAway',
     description: 'Browse student room types and see which property each room belongs to.',
-    alternates: catalogueIndexAlternates('/accommodation/rooms', result.current, { provider: scraye ? 'scraye' : undefined, city, query: query.toLocaleLowerCase(), sort }),
+    alternates: catalogueIndexAlternates('/accommodation/rooms', result.current, { provider, city, query: query.toLocaleLowerCase(), sort }),
   }
 }
 
 export default async function RoomsPage({ searchParams }: RoomsPageProps) {
-  const { scraye, city: selectedCity, query, page, sort, cities: accommodationCities, result } = await resolveCatalogue(await searchParams)
+  const { scraye, provider, city: selectedCity, query, page, sort, cities: accommodationCities, result } = await resolveCatalogue(await searchParams)
   const rooms = result.listings
 
   const pageCount = Math.max(1, Math.ceil((result?.total ?? rooms.length) / cataloguePageSize))
@@ -58,7 +60,7 @@ export default async function RoomsPage({ searchParams }: RoomsPageProps) {
   const currentPage = result?.current ?? (Number.isSafeInteger(requestedPage) ? Math.min(pageCount, Math.max(1, requestedPage)) : 1)
   const pageUrl = (target: number) => {
     const params = new URLSearchParams()
-    if (scraye) params.set('provider', 'scraye')
+    if (provider) params.set('provider', provider)
     if (selectedCity) params.set('city', selectedCity)
     if (query) params.set('query', query)
     if (sort) params.set('sort', sort)
@@ -76,7 +78,7 @@ export default async function RoomsPage({ searchParams }: RoomsPageProps) {
           title={scraye ? 'Scraye rooms' : 'Find your kind of room'}
           action={{
             label: 'Browse properties',
-            href: scraye ? '/accommodation/scraye-preview' : selectedCity ? `/accommodation?city=${encodeURIComponent(selectedCity)}` : '/accommodation',
+            href: scraye ? '/accommodation/scraye-preview' : `/accommodation${new URLSearchParams({ ...(provider ? { provider } : {}), ...(selectedCity ? { city: selectedCity } : {}) }).toString() ? `?${new URLSearchParams({ ...(provider ? { provider } : {}), ...(selectedCity ? { city: selectedCity } : {}) })}` : ''}`,
           }}
         />
 
@@ -89,7 +91,7 @@ export default async function RoomsPage({ searchParams }: RoomsPageProps) {
             method="get"
             className="grid gap-3 rounded-2xl border border-[#E8E6E1] bg-white p-4 sm:grid-cols-[minmax(0,1fr)_220px_auto] sm:items-end sm:p-5"
           >
-            {scraye && <input type="hidden" name="provider" value="scraye" />}
+            {provider && <input type="hidden" name="provider" value={provider} />}
             <label className="flex flex-col gap-2 text-sm font-semibold text-[#333333]">
               <span>Search rooms</span>
               <input

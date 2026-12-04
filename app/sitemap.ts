@@ -2,12 +2,15 @@ import type { MetadataRoute } from 'next'
 import { countries } from '@/lib/country-data'
 import { cities, universities } from '@/lib/place-data'
 import { getMovingAbroadHref, movingAbroadArticles } from '@/lib/moving-abroad-data'
-import { accommodationListings, accommodationRoomListings } from '@/app/accommodation/listing-data'
+import { cataloguePublishedSlugs } from '@/app/accommodation/catalogue-server'
 
 import { siteOrigin } from '@/lib/site-origin'
 import { propertyPath, roomPath } from '@/app/accommodation/canonical'
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const dynamic = 'force-dynamic'
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const { propertySlugs, roomSlugs } = await cataloguePublishedSlugs()
   const staticRoutes = [
     '',
     '/universities',
@@ -32,8 +35,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const cityRoutes = cities.map((city) => `/cities/${city.slug}`)
   const universityRoutes = universities.map((university) => `/universities/${university.slug}`)
   const accommodationRoutes = [
-    ...accommodationListings.map((property) => propertyPath(property.slug)),
-    ...accommodationRoomListings.map((room) => roomPath(room.slug)),
+    ...propertySlugs.map((slug) => propertyPath(slug)),
+    ...roomSlugs.map((slug) => roomPath(slug)),
   ]
 
   const allRoutes = Array.from(new Set([
