@@ -25,6 +25,7 @@ for (const slug of ['birmingham', 'leeds', 'liverpool', 'sydney', 'melbourne', '
   assert.equal(result.response.status, 200, slug)
   assert.ok(result.html.includes('Where to live near your'), `${slug} researched guide`)
   assert.match(result.html, /target="_blank" rel="noopener noreferrer"/, `${slug} external source opens in a new tab`)
+  assert.doesNotMatch(result.html, /href="https:\/\/(?:accommodation\.leeds\.ac\.uk|www\.birmingham\.ac\.uk\/study\/accommodation|www\.sydney\.edu\.au\/study\/accommodation|study\.unimelb\.edu\.au\/accommodation|www\.ljmu\.ac\.uk\/discover\/your-student-experience\/accommodation|www\.liverpool\.ac\.uk\/student-life\/life-on-campus\/accommodation)/i, `${slug} must not link to accommodation booking pages`)
 }
 const directory = await page('/cities')
 assert.doesNotMatch(directory.html, /href="\/cities\/(?:delhi|new-delhi|noida|gurgaon|chandigarh)(?:["/?#])/i, 'North Indian cities remain excluded')
