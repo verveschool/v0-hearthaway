@@ -40,7 +40,10 @@ type RoomPriceFields = {
 
 // Cards show the amount and billing period, not source verification metadata.
 export function getCardPriceLabel(label?: string | null): string {
-  return (label ?? '').replace(/\s*·\s*2027\/28\s*\(checked 1 Dec 2026\)/gi, '').trim()
+  return (label ?? '').replace(/^Est\.\s*/i, '').replace(
+    /((?:US|AU|A|CA)?[$£€])([\d,]+(?:\.\d+)?)\/night\b/g,
+    (_, symbol: string, amount: string) => formatCurrencyAmount(Number(amount.replace(/,/g, '')) * 7, symbol) + '/week',
+  ).replace(/\s*·\s*2027\/28\s*\(checked 1 Dec 2026\)/gi, '').trim()
 }
 
 export function getRoomPriceDisplay(room: RoomPriceFields, includeFrom = false): string {

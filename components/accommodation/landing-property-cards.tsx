@@ -24,7 +24,7 @@ export default function LandingPropertyCards({ listings, heading: Heading = 'h3'
               <Heading className="font-heading text-lg font-bold text-[#1A1A1A]">
                 <Link href={propertyPath(property.slug)} className="text-[#00319D] underline underline-offset-4">{property.name}</Link>
               </Heading>
-              {property.address ? <p className="mt-1 text-sm text-[#4C4A45]">{property.address}</p> : null}
+              <p className="mt-1 text-sm text-[#4C4A45]">{property.address || [property.city, property.country].filter(Boolean).join(', ')}</p>
               {price ? <p className="mt-2 text-sm font-semibold text-[#1A1A1A]">From {price}</p> : null}
               {rooms.length > 0 ? (
                 <ul className="mt-3 flex flex-wrap gap-2" aria-label={`Rooms at ${property.name}`}>
