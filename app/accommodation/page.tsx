@@ -77,6 +77,10 @@ export default async function AccommodationPage({ searchParams }: AccommodationP
     const suffix = pagination.toString()
     return suffix ? `/accommodation?${suffix}` : '/accommodation'
   }
+  const roomParams = new URLSearchParams()
+  if (provider) roomParams.set('provider', provider)
+  if (initialCity !== 'all') roomParams.set('city', initialCity)
+  const roomQuery = roomParams.toString()
   const publicListings = databasePage.listings
 
   return (
@@ -87,7 +91,7 @@ export default async function AccommodationPage({ searchParams }: AccommodationP
           title="Find your student home"
           action={{
             label: 'Browse room types',
-            href: initialCity === 'all' ? '/accommodation/rooms' : `/accommodation/rooms?city=${encodeURIComponent(initialCity)}`,
+            href: `/accommodation/rooms${roomQuery ? `?${roomQuery}` : ''}`,
           }}
         />
 
