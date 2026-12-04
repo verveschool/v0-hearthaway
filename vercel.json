@@ -2,7 +2,8 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "git": {
     "deploymentEnabled": {
-      "integration/sturents-v2": false
+      "integration/sturents-v2": false,
+      "codex/hearthaway-canonical-landing-pages": false
     }
   }
 }

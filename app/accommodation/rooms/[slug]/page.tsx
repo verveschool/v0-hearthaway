@@ -1,6 +1,7 @@
 import { cardCover } from '../../card-cover'
 import RoomTerms from '@/components/accommodation/room-terms'
 import { catalogueRoom } from '../../catalogue-server'
+import { roomPath } from '../../canonical'
 import CatalogueImage from '@/components/accommodation/catalogue-image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
@@ -28,6 +29,7 @@ export async function generateMetadata({ params }: RoomPageProps): Promise<Metad
   const title = `${entry.room.name} at ${entry.property.name} | HearthAway`
   return {
     title,
+    alternates: { canonical: roomPath(entry.slug) },
     description: `Explore the ${entry.room.name} room type at ${entry.property.name} in ${entry.property.city}. Review source-provided details and ask HearthAway for current terms.`,
     ...(entry.room.image ? { openGraph: { images: [{ url: entry.room.image, alt: `${entry.room.name} room at ${entry.property.name}` }] } } : {}),
   }

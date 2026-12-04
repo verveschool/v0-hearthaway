@@ -49,7 +49,7 @@ for (const root of ['/moving-abroad', '/all-resources']) {
     if (tested.has(page)) continue
     tested.add(page)
     const markup = await html(page)
-    assert.match(markup, /<link rel="canonical" href="https:\/\/hearthaway\.com\/moving-abroad"/)
+    assert.match(markup, /<link rel="canonical" href="https:\/\/www\.hearthaway\.com\/moving-abroad"/)
     const results = markup.match(/<section aria-labelledby="resource-results"[\s\S]+?<\/section>/)?.[0]
     assert(results, 'Library results missing on ' + page)
     for (const link of hrefs(results)) {
@@ -115,7 +115,7 @@ for (let index = 0; index < guidePaths.length; index += 5) {
         assert(table.includes(format), 'Housing comparison is missing ' + format)
       }
     }
-    assert(markup.includes('rel="canonical" href="https://hearthaway.com' + path + '"'), path + ' has wrong canonical')
+    assert(markup.includes('rel="canonical" href="https://www.hearthaway.com' + path + '"'), path + ' has wrong canonical')
     assert.match(markup, /<meta name="description" content="[^"]+"/)
     assert.match(markup, /<time dateTime="\d{4}-\d{2}-\d{2}">/i)
     assert(!retiredText.test(article) && !retiredPath.test(markup), path + ' mentions a retired destination')

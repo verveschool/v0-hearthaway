@@ -3,6 +3,8 @@ import { catalogueCities, cataloguePageSize, catalogueRoomPage, catalogueSearchP
 
 import CardGallery from '@/components/accommodation/card-gallery'
 import type { Metadata } from 'next'
+import { cache } from 'react'
+import { catalogueIndexAlternates } from '../canonical'
 import Link from 'next/link'
 import Navigation from '@/components/navigation'
 import PageBanner from '@/components/page-banner'
@@ -12,30 +14,43 @@ import {
 } from '@/app/accommodation/listing-data'
 import { getCardPriceLabel, getRoomPriceDisplay } from '@/app/accommodation/presentation'
 
-export const metadata: Metadata = {
-  title: 'Student Room Types | HearthAway',
-  description:
-    'Browse student room types and see which property each room belongs to.',
+const getCities = cache(catalogueCities)
+const getRoomPage = cache((provider: string | undefined, city: string, query: string, page: string | undefined, sort: string | undefined) =>
+  catalogueRoomPage({ provider, city, query, page, sort }),
+)
+
+async function resolveCatalogue(params: CatalogueSearchParams) {
+  const parsed = catalogueParameters(params)
+  const cities = await getCities(parsed.scraye ? 'scraye' : undefined)
+  const city = cities.find((item) => item.toLowerCase() === parsed.city.toLowerCase()) ?? parsed.city
+  const result = await getRoomPage(parsed.scraye ? 'scraye' : undefined, city, parsed.query.toLocaleLowerCase(), parsed.page, parsed.sort)
+  return { ...parsed, city, cities, result }
 }
 
 type RoomsPageProps = {
   searchParams: Promise<CatalogueSearchParams>
 }
 
-export default async function RoomsPage({ searchParams }: RoomsPageProps) {
-  const params = await searchParams
+function catalogueParameters(params: CatalogueSearchParams) {
   const scraye = catalogueSearchParam(params.provider) === 'scraye'
-  const city = catalogueSearchParam(params.city) ?? ''
+  const city = catalogueSearchParam(params.city)?.trim().slice(0, 120) ?? ''
   const query = catalogueSearchParam(params.query)?.trim().slice(0, 100) ?? ''
-  const page = catalogueSearchParam(params.page) ?? '1'
+  const page = catalogueSearchParam(params.page)
   const sort = catalogueSearchParam(params.sort)
-  const accommodationCities = await catalogueCities(scraye ? 'scraye' : undefined)
+  return { scraye, city, query, page, sort }
+}
 
-  const normalizedQuery = query.toLocaleLowerCase()
-  const requestedCity = city.trim().slice(0, 120)
-  const selectedCity = accommodationCities.find((item) => item.toLowerCase() === requestedCity.toLowerCase()) ?? requestedCity
+export async function generateMetadata({ searchParams }: RoomsPageProps): Promise<Metadata> {
+  const { result, scraye, city, query, sort } = await resolveCatalogue(await searchParams)
+  return {
+    title: 'Student Room Types | HearthAway',
+    description: 'Browse student room types and see which property each room belongs to.',
+    alternates: catalogueIndexAlternates('/accommodation/rooms', result.current, { provider: scraye ? 'scraye' : undefined, city, query: query.toLocaleLowerCase(), sort }),
+  }
+}
 
-  const result = await catalogueRoomPage({ provider: scraye ? 'scraye' : undefined, city: selectedCity, query: normalizedQuery, page, sort })
+export default async function RoomsPage({ searchParams }: RoomsPageProps) {
+  const { scraye, city: selectedCity, query, page, sort, cities: accommodationCities, result } = await resolveCatalogue(await searchParams)
   const rooms = result.listings
 
   const pageCount = Math.max(1, Math.ceil((result?.total ?? rooms.length) / cataloguePageSize))

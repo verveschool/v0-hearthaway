@@ -1,4 +1,5 @@
 import { catalogueProperty } from '../../catalogue-server'
+import { propertyPath } from '../../canonical'
 
 import { cardCover } from '../../card-cover'
 import CardGallery from '@/components/accommodation/card-gallery'
@@ -82,6 +83,7 @@ export async function generateMetadata({
   return {
     title,
     description,
+    alternates: { canonical: propertyPath(property.slug) },
     openGraph: {
       title,
       description,
@@ -129,7 +131,7 @@ export default async function PropertyDetailPage({
   const property = await getProperty(slug)
 
   if (!property) notFound()
-  if (property.slug !== slug) permanentRedirect(`/accommodation/property/${property.slug}`)
+  if (property.slug !== slug) permanentRedirect(propertyPath(property.slug))
 
   const gallery = getPropertyImages(property)
   const primaryImage = gallery[0] ?? null
