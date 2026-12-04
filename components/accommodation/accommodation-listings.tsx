@@ -1,6 +1,6 @@
 'use client'
 
-import { getCardPriceLabel, photoNotice } from '@/app/accommodation/presentation'
+import { getCardPriceLabel, photoNotice, PRICE_AVAILABILITY_NOTICE } from '@/app/accommodation/presentation'
 import { cardCover } from '@/app/accommodation/card-cover'
 import CardGallery from './card-gallery'
 import Link from 'next/link'
@@ -213,6 +213,8 @@ export default function AccommodationListings({
       <p className="mt-6 text-sm text-[#6B6860]" aria-live="polite">
         {serverPage?.total ?? visibleListings.length} {(serverPage?.total ?? visibleListings.length) === 1 ? 'property' : 'properties'}
       </p>
+
+      <p className="mt-2 text-xs text-[#6B6860]">{PRICE_AVAILABILITY_NOTICE}</p>
 
       {visibleListings.length > 0 ? (
         <div>
