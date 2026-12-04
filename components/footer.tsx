@@ -212,6 +212,8 @@ export default function Footer() {
               <div className="flex shrink-0 items-center gap-1">
                 <a
                   href="https://www.linkedin.com/company/hearthaway"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   aria-label="LinkedIn"
                   className="inline-flex size-11 items-center justify-center rounded-lg text-[#01329C]/60 transition-colors hover:text-[#01329C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#01329C]"
                 >
@@ -234,6 +236,8 @@ export default function Footer() {
 
                 <a
                   href="https://www.instagram.com/hearthaway_official"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   aria-label="Instagram"
                   className="inline-flex size-11 items-center justify-center rounded-lg text-[#01329C]/60 transition-colors hover:text-[#01329C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#01329C]"
                 >
