@@ -10,7 +10,7 @@ for (const [slug, provider] of [['iglu', 'iglu'], ['leevin-stay', 'leevin-stay']
   assert.equal(response.status, 200, slug)
   assert.match(html, new RegExp(`fixture-${provider}`), `${slug} shows its own property`)
   assert.ok(html.includes(`https://www.hearthaway.com/providers/${slug}`), `${slug} canonical`)
-  assert.ok(!html.includes('fixture-iglu') || provider === 'iglu', `${slug} excludes Iglu`) 
+  assert.ok(!html.includes('fixture-iglu') || provider === 'iglu', `${slug} excludes Iglu`)
 }
 assert.equal((await page('/providers/unknown-provider')).response.status, 404)
 const berlin = await page('/cities/berlin')
