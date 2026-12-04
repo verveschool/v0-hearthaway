@@ -65,3 +65,42 @@ test('STACEY exposes the public provider catalogue and supplies canonical discov
   assert(linkedPaths(stacey, '/accommodation/rooms/').length > 0)
   for (const path of ['/cities/london', '/providers/stacey']) assert(sitemap.includes(`<loc>${site}${path}</loc>`))
 })
+
+test('Manchester provides a self-canonical guide and links to live property and room pages', async () => {
+  const manchester = await page('/cities/manchester')
+  assertCanonical(manchester, '/cities/manchester')
+  assert.match(manchester, /Where to live near your Manchester campus/)
+  assert(linkedPaths(manchester, '/accommodation/property/').length > 0)
+  assert(linkedPaths(manchester, '/accommodation/rooms/').length > 0)
+})
+
+test('Vita Student page exposes the provider catalogue and appears in the sitemap', async () => {
+  const [vita, catalogue, sitemap] = await Promise.all([
+    page('/providers/vita-student'),
+    page('/accommodation?provider=vita-student'),
+    page('/sitemap.xml'),
+  ])
+  assertCanonical(vita, '/providers/vita-student')
+  const expected = new Set(linkedPaths(catalogue, '/accommodation/property/'))
+  const visited = new Set()
+  let next = catalogue.match(/href="([^"]+)"[^>]*>Next<\/a>/)?.[1]
+  while (next) {
+    const path = next.replaceAll('&amp;', '&')
+    assert(!visited.has(path), `Catalogue pagination repeats ${path}`)
+    visited.add(path)
+    const nextPage = await page(path)
+    for (const property of linkedPaths(nextPage, '/accommodation/property/')) expected.add(property)
+    next = nextPage.match(/href="([^"]+)"[^>]*>Next<\/a>/)?.[1]
+  }
+  assert(expected.size > 0)
+  assert.deepEqual(new Set(linkedPaths(vita, '/accommodation/property/')), expected)
+  assert(sitemap.includes(`<loc>${site}/providers/vita-student</loc>`))
+})
+
+test('city directory has one card for each Madrid and Barcelona and omits Indian cities', async () => {
+  const directory = await page('/cities')
+  for (const path of ['/cities/madrid', '/cities/barcelona']) {
+    assert.equal([...directory.matchAll(new RegExp(`href="${path}"`, 'g'))].length, 1, path)
+  }
+  assert.doesNotMatch(directory, /href="\/cities\/(?:delhi|new-delhi|noida|chandigarh)"/i)
+})

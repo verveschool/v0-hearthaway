@@ -14,6 +14,7 @@ import DestinationGuideLink from '@/components/destination-guide-link'
 import Footer from '@/components/footer'
 import LandingPropertyCards from '@/components/accommodation/landing-property-cards'
 import LondonHousingGuide from '@/components/cities/london-housing-guide'
+import ManchesterHousingGuide from '@/components/cities/manchester-housing-guide'
 
 export const dynamic = 'force-dynamic'
 
@@ -62,6 +63,14 @@ export async function generateMetadata({ params }: CityPageProps): Promise<Metad
     }
   }
 
+  if (city.slug === 'manchester') {
+    return {
+      title: 'Student Accommodation in Manchester | HearthAway',
+      description: 'Compare Manchester student neighbourhoods, campus journeys and housing costs, and browse properties and rooms.',
+      alternates: { canonical: '/cities/manchester' },
+    }
+  }
+
   return {
     title: `${city.name} Student Housing | HearthAway`,
     description: `Explore student housing in ${city.name}, ${city.country}. See rent ranges, student areas, and universities near campus.`,
@@ -77,12 +86,14 @@ export default async function CityPage({ params }: CityPageProps) {
   }
 
   const isLondon = city.slug === 'london'
+  const isManchester = city.slug === 'manchester'
+  const hasCityGuide = isLondon || isManchester
   const cityUniversities = getUniversitiesByCity(city.name)
-    .filter((university) => !isLondon || university.citySlug === city.slug)
+    .filter((university) => !hasCityGuide || university.citySlug === city.slug)
   const listings = catalogueDatabaseEnabled()
     ? (await cataloguePropertyPage({ city: city.name })).listings
     : accommodationListings.filter(property => property.city.toLowerCase() === city.name.toLowerCase()).slice(0, 12)
-  const cityProperties = isLondon ? [] : listings.map((property) => ({
+  const cityProperties = hasCityGuide ? [] : listings.map((property) => ({
     ...property,
     primaryListingSlug: property.slug,
     image: cardCover(property.slug, property.cardCoverUrl) ?? '',
@@ -90,8 +101,8 @@ export default async function CityPage({ params }: CityPageProps) {
   }))
   const countryName = city.country
   const listingCity = listings[0]?.city
-  const bannerAction = isLondon && listings.length > 0
-    ? { label: 'See London properties', href: '#city-properties' }
+  const bannerAction = hasCityGuide && listings.length > 0
+    ? { label: `See ${city.name} properties`, href: '#city-properties' }
     : listingCity
       ? { label: 'Browse local properties', href: `/accommodation?city=${encodeURIComponent(listingCity)}` }
       : cityUniversities.length > 0
@@ -102,14 +113,14 @@ export default async function CityPage({ params }: CityPageProps) {
     <>
       <Navigation />
       <main>
-        <PageBanner title={isLondon ? 'Student accommodation in London' : `Student life in ${city.name}`} action={bannerAction} />
+        <PageBanner title={hasCityGuide ? `Student accommodation in ${city.name}` : `Student life in ${city.name}`} action={bannerAction} />
 
         <DestinationGuideLink country={findActiveCountryForPlace(city.countryCode)} />
 
         <section className="bg-white py-14 px-6">
           <div className="max-w-5xl mx-auto">
             <div className="space-y-5">
-              {isLondon ? <LondonHousingGuide /> : (
+              {isLondon ? <LondonHousingGuide /> : isManchester ? <ManchesterHousingGuide /> : (
                 <>
                   <section className="rounded-2xl border border-[#E8E6E1] bg-white p-8 lg:p-10">
                     <h2 className="font-heading font-bold text-2xl text-[#1A1A1A] mb-4">
@@ -221,11 +232,11 @@ export default async function CityPage({ params }: CityPageProps) {
                   </div>
                   {listings.length > 0 ? <Link href={`/accommodation?city=${encodeURIComponent(city.name)}`} className="shrink-0 text-sm font-bold text-[#00319D] hover:underline">View all in {city.name}</Link> : null}
                 </div>
-                {isLondon && listings.length > 0 ? (
+                {hasCityGuide && listings.length > 0 ? (
                   <div className="mt-6">
                     <LandingPropertyCards listings={listings} />
                     <p className="mt-3 text-sm text-[#4C4A45]">{PRICE_AVAILABILITY_NOTICE}</p>
-                    <Link href="/accommodation/rooms?city=London" className="mt-5 inline-block text-sm font-bold text-[#00319D] underline underline-offset-4">Browse London room types</Link>
+                    <Link href={`/accommodation/rooms?city=${encodeURIComponent(city.name)}`} className="mt-5 inline-block text-sm font-bold text-[#00319D] underline underline-offset-4">Browse {city.name} room types</Link>
                   </div>
                 ) : cityProperties.length > 0 ? <div className="mt-6 grid gap-4 sm:grid-cols-2">{cityProperties.map((property) => <Link key={property.slug} href={`/accommodation/property/${property.primaryListingSlug}`} className="group overflow-hidden rounded-2xl border border-[#E8E6E1] bg-[#F7F6F3] hover:border-[#FCC20A] transition-colors"><div className="h-32 overflow-hidden bg-[#00319D]">{property.image ? <CatalogueImage card src={property.image} alt={property.name} className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" loading="lazy" decoding="async" /> : <div aria-hidden="true" className="h-full w-full bg-[#E8E6E1]" />}</div><div className="p-4"><h3 className="font-heading font-bold text-[#1A1A1A]">{property.name}</h3><p className="mt-1 text-xs text-[#6B6860]">{property.roomTypes.slice(0, 2).join(' · ')}</p><p className="mt-3 text-sm font-bold text-[#00319D]">{property.propertyPriceLabel ? `From ${property.propertyPriceLabel.split(" · 2027/28")[0]}` : 'Ask for a quote'}</p></div></Link>)}</div> : <div className="mt-5">
                   <p className="text-[#6B6860]">We don’t have public property listings for {city.name} yet.</p>

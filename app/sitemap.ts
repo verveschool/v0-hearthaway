@@ -23,6 +23,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/accommodation/rooms',
     '/partners',
     '/providers/stacey',
+    '/providers/vita-student',
     '/careers',
     '/contact',
     '/privacy',
