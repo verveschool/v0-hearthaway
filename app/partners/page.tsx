@@ -56,6 +56,8 @@ export default function PartnershipsPage() {
             </p>
             <a
               href="https://wa.me/919999965742"
+                  target="_blank"
+                  rel="noopener noreferrer"
               className="inline-flex rounded-xl bg-white px-8 py-4 font-bold text-[#00319D] transition hover:bg-[#F2F2F2]"
             >
               Let’s Talk

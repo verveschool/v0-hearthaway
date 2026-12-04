@@ -16,7 +16,7 @@ export default function LondonHousingGuide() {
               <h3 className="font-heading text-lg font-bold text-[#1A1A1A]">{area}</h3>
               <p className="mt-1 text-sm font-semibold text-[#00319D]">{campus}</p>
               <p className="mt-3 text-sm leading-relaxed text-[#4C4A45]">{detail}</p>
-              <a href={source} className={`mt-3 inline-block text-sm ${sourceLink}`}>{sourceLabel}</a>
+              <a href={source} target="_blank" rel="noopener noreferrer" className={`mt-3 inline-block text-sm ${sourceLink}`}>{sourceLabel}</a>
             </li>
           ))}
         </ul>
@@ -31,8 +31,8 @@ export default function LondonHousingGuide() {
           Use TfL’s journey planner from the property address to your campus at your usual class times. Compare pay as you go with a pass if you commute often, and check eligibility for an 18+ Student Oyster photocard.
         </p>
         <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-          <a href="https://tfl.gov.uk/plan-a-journey/" className={sourceLink}>Plan your commute with TfL</a>
-          <a href="https://tfl.gov.uk/how-to-pay/discounts-and-photocards/18-plus-student-oyster-photocard" className={sourceLink}>Check student travel discounts</a>
+          <a target="_blank" rel="noopener noreferrer" href="https://tfl.gov.uk/plan-a-journey/" className={sourceLink}>Plan your commute with TfL</a>
+          <a target="_blank" rel="noopener noreferrer" href="https://tfl.gov.uk/how-to-pay/discounts-and-photocards/18-plus-student-oyster-photocard" className={sourceLink}>Check student travel discounts</a>
         </div>
       </section>
     </>

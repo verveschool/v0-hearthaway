@@ -58,3 +58,10 @@ export function sourceRentDisplay(rent: PartnerRent) {
   const label = new Intl.NumberFormat('en-GB', { style: 'currency', currency: rent.currency, minimumFractionDigits: 0 }).format(amount)
   return { amount, label: `${label}/${rent.period}` }
 }
+
+export function photoNotice(notice?: string | null) {
+  if (notice === 'Illustrative photographs: these images show a similar property and may not depict the exact unit advertised.') {
+    return 'Photos show a similar property. Confirm the exact room before booking.'
+  }
+  return notice
+}

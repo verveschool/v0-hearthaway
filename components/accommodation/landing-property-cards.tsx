@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { cardCover } from '@/app/accommodation/card-cover'
 import { propertyPath, roomPath } from '@/app/accommodation/canonical'
 import type { AccommodationListingRecord } from '@/app/accommodation/listing-data'
-import { getCardPriceLabel, getRoomPriceDisplay } from '@/app/accommodation/presentation'
+import { getCardPriceLabel, getRoomPriceDisplay, photoNotice } from '@/app/accommodation/presentation'
 import CatalogueImage from './catalogue-image'
 
 export default function LandingPropertyCards({ listings, heading: Heading = 'h3' }: {
@@ -19,7 +19,7 @@ export default function LandingPropertyCards({ listings, heading: Heading = 'h3'
         return (
           <li key={property.slug} className="overflow-hidden rounded-2xl border border-[#E8E6E1] bg-white">
             {cover ? <CatalogueImage card src={cover} alt="" loading="lazy" sizes="(min-width: 1024px) 455px, (min-width: 640px) 46vw, 90vw" className="aspect-[2/1] w-full object-cover" /> : null}
-            {cover && property.imageDisclaimer ? <p className="bg-[#FFF9E8] px-5 py-2 text-xs text-[#6B4B00]">{property.imageDisclaimer}</p> : null}
+            {cover && property.imageDisclaimer ? <p className="bg-[#FFF9E8] px-5 py-2 text-xs text-[#6B4B00]">{photoNotice(property.imageDisclaimer)}</p> : null}
             <div className="p-5">
               <Heading className="font-heading text-lg font-bold text-[#1A1A1A]">
                 <Link href={propertyPath(property.slug)} className="text-[#00319D] underline underline-offset-4">{property.name}</Link>

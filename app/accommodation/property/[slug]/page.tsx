@@ -16,7 +16,7 @@ import {
   accommodationListings,
   getAccommodationRoomSlug,
 } from '../../listing-data'
-import { PRICE_AVAILABILITY_NOTICE, getCardPriceLabel } from '../../presentation'
+import { PRICE_AVAILABILITY_NOTICE, getCardPriceLabel, photoNotice } from '../../presentation'
 
 export function generateStaticParams() {
   return []
@@ -264,7 +264,7 @@ export default async function PropertyDetailPage({
               </p>
             </div>
           )}
-          {property.imageDisclaimer ? <p className="rounded-xl bg-[#FFF9E8] px-4 py-3 text-sm leading-relaxed text-[#6B4B00]">{property.imageDisclaimer}</p> : null}
+          {property.imageDisclaimer ? <p className="rounded-xl bg-[#FFF9E8] px-4 py-3 text-sm leading-relaxed text-[#6B4B00]">{photoNotice(property.imageDisclaimer)}</p> : null}
           {!property.imageDisclaimer && property.roomTypes.some(room => room.imageDisclaimer) ? <p className="rounded-xl bg-[#FFF9E8] px-4 py-3 text-sm text-[#6B4B00]">Some unit photographs are illustrative. Check the notice on each unit.</p> : null}
 
           {/* Property content and sticky sidebar */}
@@ -352,7 +352,7 @@ export default async function PropertyDetailPage({
                             </div>
                           )}
 
-                          {room.imageDisclaimer ? <p className="bg-[#FFF9E8] px-4 py-2 text-xs text-[#6B4B00]">{room.imageDisclaimer}</p> : null}
+                          {room.imageDisclaimer ? <p className="bg-[#FFF9E8] px-4 py-2 text-xs text-[#6B4B00]">{photoNotice(room.imageDisclaimer)}</p> : null}
                           <div className="p-5">
                             <h3 className="font-heading text-lg font-extrabold text-[#1A1A1A]">
                               {room.name}

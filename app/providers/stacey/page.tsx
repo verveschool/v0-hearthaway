@@ -43,7 +43,6 @@ export default async function StaceyPage() {
             <p className="mt-3 max-w-3xl leading-relaxed text-[#4C4A45]">
               In Berlin, start by comparing Mitte and Moabit against your campus commute. In Hamburg, check whether a short-stay location or a longer rental suits your term dates. In Vallendar, compare the address with your teaching buildings at WHU.
             </p>
-            <a href="https://stacey.de/coliving" className="mt-3 inline-block text-sm font-semibold text-[#00319D] underline underline-offset-4">STACEY’s coliving guide</a>
           </div>
 
           <section aria-labelledby="stacey-properties">
