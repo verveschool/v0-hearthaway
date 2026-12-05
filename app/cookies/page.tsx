@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { hearthAwayContact } from '@/lib/contact-details'
 import Navigation from '@/components/navigation'
 import PageBanner from '@/components/page-banner'
 import Footer from '@/components/footer'
@@ -125,8 +126,8 @@ export default function CookiesPage() {
                   </p>
                   <p>
                     Phone:{' '}
-                    <Link href="tel:+919999965742" className="text-[#00319D] font-semibold underline">
-                      +91 99999 65742
+                    <Link href={hearthAwayContact.phone.href} className="text-[#00319D] font-semibold underline">
+                      {hearthAwayContact.phone.label}
                     </Link>
                   </p>
                   <p>Plot No. 20, Block H-1/A, Sector 63, Noida, Gautam Buddha Nagar, Uttar Pradesh 201301</p>
