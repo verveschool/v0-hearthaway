@@ -2,8 +2,9 @@ import { createHash } from 'node:crypto';
 import { isIP } from 'node:net';
 
 import { readdirSync } from 'node:fs';
+import { join } from 'node:path';
 
-const configuredPartners = new Set(readdirSync(new URL('./configs/', import.meta.url), { withFileTypes: true })
+const configuredPartners = new Set(readdirSync(join(process.cwd(), 'scripts/partner-import/configs'), { withFileTypes: true })
   .filter(entry => entry.isFile() && entry.name.endsWith('.json')).map(entry => entry.name.slice(0, -5)));
 
 export function validPartnerSlug(value) {
