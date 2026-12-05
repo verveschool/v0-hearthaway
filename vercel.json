@@ -3,6 +3,7 @@
   "git": {
     "deploymentEnabled": {
       "integration/sturents-v2": false,
+      "codex/atlas-house-listing": false,
       "codex/hearthaway-canonical-landing-pages": false
     }
   },
