@@ -681,6 +681,7 @@ export function getAccommodationProviderName(provider: AccommodationListingRecor
     'housing-anywhere': 'HousingAnywhere',
     stacey: 'STACEY',
     'leevin-stay': 'Leevin Stay',
+    'homes-for-students': 'Homes for Students',
     iglu: 'Iglu',
     neonwood: 'Neon Wood',
     'study-inn': 'Study Inn',
