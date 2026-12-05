@@ -19,6 +19,7 @@ export type PartnerRent = { amountMinor: number; currency: string; period: 'week
 
 export type AccommodationRoomRecord = {
   sourceObservedAt?: string
+  inventoryKind?: 'room' | 'whole-home'
   cardCoverUrl?: string | null
   sourceRent?: PartnerRent
   partnerOffers?: Array<{
@@ -87,6 +88,7 @@ export type AccommodationPricingOption = {
 export type AccommodationListingRecord = {
   sourceObservedAt?: string
   redirectPropertySlug?: string
+  inventoryKind?: 'room' | 'whole-home'
   cardCoverUrl?: string | null
   catalogueId?: string
   provider: 'vita-student' | 'stacey' | 'iglu' | 'neonwood' | 'study-inn' | 'scraye' | 'campus-living-villages' | 'housing-anywhere' | 'leevin-stay' | 'homes-for-students'

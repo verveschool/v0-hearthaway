@@ -189,9 +189,10 @@ export default async function PropertyDetailPage({
     ]),
   ]
 
+  const wholeHome = property.inventoryKind === 'whole-home'
   const pageLinks = [
     ['overview', 'Property overview'],
-    ['rooms', 'Accommodation and pricing'],
+    ['rooms', wholeHome ? 'Homes and pricing' : 'Accommodation and pricing'],
     ...(property.amenities.length || property.inclusions.length || property.contractTerms.length
       ? [['amenities', 'Amenities and inclusions']]
       : []),
@@ -209,7 +210,7 @@ export default async function PropertyDetailPage({
         <PageBanner
           title={property.name}
           action={property.roomTypes.length
-            ? { label: 'See accommodation and prices', href: '#rooms' }
+            ? { label: wholeHome ? 'See homes and prices' : 'See accommodation and prices', href: '#rooms' }
             : { label: 'See the location', href: '#location' }}
         />
         <div className="mx-auto flex max-w-7xl flex-col gap-6 px-5 py-8 sm:px-6 lg:px-8 lg:py-12">
@@ -338,7 +339,7 @@ export default async function PropertyDetailPage({
               </Section>
 
               {/* Accommodation and pricing */}
-              <Section id="rooms" title="Accommodation and pricing">
+              <Section id="rooms" title={wholeHome ? 'Homes and pricing' : 'Accommodation and pricing'}>
                 <p className="text-xs leading-relaxed text-[#6B6860]">{PRICE_AVAILABILITY_NOTICE}</p>
                 {property.roomTypes.length ? (
                   <>
@@ -357,7 +358,7 @@ export default async function PropertyDetailPage({
                             </div>
                           ) : (
                             <div className="flex aspect-[16/10] items-center justify-center bg-[#F7F6F3] px-4 text-center text-sm text-[#6B6860]">
-                              Photos coming soon
+                              {wholeHome ? 'Home photos coming soon' : 'Photos coming soon'}
                             </div>
                           )}
 
@@ -371,7 +372,7 @@ export default async function PropertyDetailPage({
                               href={`/accommodation/rooms/${slug}`}
                               className="mt-1 inline-flex text-sm font-semibold text-[#00319D] underline-offset-4 hover:underline"
                             >
-                              View details
+                              {wholeHome ? 'View home details' : 'View details'}
                             </Link>
 
                             <div className="mt-4 border-t border-[#E8E6E1] pt-3">

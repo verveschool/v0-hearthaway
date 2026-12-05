@@ -169,6 +169,7 @@ export async function cataloguePropertyPage({ provider, city, country, query, pa
   const client = catalogueClient()
   const filtered = (head = false) => {
     let request = publicProperties(client, 'exact', head)
+      .or('payload->>inventoryKind.is.null,payload->>inventoryKind.eq.whole-home')
     if (provider) request = request.eq('provider', provider)
     if (city) request = request.eq('city', city)
     if (country) request = request.eq('country', country)
@@ -204,6 +205,7 @@ export async function catalogueRoomPage({ provider, city, query, page, sort }: F
   const filtered = (head = false) => {
     let request = client.from(rooms)
       .select('id,slug,payload,weekly_gbp,ha_catalogue_properties!inner(id,payload,city)', { count: 'exact', head })
+      .or('payload->>inventoryKind.is.null,payload->>inventoryKind.eq.room')
     if (provider) request = request.eq('ha_catalogue_properties.provider', provider)
     if (city) request = request.eq('ha_catalogue_properties.city', city)
     if (query) request = request.like('search_text', contains(query))

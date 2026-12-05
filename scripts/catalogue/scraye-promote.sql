@@ -100,4 +100,29 @@ where r.payload->>'sourceId'=n.source_id and n.capture->>'disclaimer' is not nul
 update public.ha_catalogue_properties p set payload=p.payload || jsonb_build_object('imageDisclaimer',
  'Illustrative photographs: these images show a similar property and may not depict the exact unit advertised.')
 from scraye_photo_notices n where p.provider='scraye' and p.payload->>'sourceId'=n.source_id;
+update public.ha_catalogue_rooms r
+set payload = r.payload || jsonb_build_object('inventoryKind', o.kind)
+from (
+  select d->>'catalogueSlug' slug,
+    case when d->'sourceCapture'->>'name' ilike 'room in flat%' then 'room'
+         when d->'sourceCapture'->>'name' ~* '^(studio flat|[1-6]-bedroom flat)' then 'whole-home' end kind
+  from scraye_rooms
+) o
+join catalogue.rooms cr on cr.slug = o.slug
+join catalogue.properties cp on cp.id = cr.property_id and cp.provider = 'scraye'
+where r.id = cr.id and o.kind in ('whole-home', 'room')
+  and r.payload->>'inventoryKind' is distinct from o.kind;
+
+update public.ha_catalogue_properties p
+set payload = p.payload || jsonb_build_object('inventoryKind', v.kind)
+from (
+  select r.property_id,
+    case when bool_or(r.payload->>'inventoryKind' = 'whole-home') then 'whole-home' else 'room' end kind
+  from public.ha_catalogue_rooms r
+  join public.ha_catalogue_properties owner on owner.id = r.property_id and owner.provider = 'scraye'
+  where r.payload->>'inventoryKind' in ('whole-home', 'room')
+  group by r.property_id
+) v
+where p.id = v.property_id and p.provider = 'scraye'
+  and p.payload->>'inventoryKind' is distinct from v.kind;
 commit;

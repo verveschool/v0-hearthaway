@@ -170,6 +170,7 @@ export default async function RoomsPage({ searchParams }: RoomsPageProps) {
                         className="aspect-[4/3] bg-[#F1F0EC]"
                       />
                     )}
+                    {room.imageDisclaimer ? <p className="bg-[#FFF9E8] px-4 py-2 text-xs leading-relaxed text-[#6B4B00]">{room.imageDisclaimer}</p> : null}
 
                     <div className="p-5">
                       <div className="flex items-center justify-between gap-3">

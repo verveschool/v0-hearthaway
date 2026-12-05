@@ -20,15 +20,15 @@ export default function RoomTerms({ room, compact = false }: { room: Accommodati
   const features = [room.accommodationFormat, room.configuration].filter(Boolean)
   return (
     <dl className="mt-4 space-y-3 text-sm text-[#4C4A45]">
-      {features.length ? <div><dt className="font-bold">Room type</dt><dd>{features.join(' · ')}</dd></div> : null}
-      {room.publishedAreaSqm ? <div><dt className="font-bold">Published room size</dt><dd>{room.publishedAreaSqm} m²</dd></div> : null}
+      {features.length ? <div><dt className="font-bold">{room.inventoryKind === 'whole-home' ? 'Home type' : 'Room type'}</dt><dd>{features.join(' · ')}</dd></div> : null}
+      {room.publishedAreaSqm ? <div><dt className="font-bold">Published {room.inventoryKind === 'whole-home' ? 'home' : 'room'} size</dt><dd>{room.publishedAreaSqm} m²</dd></div> : null}
       <div><dt className="font-bold">Availability</dt><dd>{[...new Set(room.partnerOffers?.map(offer => formatDate(offer.startDate)).filter(Boolean))].join(', ') || 'Check with an advisor for your dates.'}</dd></div>
       {conditions.length > 0 && <div><dt className="font-bold">Charges and conditions</dt><dd><ul>{conditions.map(condition => <li key={condition}>{condition}</li>)}</ul></dd></div>}
       {!compact ? <>
-        {!room.publishedAreaSqm ? <div><dt className="font-bold">Room size</dt><dd>The provider has not supplied a size in this listing.</dd></div> : null}
+        {!room.publishedAreaSqm ? <div><dt className="font-bold">{room.inventoryKind === 'whole-home' ? 'Home size' : 'Room size'}</dt><dd>The provider has not supplied a size in this listing.</dd></div> : null}
         <div>
           <dt className="font-bold">{terms.length ? 'Provider-listed tenancy options' : 'Move-in dates and tenancy length'}</dt>
-          <dd>{terms.length ? <><ul className="mt-1 space-y-1">{terms.map((term) => <li key={term}>{term}</li>)}</ul><p className="mt-1">Ask an advisor to confirm which options still apply.</p></> : 'Ask an advisor to confirm the dates and contract lengths for this room.'}</dd>
+          <dd>{terms.length ? <><ul className="mt-1 space-y-1">{terms.map((term) => <li key={term}>{term}</li>)}</ul><p className="mt-1">Ask an advisor to confirm which options still apply.</p></> : `Ask an advisor to confirm the dates and contract lengths for this ${room.inventoryKind === 'whole-home' ? 'home' : 'room'}.`}</dd>
         </div>
       </> : null}
     </dl>
