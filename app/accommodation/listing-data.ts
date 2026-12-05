@@ -18,6 +18,7 @@ export { formatSourceAvailability, formatSourcePrice } from './presentation'
 export type PartnerRent = { amountMinor: number; currency: string; period: 'week' | 'month' | 'night' | 'term' }
 
 export type AccommodationRoomRecord = {
+  sourceObservedAt?: string
   cardCoverUrl?: string | null
   sourceRent?: PartnerRent
   partnerOffers?: Array<{
@@ -84,10 +85,11 @@ export type AccommodationPricingOption = {
 }
 
 export type AccommodationListingRecord = {
+  sourceObservedAt?: string
   redirectPropertySlug?: string
   cardCoverUrl?: string | null
   catalogueId?: string
-  provider: 'vita-student' | 'stacey' | 'iglu' | 'neonwood' | 'study-inn' | 'scraye' | 'campus-living-villages' | 'housing-anywhere' | 'leevin-stay'
+  provider: 'vita-student' | 'stacey' | 'iglu' | 'neonwood' | 'study-inn' | 'scraye' | 'campus-living-villages' | 'housing-anywhere' | 'leevin-stay' | 'homes-for-students'
   sourceBrand?: 'neonwood' | 'tannhaus'
   sourceId?: string
   key: string
@@ -681,6 +683,7 @@ export function getAccommodationProviderName(provider: AccommodationListingRecor
     'housing-anywhere': 'HousingAnywhere',
     stacey: 'STACEY',
     'leevin-stay': 'Leevin Stay',
+    'homes-for-students': 'Homes for Students',
     iglu: 'Iglu',
     neonwood: 'Neon Wood',
     'study-inn': 'Study Inn',

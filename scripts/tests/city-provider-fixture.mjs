@@ -45,6 +45,16 @@ if (!process.env.EMPTY_STACEY) {
     payload: { ...properties.at(-1).payload, slug: 'stacey-alias', redirectPropertySlug: 'stacey-mitte-berlin' },
   })
 }
+for (const [slug, city, name] of [
+  ['homes-for-students-atlas-house-exeter', 'Exeter', 'Atlas House'],
+  ['homes-for-students-hollingbury-house-brighton', 'Brighton', 'Hollingbury House'],
+  ['homes-for-students-st-leonards-house-lancaster', 'Lancaster', 'St Leonard’s House'],
+]) {
+  properties.push({
+    id: slug, slug, city, weekly_gbp: null,
+    payload: { ...properties[0].payload, key: slug, slug, city, provider: 'homes-for-students', name },
+  })
+}
 for (const row of properties) row.country = row.payload.country
 for (const [provider, city, country] of [['iglu','Sydney','Australia'],['leevin-stay','Dublin','Ireland'],['neonwood','Berlin','Germany'],['scraye','London','United Kingdom'],['study-inn','Birmingham','United Kingdom']]) {
   const slug = `fixture-${provider}`

@@ -12,6 +12,15 @@ for (const [slug, provider] of [['iglu', 'iglu'], ['leevin-stay', 'leevin-stay']
   assert.ok(html.includes(`https://www.hearthaway.com/providers/${slug}`), `${slug} canonical`)
   assert.ok(!html.includes('fixture-iglu') || provider === 'iglu', `${slug} excludes Iglu`)
 }
+const homesForStudents = await page('/providers/homes-for-students')
+assert.equal(homesForStudents.response.status, 200)
+const hfsMain = homesForStudents.html.split('<main')[1].split('</main>')[0]
+const hfsLinks = new Set([...hfsMain.matchAll(/href="\/accommodation\/property\/([^"]+)"/g)].map((link) => link[1]))
+assert.deepEqual(hfsLinks, new Set([
+  'homes-for-students-atlas-house-exeter',
+  'homes-for-students-hollingbury-house-brighton',
+  'homes-for-students-st-leonards-house-lancaster',
+]))
 const profileIndex = await page('/providers')
 assert.equal(profileIndex.response.status, 200)
 const indexMain = profileIndex.html.split('<main')[1].split('</main>')[0]

@@ -1,8 +1,7 @@
-
 import { scrayePreviewLinks } from '@/lib/scraye-preview'
 import Image from 'next/image'
 import Link from 'next/link'
-import ReviewCollector from '@/components/home/review-collector'
+import { OfficeAddresses } from '@/components/office-addresses'
 import { hearthAwayContact } from '@/lib/contact-details'
 
 const brandWordmarkPath = '/brand-optimized/wordmark.png'
@@ -20,6 +19,8 @@ const destinationLinks = [
   { label: 'All Universities', href: '/universities' },
   { label: 'All Cities', href: '/cities' },
   ...priorityDestinations,
+  { label: 'Dubai', href: '/cities/dubai' },
+  { label: 'France', href: '/france' },
 ]
 
 const accommodationLinks = [
@@ -33,6 +34,7 @@ const accommodationLinks = [
   { label: 'Neon Wood', href: '/providers/neon-wood' },
   { label: 'Study Inn', href: '/providers/study-inn' },
   ...scrayePreviewLinks,
+  { label: 'Homes for Students' },
 ]
 
 const resourceLinks = [
@@ -50,19 +52,41 @@ const resourceLinks = [
     label: 'Budget Planning',
     href: '/moving-abroad/real-cost-abroad',
   },
-  { label: 'How It Works', href: '/how-it-works' },
+  { label: 'Avoid Housing Scams', href: '/moving-abroad/avoid-scams' },
+  { label: 'Tenancy Agreements', href: '/moving-abroad/tenancy-agreement' },
+  { label: 'Packing List', href: '/moving-abroad/packing-list' },
+  { label: 'Airport to Home', href: '/moving-abroad/airport-to-home' },
+  { label: 'Your First Week', href: '/moving-abroad/first-week' },
+]
+
+const legalLinks = [
+  { label: 'Privacy', href: '/privacy' },
+  { label: 'Terms', href: '/terms' },
+  { label: 'Cookies', href: '/cookies' },
+]
+
+type FooterLink = { label: string; href?: string }
+
+const companyLinks: FooterLink[] = [
+  { label: 'My Account', href: '/account' },
   { label: 'About Us', href: '/about' },
+  { label: 'For Partners', href: '/partners' },
+  { label: 'Careers', href: '/careers' },
+  { label: 'Get Matched', href: '/get-matched' },
+  { label: 'How It Works', href: '/how-it-works' },
+  { label: 'Review on Trustpilot', href: 'https://www.trustpilot.com/review/hearthaway.com' },
+  { label: 'Review on Google', href: 'https://g.page/r/CQbYIORr_7-pEBM/review' },
 ]
 
 const linkClass =
-  'text-sm font-semibold text-[#171717] transition-colors hover:text-[#01329C]'
+  'inline-flex min-h-8 items-center text-sm font-medium text-[#171717] underline-offset-4 hover:text-[#01329C] hover:underline focus-visible:underline'
 
 function FooterLinkGroup({
   title,
   links,
 }: {
   title: string
-  links: { label: string; href: string }[]
+  links: FooterLink[]
 }) {
   return (
     <div className="min-w-0">
@@ -70,12 +94,16 @@ function FooterLinkGroup({
         {title}
       </h3>
 
-      <ul className="flex flex-col gap-2.5">
+      <ul className="flex flex-col gap-1">
         {links.map((link) => (
-          <li key={link.href}>
-            <Link href={link.href} className={linkClass}>
-              {link.label}
-            </Link>
+          <li key={link.label}>
+            {link.href ? (
+              <Link href={link.href} className={linkClass}>
+                {link.label}
+              </Link>
+            ) : (
+              <span className={linkClass}>{link.label}</span>
+            )}
           </li>
         ))}
       </ul>
@@ -85,25 +113,24 @@ function FooterLinkGroup({
 
 export default function Footer() {
   return (
-    <footer className="font-sans">
+    <footer className="font-sans [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-4 [&_a:focus-visible]:outline-current">
       {/* CTA section */}
       <section className="bg-[#01329C] text-white">
         <div className="mx-auto max-w-7xl px-6 py-8 sm:px-10 lg:px-8 lg:py-9">
           <div className="flex flex-col items-start justify-between gap-7 lg:flex-row lg:items-center">
             <div>
               <h2 className="mb-3 font-heading text-3xl font-bold leading-tight sm:text-4xl">
-                Finding home, wherever you go.
+                Looking for a room near campus?
               </h2>
 
               <p className="max-w-xl text-base font-medium leading-relaxed text-white/80 sm:text-lg">
-                Tell us about your situation and we&apos;ll help you find the
-                right property near your university.
+                Share your budget and move-in date. We’ll help you build a shortlist.
               </p>
             </div>
 
             <Link
               href="/get-matched"
-              className="brand-cta inline-flex min-h-12 w-full flex-shrink-0 items-center justify-center rounded-xl bg-[#FEBB01] px-8 py-4 text-center text-base font-bold text-[#333333] sm:w-auto"
+              className="hover:underline motion-safe:active:scale-[.98] motion-safe:transition-transform focus-visible:outline-white! inline-flex min-h-12 w-full flex-shrink-0 items-center justify-center rounded-xl bg-[#FEBB01] px-8 py-4 text-center text-base font-bold text-[#333333] sm:w-auto"
             >
               Get Matched
             </Link>
@@ -114,113 +141,24 @@ export default function Footer() {
       {/* Footer navigation */}
       <section className="bg-white text-[#171717]">
         <div className="mx-auto max-w-7xl px-6 py-8 sm:px-10 sm:py-10 lg:px-8 lg:py-12">
-          <div className="grid grid-cols-2 gap-x-5 gap-y-8 sm:gap-10 xl:grid-cols-4 xl:gap-8">
-
-            {/* Destinations */}
-            <FooterLinkGroup
-              title="Destinations"
-              links={destinationLinks}
-            />
-
-            {/* Accommodation */}
-            <FooterLinkGroup
-              title="Accommodation"
-              links={accommodationLinks}
-            />
-
-            {/* Resources */}
-            <FooterLinkGroup
-              title="Resources"
-              links={resourceLinks}
-            />
-
-            {/* Contact */}
-            <div className="min-w-0">
-              <h3 className="mb-4 text-xs font-bold uppercase tracking-widest text-[#01329C]">
-                <Link href="/contact" className="underline-offset-4 hover:underline">Contact</Link>
-              </h3>
-
-              <div className="space-y-3 text-sm font-medium text-[#6B6B6B]">
-                <p>
-                  <a
-                    href={`mailto:${hearthAwayContact.email}`}
-                    className="break-words underline transition-colors hover:text-[#01329C]"
-                  >
-                    {hearthAwayContact.email}
-                  </a>
-                </p>
-
-                <p>
-                  <a
-                    href={hearthAwayContact.phone.href}
-                    className="underline transition-colors hover:text-[#01329C]"
-                  >
-                    {hearthAwayContact.phone.label}
-                  </a>
-                </p>
-
-                <p className="max-w-[220px] text-sm font-medium leading-relaxed">
-                  {hearthAwayContact.address}
-                </p>
-
-                <p className="max-w-[220px] text-sm font-medium leading-relaxed">
-                  {hearthAwayContact.londonAddress}
-                </p>
-
-                <p>
-                  <Link
-                    href="/partners"
-                    className="font-semibold text-[#171717] transition-colors hover:text-[#01329C]"
-                  >
-                    For Partners
-                  </Link>
-                </p>
-
-                <p>
-                  <Link
-                    href="/careers"
-                    className="font-semibold text-[#171717] transition-colors hover:text-[#01329C]"
-                  >
-                    Careers
-                  </Link>
-                </p>
-              </div>
-            </div>
-          </div>
+          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-5 gap-y-8 md:grid-cols-4 lg:gap-8">
+            <FooterLinkGroup title="Cities & universities" links={destinationLinks} />
+            <FooterLinkGroup title="Rooms & properties" links={accommodationLinks} />
+            <FooterLinkGroup title="Student help" links={resourceLinks} />
+            <FooterLinkGroup title="HearthAway" links={companyLinks} />
+          </nav>
         </div>
-
-        {/* Full-width review section */}
-        <ReviewCollector />
-
-        {/* Bottom row */}
-        <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-8">
-          <div className="grid gap-3 py-6 sm:grid-cols-[1fr_auto] sm:items-center lg:grid-cols-[auto_1fr_auto] lg:gap-x-6">
-
-            {/* Logo and social links */}
-            <div className="flex items-center justify-between gap-4 sm:col-span-2 lg:col-span-1">
-              <Link
-                href="/"
-                aria-label="HearthAway home"
-                className="inline-flex items-center"
-              >
-                <Image
-                  src={brandWordmarkPath}
-                  alt="HearthAway"
-                  width={336}
-                  height={100}
-                  className="h-auto w-36 sm:w-44 lg:w-40 xl:w-44"
-                />
-              </Link>
-
-              <div className="flex shrink-0 items-center gap-1">
-                <a
-                  href="https://www.linkedin.com/company/hearthaway"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="LinkedIn"
-                  className="inline-flex size-11 items-center justify-center rounded-lg text-[#01329C]/60 transition-colors hover:text-[#01329C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#01329C]"
-                >
-                  <svg
+        <section aria-labelledby="footer-contact" className="border-y border-[#E8E6E1] bg-[#F7F6F3]">
+          <div className="mx-auto grid max-w-7xl gap-6 px-6 py-8 sm:px-10 lg:grid-cols-[1fr_2fr] lg:px-8">
+            <div>
+              <h2 id="footer-contact" className="mb-2 font-heading text-xl font-bold">Contact</h2>
+              <div className="flex flex-col items-start">
+                <a className="inline-flex min-h-8 items-center text-sm text-[#56544E] underline-offset-4 hover:underline" href={`mailto:${hearthAwayContact.email}`}>{hearthAwayContact.email}</a>
+                <a className="inline-flex min-h-8 items-center text-sm text-[#56544E] underline-offset-4 hover:underline" href={hearthAwayContact.phone.href}>{hearthAwayContact.phone.label}</a>
+              </div>
+              <div className="mt-1 flex items-center">
+                <a href="https://www.linkedin.com/company/hearthaway" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="inline-flex size-11 items-center justify-center rounded-lg text-[#00319D] hover:bg-white focus-visible:outline-2 focus-visible:outline-[#00319D]">
+                  <svg aria-hidden="true"
                     width="20"
                     height="20"
                     viewBox="0 0 24 24"
@@ -236,15 +174,8 @@ export default function Footer() {
                     <circle cx="4" cy="4" r="2" />
                   </svg>
                 </a>
-
-                <a
-                  href="https://www.instagram.com/hearthaway_official"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Instagram"
-                  className="inline-flex size-11 items-center justify-center rounded-lg text-[#01329C]/60 transition-colors hover:text-[#01329C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#01329C]"
-                >
-                  <svg
+                <a href="https://www.instagram.com/hearthaway_official" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="inline-flex size-11 items-center justify-center rounded-lg text-[#00319D] hover:bg-white focus-visible:outline-2 focus-visible:outline-[#00319D]">
+                  <svg aria-hidden="true"
                     width="20"
                     height="20"
                     viewBox="0 0 24 24"
@@ -262,34 +193,25 @@ export default function Footer() {
                 </a>
               </div>
             </div>
+            <OfficeAddresses compact />
+          </div>
+        </section>
 
-            {/* Copyright */}
-            <p className="text-xs font-normal text-[#6B6B6B] lg:text-center">
-              © 2026 JIRAIYA EDUCATION LLP
-            </p>
-
-            {/* Legal */}
-            <div className="flex flex-wrap items-center gap-x-5 text-xs font-normal text-[#6B6B6B]">
-              <Link
-                href="/privacy"
-                className="inline-flex min-h-11 items-center transition-colors hover:text-[#01329C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#01329C]"
-              >
-                Privacy
-              </Link>
-
-              <Link
-                href="/terms"
-                className="inline-flex min-h-11 items-center transition-colors hover:text-[#01329C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#01329C]"
-              >
-                Terms
-              </Link>
-
-              <Link
-                href="/cookies"
-                className="inline-flex min-h-11 items-center transition-colors hover:text-[#01329C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#01329C]"
-              >
-                Cookies
-              </Link>
+        {/* Bottom row */}
+        <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-8">
+          <div className="grid items-center gap-3 pb-16 pt-5 sm:grid-cols-[1fr_auto_1fr] lg:pb-5">
+            <Link href="/" aria-label="HearthAway home" className="inline-flex w-fit items-center">
+              <Image src={brandWordmarkPath} alt="HearthAway" width={336} height={100} className="h-auto w-36 sm:w-40" />
+            </Link>
+            <div className="flex flex-wrap items-center justify-start gap-x-4 text-xs text-[#56544E] sm:justify-center">
+              <p>© 2026 JIRAIYA EDUCATION LLP</p>
+              <ul className="flex items-center gap-x-4">
+                {legalLinks.map(link => (
+                  <li key={link.href}>
+                    <Link href={link.href} className="inline-flex min-h-11 items-center underline-offset-4 hover:underline focus-visible:underline">{link.label}</Link>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </div>

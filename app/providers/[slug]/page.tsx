@@ -11,6 +11,8 @@ import Navigation from '@/components/navigation'
 import PageBanner from '@/components/page-banner'
 import { defaultBookingChecks, providerGuides } from '@/lib/provider-pages'
 
+const LEEVIN_SOCIAL_IMAGE = 'https://media-cdn.holidaycheck.com/image/fetch/w_640%2Ch_480%2Cc_fit%2Cq_auto%2Cf_auto/https%3A%2F%2Fi.travelapi.com%2Flodging%2F101000000%2F100620000%2F100615100%2F100615042%2F176adf9a.jpg'
+
 export const dynamic = 'force-dynamic'
 type Props = { params: Promise<{ slug: string }> }
 
@@ -22,6 +24,29 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: `${title} | HearthAway`,
     description: partner.about,
     alternates: { canonical: `/providers/${partner.slug}` },
+    ...(partner.slug === 'leevin-stay'
+      ? {
+          openGraph: {
+            title: 'Leevin Stay accommodation',
+            description: 'Explore Leevin Stay properties on HearthAway.',
+            url: 'https://www.hearthaway.com/providers/leevin-stay',
+            siteName: 'HearthAway',
+            type: 'website',
+            images: [{
+              url: LEEVIN_SOCIAL_IMAGE,
+              width: 640,
+              height: 480,
+              alt: 'Leevin Stay rooftop terrace with the original Leevin Terrace mural',
+            }],
+          },
+          twitter: {
+            card: 'summary_large_image',
+            title: 'Leevin Stay accommodation',
+            description: 'Explore Leevin Stay properties on HearthAway.',
+            images: [LEEVIN_SOCIAL_IMAGE],
+          },
+        }
+      : {}),
   }
 }
 

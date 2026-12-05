@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { hearthAwayContact } from '@/lib/contact-details'
 import Navigation from '@/components/navigation'
 import PageBanner from '@/components/page-banner'
 import Footer from '@/components/footer'
@@ -157,10 +158,10 @@ export default function TermsPage() {
                   <p>
                     Phone:{' '}
                     <Link
-                      href="tel:+919999965742"
+                      href={hearthAwayContact.phone.href}
                       className="text-[#00319D] font-semibold underline"
                     >
-                      +91 99999 65742
+                      {hearthAwayContact.phone.label}
                     </Link>
                   </p>
 

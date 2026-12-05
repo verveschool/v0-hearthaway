@@ -1,292 +1,116 @@
-import Navigation from '@/components/navigation'
-import PageBanner from '@/components/page-banner'
-import Footer from '@/components/footer'
 import Link from 'next/link'
-import Image from 'next/image'
-import MatchedCTA from '@/components/matched-cta'
-import { hearthAwayContact } from '@/lib/contact-details'
+import { ArrowUpRight, Plus } from 'lucide-react'
+import { TeamPortrait } from '@/components/team-portrait'
+import styles from './about.module.css'
+import Navigation from '@/components/navigation'
+import Footer from '@/components/footer'
+import PageBanner from '@/components/page-banner'
+import { OfficeAddresses } from '@/components/office-addresses'
 import { countries } from '@/lib/country-data'
-
-const values = [
-  {
-    title: 'The student is the hero.',
-    description: 'Every decision we make starts with the student. Not the landlord, not the property, not the platform. The student moving abroad, making one of the biggest decisions of their life.'
-  },
-  {
-    title: 'Guidance, not just inventory.',
-    description: "Anyone can show you a list of properties. We help you decide which one is right for you. That's a different job, and it's the one we care about."
-  },
-  {
-    title: 'Confidence before you fly.',
-    description: "Our goal is simple: have your accommodation confirmed before you board the plane. Arriving with housing sorted changes everything about how a student starts their experience abroad."
-  },
-  {
-    title: 'Verified. Always.',
-    description: 'Every property in our network has been reviewed. We will never show you a listing we have not assessed. No scams. No surprises. No exceptions.'
-  },
-]
 
 const team = [
   {
     photo: '/faraz-arif.jpeg',
     name: 'Faraz Arif',
-    role: 'Co-Founder & CEO',
+    role: 'Co-founder & CEO',
     linkedin: 'https://www.linkedin.com/in/arif-faraz/',
-    description: "4 years in partnerships at UniAcco and network management at University Living, two of the largest names in global student housing. Now applies that same network to source and vet HearthAway's supply.",
   },
   {
     photo: '/a-duggal.jpeg',
     name: 'Ayush Duggal',
-    role: 'Co-Founder & CPO',
+    role: 'Co-founder & CPTO',
     linkedin: 'https://www.linkedin.com/in/okduggal/',
-    description: 'Designed the product and built it: the way students find a place, the system the company runs on, how it works, how it feels, how people move through it. Built the same kind of infrastructure at VerveSchool first.',
   },
   {
     photo: '/zubia-shah.jpeg',
     name: 'Zubia Shah',
     role: 'Chief of Staff',
     linkedin: 'https://www.linkedin.com/in/zubia-shah-11332a228/',
-    description: '3.5 years across UniScholars and Study Smart, handling admissions, visas, and student logistics for thousands of students. Coordinates work across supply, product and student experience.',
   },
 ]
 
-const markets = [
-  {
-    flag: '🇬🇧',
-    name: 'United Kingdom',
-    description: "140+ universities. Dozens of cities. The world's most popular study destination for international students.",
-  },
-  {
-    flag: '🇮🇪',
-    name: 'Ireland',
-    description: 'A welcoming, English-speaking country with world-class universities and a thriving international student community.',
-  },
-  {
-    flag: '🇫🇷',
-    name: 'France',
-    description: 'Historic universities, specialist grandes écoles, and strong public transport across major European student cities.',
-  },
-  {
-    flag: '🇦🇪',
-    name: 'United Arab Emirates',
-    description: 'International branch campuses, modern infrastructure, tax-free income, and rapid career growth in the Middle East.',
-  },
-  {
-    flag: '🇩🇪',
-    name: 'Germany',
-    description: 'Tuition-free public universities, world-class engineering programs, and Europe\'s largest international student population.',
-  },
-  {
-    flag: '🇦🇺',
-    name: 'Australia',
-    description: "Globally recognised qualifications, outstanding quality of life, and some of the world's best universities.",
-  },
-  {
-    flag: '🇸🇬',
-    name: 'Singapore',
-    description: 'World-ranked universities, a multicultural student population, and one of the safest, most connected cities in Asia.',
-  },
-  {
-    flag: '🇲🇾',
-    name: 'Malaysia',
-    description: 'A practical Southeast Asian study destination with respected universities, multicultural city life, and accessible student budgets.',
-  },
-  {
-    flag: '🇮🇹',
-    name: 'Italy',
-    description: "Historic universities, low-cost public tuition, and a student life built around some of Europe's most iconic cities.",
-  },
-  {
-    flag: '🇲🇹',
-    name: 'Malta',
-    description: 'English-taught degrees, an English-speaking population, and one of the most affordable island destinations in the EU.',
-  },
-  {
-    flag: '🇪🇸',
-    name: 'Spain',
-    description: 'Vibrant student cities, respected universities, and comparatively accessible living costs across Europe.',
-  },
-  {
-    flag: '🇦🇹',
-    name: 'Austria',
-    description: 'Central European universities, excellent transport, and a high quality of life in compact student cities.',
-  },
-  {
-    flag: '🇧🇪',
-    name: 'Belgium',
-    description: 'A multilingual EU capital hub with historic universities and compact, well-connected student cities.',
-  },
-  {
-    flag: '🇭🇺',
-    name: 'Hungary',
-    description: 'An affordable Central European destination with strong medical and technical universities and a low cost of living.',
-  },
-  {
-    flag: '🇳🇱',
-    name: 'Netherlands',
-    description: 'English-taught programmes, bike-friendly cities, and practical support for international students.',
-  },
+const flags: Partial<Record<(typeof countries)[number]['slug'], string>> = {
+  uk: '🇬🇧', ireland: '🇮🇪', france: '🇫🇷', uae: '🇦🇪', germany: '🇩🇪',
+  australia: '🇦🇺', singapore: '🇸🇬', malaysia: '🇲🇾', italy: '🇮🇹', malta: '🇲🇹',
+  spain: '🇪🇸', austria: '🇦🇹', belgium: '🇧🇪', hungary: '🇭🇺', netherlands: '🇳🇱',
+}
 
-]
+const section = 'mx-auto max-w-7xl px-6 py-12 sm:px-10 md:py-16 lg:px-8'
+const heading = 'font-heading text-3xl font-bold tracking-tight sm:text-4xl'
+const textLink = 'inline-flex min-h-11 items-center font-semibold text-[#00319D] underline decoration-transparent underline-offset-4 hover:decoration-current focus-visible:decoration-current'
 
 export default function AboutPage() {
   return (
     <>
       <Navigation />
-      <main>
-        <PageBanner title="Meet HearthAway" action={{ label: 'See how it works', href: '/how-it-works' }} />
-
-        {/* Mission */}
-        <section className="bg-white py-16 lg:py-24 px-6">
-          <div className="max-w-7xl mx-auto">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-start">
-              <div>
-                <h2 className="font-heading text-4xl font-bold text-[#1A1A1A] text-balance leading-tight mb-6">
-                  The category focuses on inventory.
-                  <span className="text-[#00319D]"> We focus on helping students choose.</span>
-                </h2>
-                <div className="flex flex-col gap-5 text-[#6B6860] leading-relaxed">
-                  <p>
-                    Every year, hundreds of thousands of students move abroad to study. For most, finding accommodation is one of the most stressful parts of the process.
-                  </p>
-                  <p>
-                    Inconsistent listings, unverified landlords, and confusing platform flows make finding the right place harder than it needs to be.
-                  </p>
-                  <p>
-                    The market is full of platforms that show you listings. They compete on inventory size, bed counts, city counts. They lead with scale and expect you to search your way to a decision.
-                  </p>
-                  <p>
-                    HearthAway exists because that is not good enough. Finding accommodation before you move abroad is a deeply personal decision.
-                  </p>
-                  <p>
-                    We lead with judgment. With context. With help. Our job is not to show students the most options. Our job is to help them choose the right one.
-                  </p>
-                </div>
-              </div>
-
-              <div className="bg-[#F7F6F3] rounded-2xl p-8 lg:p-10 border border-[#E8E6E1]">
-                <blockquote className="font-heading text-3xl font-bold text-[#1A1A1A] leading-snug mb-8">
-                  Find the right accommodation before you arrive.
-                </blockquote>
-                <div className="flex flex-col gap-3">
-                  {[
-                    'Near your university',
-                    'Within your budget',
-                    'Chosen with confidence',
-                    'Sorted before you fly',
-                  ].map((promise) => (
-                    <div key={promise} className="flex items-center gap-3">
-                      <div className="w-6 h-6 rounded-full bg-[#FCC20A] flex items-center justify-center flex-shrink-0" aria-hidden="true">
-                        <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-                          <path d="M2 6L4.5 8.5L10 3" stroke="#00319D" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                        </svg>
-                      </div>
-                      <span className="text-[#1A1A1A] font-medium text-sm">{promise}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
+      <main className="text-[#1A1A1A] [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-4 [&_a:focus-visible]:outline-[#00319D]">
+        <PageBanner title="About Us" action={{ label: 'See how it works', href: '/how-it-works' }} />
+        <section aria-labelledby="our-story" className="bg-[#F7F6F3]">
+          <div className={section + ' grid gap-5 lg:grid-cols-[1fr_1.55fr] lg:gap-16'}>
+            <h2 id="our-story" className={heading}>Why we started HearthAway</h2>
+            <div className="max-w-[65ch] space-y-4 text-base leading-relaxed text-[#56544E] sm:text-lg">
+              <p>
+                Choosing a home from another country means imagining an ordinary day in a place
+                you may never have visited. The room matters. So does the journey to campus,
+                the neighbourhood you’ll come back to and what the rent leaves you to live on.
+              </p>
+              <p>
+                We started HearthAway to help international students see those things together.
+                We call that idea Total Home. It began in London, where getting to know a city
+                can change your mind about where you want to live.
+              </p>
+              <p>
+                We want students and their families to feel comfortable asking the small questions.
+                What does this price include? If my flight lands late, how will I get my keys?
+                Taking those questions seriously, and being clear about what still needs checking,
+                is how we hope to earn their trust.
+              </p>
+              <Link href="/cities/london" className={textLink + ' text-base'}>
+                Explore student housing in London <ArrowUpRight aria-hidden="true" size={16} className="ml-2 shrink-0" />
+              </Link>
             </div>
           </div>
         </section>
-
-        {/* Values */}
-        <section className="bg-[#F7F6F3] py-16 lg:py-24 px-6">
-          <div className="max-w-7xl mx-auto">
-            <h2 className="font-heading text-4xl font-bold text-[#1A1A1A] text-balance leading-tight mb-12 max-w-xl">
-              The principles that guide everything we do.
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {values.map((value) => (
-                <div key={value.title} className="bg-white rounded-2xl p-7 border border-[#E8E6E1]">
-                  <div className="w-10 h-1 bg-[#FCC20A] rounded-full mb-5" aria-hidden="true" />
-                  <h3 className="font-heading font-bold text-xl text-[#1A1A1A] mb-3">{value.title}</h3>
-                  <p className="text-[#6B6860] leading-relaxed text-sm">{value.description}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Team */}
-        <section className="bg-white py-16 lg:py-24 px-6">
-          <div className="max-w-7xl mx-auto">
-            <h2 className="font-heading text-4xl font-bold text-[#1A1A1A] text-balance leading-tight mb-10 max-w-xl">
-              Built by people who&apos;ve lived this problem.
-              <span className="text-[#00319D]"> Not merely studied it.</span>
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {team.map((member) => (
-                <Link
-                  key={member.name}
-                  href={member.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group block bg-[#F7F6F3] rounded-2xl p-7 border border-[#E8E6E1] hover:border-[#00319D] transition-colors"
-                >
-                  <div className="relative w-20 h-20 rounded-full overflow-hidden mb-5">
-                    <Image src={member.photo} alt={member.name} fill className="object-cover" />
+        <section className={section}>
+          <h2 className={heading + ' ' + styles.arrive}>Where we help students</h2>
+          <div className="mt-8 grid items-start gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {countries.map(country => (
+                <details suppressHydrationWarning name="study-destinations" key={country.slug} className="group rounded-2xl border border-[#E8E6E1] bg-[#F7F6F3] hover:border-[#00319D] focus-within:border-[#00319D] motion-safe:transition-colors">
+                  <summary className={styles.summary + ' cursor-pointer rounded-2xl p-5'}>
+                    <span className="flex items-center justify-between gap-3">
+                      <span className="inline-flex items-center gap-3 font-heading text-xl font-bold"><span aria-hidden="true">{flags[country.slug]}</span>{country.name}</span>
+                      <Plus aria-hidden="true" className="shrink-0 text-[#00319D] motion-safe:transition-transform group-open:rotate-45" size={18} />
+                    </span>
+                    <span className="mt-3 block text-sm leading-relaxed text-[#56544E]">{country.summary.charAt(0).toUpperCase() + country.summary.slice(1)}</span>
+                  </summary>
+                  <div className="mx-5 space-y-2 border-t border-[#E8E6E1] pb-4 pt-4 text-[#56544E]">
+                    <p>{country.studentHousingNotes}</p>
+                    <Link className={textLink} href={'/' + country.slug}>Explore {country.name} <ArrowUpRight size={16} aria-hidden="true" className="ml-2 shrink-0" /></Link>
                   </div>
-                  <h3 className="font-heading font-bold text-xl text-[#1A1A1A] mb-1 group-hover:text-[#00319D] transition-colors">
-                    {member.name}
-                  </h3>
-                  <div className="mb-4 text-xs font-semibold text-[#00319D]">{member.role}</div>
-                  <p className="text-[#6B6860] leading-relaxed text-sm">{member.description}</p>
-                </Link>
-              ))}
-            </div>
+                </details>
+            ))}
           </div>
         </section>
-
-        {/* Markets */}
-        <section className="bg-[#F7F6F3] py-16 lg:py-24 px-6">
-          <div className="max-w-7xl mx-auto">
-            <h2 className="font-heading text-4xl font-bold text-[#1A1A1A] text-balance leading-tight mb-10 max-w-xl">
-              {countries.length} countries. Hundreds of universities. One platform.
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-14">
-              {markets.map((market) => (
-                <div key={market.name} className="bg-white rounded-2xl p-7 border border-[#E8E6E1]">
-                  <div
-                    className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-[#F7F6F3] border border-[#E8E6E1] text-2xl mb-5"
-                    role="img"
-                    aria-label={`${market.name} flag`}
-                  >
-                    {market.flag}
+        <section className="bg-[#F7F6F3]">
+          <div className={section}>
+            <h2 id="our-team" className={heading + ' scroll-mt-24 ' + styles.arrive}>The people behind HearthAway</h2>
+            <ul className="mt-8 grid gap-5 md:grid-cols-3">
+              {team.map(person => (
+                <li key={person.name} className="flex items-center gap-4 rounded-xl border border-[#E8E6E1] bg-white p-4">
+                  <TeamPortrait name={person.name} photo={person.photo} />
+                  <div className="min-w-0">
+                    <h3 className="font-heading text-lg font-bold">{person.name}</h3>
+                    <p className="mt-1 text-sm font-semibold text-[#56544E]">{person.role}</p>
+                    <a href={person.linkedin} className={textLink + ' text-sm'} aria-label={person.name + ' on LinkedIn'}>LinkedIn <ArrowUpRight aria-hidden="true" size={16} className="ml-1" /></a>
                   </div>
-                  <h3 className="font-heading font-bold text-xl text-[#1A1A1A] mb-3">{market.name}</h3>
-                  <p className="text-[#6B6860] text-sm leading-relaxed">{market.description}</p>
-                </div>
+                </li>
               ))}
-            </div>
-
-            <div className="mt-8">
-              <MatchedCTA
-                variant="full"
-                title="Ready to find your home?"
-                description={"Tell us where you're studying and we'll match you with verified accommodation before you arrive."}
-                buttonText="Get Matched"
-                buttonHref="/get-matched"
-              />
-            </div>
+            </ul>
           </div>
         </section>
-        <section className="bg-white py-16 lg:py-24 px-6" aria-labelledby="company-addresses">
-          <div className="max-w-7xl mx-auto">
-            <h2 id="company-addresses" className="font-heading text-4xl font-bold text-[#1A1A1A] leading-tight mb-8">
-              Company addresses
-            </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              <div className="bg-[#F7F6F3] rounded-2xl p-7 border border-[#E8E6E1]">
-                <h3 className="font-heading font-bold text-xl text-[#1A1A1A] mb-2">Noida</h3>
-                <p className="text-[#6B6860] leading-relaxed">{hearthAwayContact.address}</p>
-              </div>
-              <div className="bg-[#F7F6F3] rounded-2xl p-7 border border-[#E8E6E1]">
-                <h3 className="font-heading font-bold text-xl text-[#1A1A1A] mb-2">London</h3>
-                <p className="text-[#6B6860] leading-relaxed">{hearthAwayContact.londonAddress}</p>
-              </div>
-            </div>
-          </div>
+        <section aria-labelledby="company-addresses" className={section + ' border-t border-[#E8E6E1]'}>
+          <h2 id="company-addresses" className={heading}>Our offices</h2>
+          <OfficeAddresses />
         </section>
       </main>
       <Footer />

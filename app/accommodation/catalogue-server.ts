@@ -25,8 +25,22 @@ const propertyColumns = 'id,slug,payload,weekly_gbp'
 const roomColumns = 'id,slug,property_id,payload'
 export const cataloguePageSize = 12
 
+function hfsPriceIsStale(observedAt?: string) {
+  const observed = observedAt ? Date.parse(observedAt) : NaN
+  return !Number.isFinite(observed) || Date.now() - observed > 36 * 60 * 60 * 1000 || observed > Date.now() + 5 * 60 * 1000
+}
+
+function currentHfsProperty(property: Omit<AccommodationListingRecord, 'roomTypes'>) {
+  if (property.provider !== 'homes-for-students' || !hfsPriceIsStale(property.sourceObservedAt)) return property
+  return { ...property, propertyPriceFrom: null, propertyPriceLabel: null, propertyPriceConfidence: null }
+}
+
 function displayRoom(row: Pick<Room, 'id' | 'slug' | 'payload'>): AccommodationRoomRecord {
   const propertySlug = row.slug.split('--')[0]
+  if (propertySlug.startsWith('homes-for-students-') && hfsPriceIsStale(row.payload.sourceObservedAt)) {
+    return { ...row.payload, catalogueId: row.id, catalogueSlug: row.slug, priceFrom: null, priceLabel: null,
+      sourceRent: undefined, partnerOffers: [], status: 'unknown' }
+  }
   const room = { ...withVitaRoomPhoto(propertySlug, leevinRoomPhotos(propertySlug, row.payload)), catalogueId: row.id, catalogueSlug: row.slug }
   const pricedRoom = vitaRoomRate(propertySlug, withLewishamRoomDetails(propertySlug, room))
   if (pricedRoom !== room) return pricedRoom
@@ -53,7 +67,7 @@ async function propertyRecords(rows: Property[]) {
     }
     if (!data || data.length < batchSize) break
   }
-  return rows.map(row => ({ ...withLewishamPropertyDetails(vitaPropertyRate(withVitaPropertyPhotos(leevinPropertyDetails(row.payload)))), catalogueId: row.id, roomTypes: grouped.get(row.id) ?? [] }))
+  return rows.map(row => ({ ...withLewishamPropertyDetails(vitaPropertyRate(withVitaPropertyPhotos(leevinPropertyDetails(currentHfsProperty(row.payload))))), catalogueId: row.id, roomTypes: grouped.get(row.id) ?? [] }))
 }
 
 export async function catalogueProperty(slug: string) {
@@ -83,7 +97,7 @@ export async function catalogueRoom(slug: string): Promise<AccommodationRoomList
   if (parent.error) throw parent.error
   return {
     slug: data.slug,
-    property: { ...withLewishamPropertyDetails(vitaPropertyRate(withVitaPropertyPhotos(leevinPropertyDetails(parent.data.payload)))), catalogueId: parent.data.id, roomTypes: [] },
+    property: { ...withLewishamPropertyDetails(vitaPropertyRate(withVitaPropertyPhotos(leevinPropertyDetails(currentHfsProperty(parent.data.payload))))), catalogueId: parent.data.id, roomTypes: [] },
     room: displayRoom(data),
   }
 }
@@ -117,6 +131,9 @@ function compareWeekly(a: number | null, b: number | null, ascending: boolean) {
 }
 
 function propertyWeekly(row: Property & { weekly_gbp: number | null }) {
+  if (row.payload.provider === 'homes-for-students') {
+    return hfsPriceIsStale(row.payload.sourceObservedAt) ? null : row.payload.propertyPriceFrom ?? null
+  }
   if (row.payload.provider !== 'vita-student') return row.weekly_gbp
   const property = vitaPropertyRate(row.payload)
   return property.propertyPriceLabel?.startsWith('£') && property.propertyPriceLabel.includes('/week')
@@ -124,6 +141,7 @@ function propertyWeekly(row: Property & { weekly_gbp: number | null }) {
 }
 
 function roomWeekly(row: Pick<Room, 'slug' | 'payload'> & { weekly_gbp: number | null; ha_catalogue_properties: Pick<Property, 'payload'> }) {
+  if (row.ha_catalogue_properties.payload.provider === 'homes-for-students' && hfsPriceIsStale(row.payload.sourceObservedAt)) return null
   if (row.ha_catalogue_properties.payload.provider !== 'vita-student') return row.weekly_gbp
   const room = vitaRoomRate(row.slug.split('--')[0], row.payload)
   return room.priceLabel?.startsWith('£') && room.priceLabel.includes('/week') ? room.priceFrom : null
@@ -219,7 +237,7 @@ export async function catalogueRoomPage({ provider, city, query, page, sort }: F
   }
   const listings: AccommodationRoomListing[] = rows.map(row => ({
     slug: row.slug, room: displayRoom(row),
-    property: { ...withLewishamPropertyDetails(vitaPropertyRate(withVitaPropertyPhotos(leevinPropertyDetails(row.ha_catalogue_properties.payload)))), catalogueId: row.ha_catalogue_properties.id, roomTypes: [] },
+    property: { ...withLewishamPropertyDetails(vitaPropertyRate(withVitaPropertyPhotos(leevinPropertyDetails(currentHfsProperty(row.ha_catalogue_properties.payload))))), catalogueId: row.ha_catalogue_properties.id, roomTypes: [] },
   }))
   return { current, total, listings }
 }
