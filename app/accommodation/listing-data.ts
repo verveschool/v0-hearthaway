@@ -18,6 +18,7 @@ export { formatSourceAvailability, formatSourcePrice } from './presentation'
 export type PartnerRent = { amountMinor: number; currency: string; period: 'week' | 'month' | 'night' | 'term' }
 
 export type AccommodationRoomRecord = {
+  sourceObservedAt?: string
   cardCoverUrl?: string | null
   sourceRent?: PartnerRent
   partnerOffers?: Array<{
@@ -84,6 +85,7 @@ export type AccommodationPricingOption = {
 }
 
 export type AccommodationListingRecord = {
+  sourceObservedAt?: string
   redirectPropertySlug?: string
   cardCoverUrl?: string | null
   catalogueId?: string

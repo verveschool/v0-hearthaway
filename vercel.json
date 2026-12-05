@@ -5,5 +5,11 @@
       "integration/sturents-v2": false,
       "codex/hearthaway-canonical-landing-pages": false
     }
-  }
+  },
+  "crons": [
+    {
+      "path": "/api/cron/homes-for-students",
+      "schedule": "0 6 * * *"
+    }
+  ]
 }

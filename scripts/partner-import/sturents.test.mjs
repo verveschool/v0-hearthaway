@@ -269,3 +269,14 @@ test('scheduled entry produces existing importer review and skips an identical s
   const state = JSON.parse(await readFile(join(root, partner + '-sturents-state.json'), 'utf8'))
   assert.equal(state.observed_at, withdrawn.report.compared_with)
 })
+
+test('flexible snapshot accepts additions but rejects counts beyond the bound', async () => {
+  const client = {
+    summary: async () => summary,
+    properties: async () => page([listing('A'), listing('B')]),
+  }
+  const flexible = { partner, company_id: 'company', landlord_ids: ['A'], maximum_count: 3 }
+  const result = await captureSturents(client, flexible)
+  assert.equal(result[0].pages[0].properties.length, 2)
+  await assert.rejects(captureSturents(client, { ...flexible, maximum_count: 1 }), /total changed/)
+})

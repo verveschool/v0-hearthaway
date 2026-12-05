@@ -75,10 +75,12 @@ export async function captureSturents(client, operator) {
   if (!Array.isArray(summary) || summary.some(account => typeof account?.landlord !== 'string')) {
     throw new Error('Invalid StuRents V2 summary')
   }
-  const { company_id: company, landlord_ids: landlords, expected_count: expected } = operator
+  const { company_id: company, landlord_ids: landlords, expected_count: expected, maximum_count: maximum } = operator
+  const flexible = expected == null && Number.isSafeInteger(maximum) && maximum > 0
+  const limit = flexible ? maximum : expected
   if (typeof company !== 'string' || !company.trim() || !Array.isArray(landlords) || !landlords.length ||
       landlords.some(id => typeof id !== 'string' || !id.trim()) || new Set(landlords).size !== landlords.length ||
-      !Number.isSafeInteger(expected) || expected < 1) {
+      (!flexible && (!Number.isSafeInteger(expected) || expected < 1))) {
     throw new Error('Supply the reviewed StuRents company ID, landlord IDs and total property count')
   }
 
@@ -94,7 +96,7 @@ export async function captureSturents(client, operator) {
       const pagination = data?.pagination
       totalPages ??= pagination?.pages
       if (!/^2(?:\.0){0,2}$/.test(String(data?.version)) || !Array.isArray(data.properties) || !data.properties.length ||
-          !Number.isSafeInteger(totalPages) || totalPages < 1 || totalPages > expected ||
+          !Number.isSafeInteger(totalPages) || totalPages < 1 || totalPages > limit ||
           pagination?.pages !== totalPages || pagination.current !== page ||
           (page < totalPages ? pagination.next !== page + 1 : ![undefined, null, 0].includes(pagination.next))) {
         throw new Error('Incomplete or inconsistent StuRents V2 properties pagination')
@@ -111,7 +113,8 @@ export async function captureSturents(client, operator) {
     }
     accounts.push({ landlord, pages })
   }
-  if (accounts.flatMap(account => account.pages).reduce((sum, page) => sum + page.properties.length, 0) !== expected) {
+  const total = accounts.flatMap(account => account.pages).reduce((sum, page) => sum + page.properties.length, 0)
+  if (total < 1 || (flexible ? total > limit : total !== expected)) {
     throw new Error('StuRents property total changed; confirm the new count before importing')
   }
   return accounts
