@@ -3,6 +3,7 @@
   "git": {
     "deploymentEnabled": {
       "integration/sturents-v2": false,
+      "codex/hfs-sync-readiness": false,
       "codex/hearthaway-canonical-landing-pages": false
     }
   },
