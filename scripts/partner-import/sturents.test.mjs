@@ -113,6 +113,51 @@ test('numeric IDs in actual V2 responses use the same identity as documented str
   await assert.rejects(captureSturents(client, single), /Missing or repeated/)
 })
 
+test('shared request gate preserves Retry-After across client instances', async () => {
+  let time = Date.parse(observed)
+  const deadlines = new Map()
+  const attempts = []
+  const options = {
+    channel: 'fake-channel', key: 'fake-key', now: () => time,
+    requestGate: {
+      async claim(fingerprint) {
+        assert.match(fingerprint, /^[0-9a-f]{64}$/)
+        if (deadlines.get(fingerprint) > time) return false
+        deadlines.set(fingerprint, time + 15 * 60_000)
+        return true
+      },
+      async defer(fingerprint, until) { deadlines.set(fingerprint, Date.parse(until)) },
+    },
+    fetcher: async url => {
+      attempts.push(url.pathname)
+      if (url.pathname === '/api/summary') return new Response(null, { status: 429, headers: { 'Retry-After': '4800' } })
+      return Response.json(page([listing('A1')]))
+    },
+  }
+  await assert.rejects(sturentsClient(options).summary(), /rate limited/)
+  time += 60 * 60_000
+  await assert.rejects(sturentsClient(options).summary(), /cooldown/)
+  await sturentsClient(options).properties('A', 1)
+  assert.deepEqual(attempts, ['/api/summary', '/api/properties'])
+  time += 20 * 60_000
+  await assert.rejects(sturentsClient(options).summary(), /rate limited/)
+  assert.equal(attempts.at(-1), '/api/summary')
+  assert.equal(attempts.length, 3)
+})
+
+test('capture stops before exceeding the request budget, including the summary', async () => {
+  const requests = []
+  const client = {
+    summary: async () => { requests.push('summary'); return summary },
+    properties: async (landlord, index) => {
+      requests.push(landlord + index)
+      return page([listing(landlord + index)], index, landlord === 'A' ? 2 : 1)
+    },
+  }
+  await assert.rejects(captureSturents(client, { ...operator, maximum_requests: 3 }), /budget exceeded/)
+  assert.deepEqual(requests, ['summary', 'A1', 'A2'])
+})
+
 test('incomplete pages, duplicate IDs and revoked access never produce a complete capture', async () => {
   const single = { ...operator, landlord_ids: ['A'], expected_count: 2 }
   const client = { summary: async () => summary }

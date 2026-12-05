@@ -1,5 +1,30 @@
 # Homes for Students first live StuRents review
 
+## Production daily refresh
+
+Vercel calls `/api/cron/homes-for-students` once a day at 06:00 UTC. On Hobby it can run during the following 59 minutes. Apply the sync readiness migration before releasing code that calls its RPCs. Production requires `CRON_SECRET`, `STURENTS_CHANNEL_ID`, `STURENTS_CHANNEL_KEY`, `ACCOMMODATION_SUPABASE_URL`, and either `ACCOMMODATION_SUPABASE_SECRET_KEY` or `ACCOMMODATION_SUPABASE_SERVICE_ROLE_KEY`.
+
+The production pilot is limited to Atlas House, Hollingbury House and St Leonard’s House. Its budget is four upstream requests per run, matching the observed summary plus one properties page for each of the three reviewed landlord accounts. Additional pagination exceeds that budget and holds publication. Check the signed licence for request and volume limits, fees, and catalogue and image republication rights. Reconcile those rights with the provider config before widening the pilot.
+
+Review newly distributed accounts with Homes for Students. Preview the exact scope against the current canonical catalogue from a protected capture. Verify addresses, stable building and room IDs, slugs, rights, and withdrawal exclusions. Stage and approve new buildings before making them eligible for refresh, and update the route allowlist, SQL snapshot contract and request budget together. Keep other callers using this channel on the same request gate, or leave those callers off while the production cron owns polling. The standalone review script still uses its filesystem cache.
+
+Match the Vercel invocation to `last_started`, `last_success`, the returned snapshot ID and the property and room counts. Use the following read-only query for a daily health check. Alert on `needs_attention` after the cron window. A terminated invocation or a failure before it acquires the run claim can only be detected through the timestamps and Vercel logs.
+
+```sql
+select s.last_started, s.last_success, s.last_error,
+  s.last_success is null
+    or s.last_success < now() - interval '26 hours'
+    or s.last_error is not null
+    or (s.last_started > s.last_success and s.last_started < now() - interval '2 minutes')
+    as needs_attention
+from (values (true)) as singleton(id)
+left join catalogue_staging.sturents_hfs_sync_state s using (id);
+```
+
+After a failure, the last committed catalogue remains visible. Prices and offers are suppressed when their source observation passes 36 hours. Vercel does not retry failed cron invocations. Check the shared cooldown and any longer upstream `Retry-After` before an authorized recovery run.
+
+## Initial review record
+
 On 4 December 2026, StuRents confirmed that HearthAway is Live and the channel keys were regenerated. Homes for Students selects the accounts distributed to HearthAway. StuRents approved daily full requests, blocks identical requests within 15 minutes and refers request and volume limits to the signed API licence.
 
 [PR #146](https://github.com/verveschool/v0-hearthaway/pull/146) verified three buildings and 51 room types across three operator accounts against an empty catalogue baseline. The pilot is a comparison point. Review the current account selection and the upstream property record count independently. That count includes disabled records and differs from the number of buildings after grouping.
