@@ -24,6 +24,7 @@ const destinationLinks = [
 ]
 
 const accommodationLinks = [
+  { label: 'All Providers', href: '/providers' },
   { label: 'All Properties', href: '/accommodation' },
   { label: 'All Rooms', href: '/accommodation/rooms' },
   { label: 'Vita Student', href: '/providers/vita-student' },

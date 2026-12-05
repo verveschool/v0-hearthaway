@@ -1,3 +1,4 @@
+import { getCataloguePartner } from '../../partner-directory'
 import { catalogueProperty } from '../../catalogue-server'
 import { propertyPath } from '../../canonical'
 
@@ -141,6 +142,7 @@ export default async function PropertyDetailPage({
     : null
 
   const additionalImages = gallery.slice(1)
+  const provider = getCataloguePartner(property.provider)
   const mapQuery = property.provider === 'leevin-stay' && (!property.address || property.slug === 'leevin-faro-guest-house-faro') ? null : getDisplayAddress(property)
   const cityUniversities = getUniversitiesByCity(property.city)
 
@@ -224,7 +226,14 @@ export default async function PropertyDetailPage({
           {/* Property location and price */}
           <header>
             <p className="text-sm font-semibold text-[#00319D]">
-              {property.provider === 'leevin-stay' ? 'Leevin Stay' : [property.city, property.country].filter(Boolean).join(', ')}
+              {provider && (
+                <Link className="underline underline-offset-4" href={`/providers/${provider.slug}`}>
+                  {provider.name}
+                </Link>
+              )}
+              {property.provider !== 'leevin-stay' && (
+                <span>{provider && ' · '}{[property.city, property.country].filter(Boolean).join(', ')}</span>
+              )}
             </p>
 
             <p className="mt-3 text-lg font-bold text-[#00319D]">{property.propertyPriceLabel ? `From ${getCardPriceLabel(property.propertyPriceLabel)}` : 'Ask for a quote'}</p>

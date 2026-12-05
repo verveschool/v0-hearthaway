@@ -1,5 +1,6 @@
 import { catalogueCities, cataloguePageSize, cataloguePropertyPage, catalogueSearchParam, type CatalogueSearchParams } from './catalogue-server'
 
+import { getAccommodationPartner } from './partner-directory'
 import type { Metadata } from 'next'
 import { cache } from 'react'
 import { catalogueIndexAlternates } from './canonical'
@@ -17,7 +18,7 @@ const getPropertyPage = cache((provider: string | undefined, city: string | unde
 
 async function resolveCatalogue(params: CatalogueSearchParams) {
   const parsed = catalogueParameters(params)
-  const cities = await getCities(parsed.provider === 'neon-wood' ? 'neonwood' : parsed.provider)
+  const cities = await getCities(parsed.databaseProvider)
   const city = cities.find((item) => item.toLowerCase() === parsed.city?.toLowerCase()) ?? (parsed.city || 'all')
   const result = await getPropertyPage(parsed.databaseProvider, city === 'all' ? undefined : city, parsed.query, parsed.page, parsed.sort)
   return { ...parsed, cities, city, result }
@@ -34,9 +35,8 @@ function catalogueParameters(params: CatalogueSearchParams) {
   const page = catalogueSearchParam(params.page)
   const sort = catalogueSearchParam(params.sort)
   const legacyProvider = provider === 'neonhomes' || provider === 'neon-homes' || provider === 'neonwood' || provider === 'tannhaus'
-  const databaseProvider = provider === 'neon-wood'
-    ? 'neonwood'
-    : ['stacey', 'vita-student', 'iglu', 'study-inn', 'scraye', 'leevin-stay', 'homes-for-students'].find((value) => value === provider)
+  const partner = provider && getAccommodationPartner(provider)
+  const databaseProvider = partner ? partner.catalogueKey ?? partner.slug : undefined
   return { provider, city, query, page, sort, databaseProvider, legacyProvider }
 }
 

@@ -12,6 +12,32 @@ for (const [slug, provider] of [['iglu', 'iglu'], ['leevin-stay', 'leevin-stay']
   assert.ok(html.includes(`https://www.hearthaway.com/providers/${slug}`), `${slug} canonical`)
   assert.ok(!html.includes('fixture-iglu') || provider === 'iglu', `${slug} excludes Iglu`)
 }
+const homesForStudents = await page('/providers/homes-for-students')
+assert.equal(homesForStudents.response.status, 200)
+const hfsMain = homesForStudents.html.split('<main')[1].split('</main>')[0]
+const hfsLinks = new Set([...hfsMain.matchAll(/href="\/accommodation\/property\/([^"]+)"/g)].map((link) => link[1]))
+assert.deepEqual(hfsLinks, new Set([
+  'homes-for-students-atlas-house-exeter',
+  'homes-for-students-hollingbury-house-brighton',
+  'homes-for-students-st-leonards-house-lancaster',
+]))
+const profileIndex = await page('/providers')
+assert.equal(profileIndex.response.status, 200)
+const indexMain = profileIndex.html.split('<main')[1].split('</main>')[0]
+const profiles = [...indexMain.matchAll(/href="(\/providers\/[^"]+)"/g)].map((match) => match[1])
+assert.equal(new Set(profiles).size, profiles.length, 'One link per provider')
+assert.ok(profiles.includes('/providers/amber-student'))
+const leevin = await page('/providers/leevin-stay')
+const leevinMain = leevin.html.split('<main')[1].split('</main>')[0]
+const groups = [...leevinMain.matchAll(/<h3[^>]*>([^<]+)<\/h3>([\s\S]*?)(?=<h3|<\/section>)/g)]
+assert.deepEqual(groups.map((group) => group[1]), ['Cork', 'Dublin'])
+const propertyLinks = (group) => new Set([...group[2].matchAll(/href="\/accommodation\/property\/([^"]+)"/g)].map((link) => link[1]))
+assert.deepEqual(propertyLinks(groups[0]), new Set(Array.from({ length: 20 }, (_, i) => `fixture-leevin-cork-${i}`)))
+assert.deepEqual(propertyLinks(groups[1]), new Set(['fixture-leevin-stay']))
+const empty = await page('/providers/amber-student')
+assert.equal(empty.response.status, 200)
+assert.match(empty.html.replaceAll('<!-- -->', ''), /no Amber Student properties listed/)
+assert.ok(!empty.html.includes('fixture-leevin-stay'))
 assert.equal((await page('/providers/unknown-provider')).response.status, 404)
 const berlin = await page('/cities/berlin')
 assert.equal(berlin.response.status, 200)

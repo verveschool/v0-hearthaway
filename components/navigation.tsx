@@ -43,6 +43,7 @@ const navLinks: NavLink[] = [
     label: 'Accommodation',
     href: '/accommodation',
     dropdown: [
+      { label: 'All Providers', href: '/providers' },
       { label: 'All Properties', href: '/accommodation' },
       { label: 'All Rooms', href: '/accommodation/rooms', dividerAfter: true },
       { label: 'Vita Student', href: '/providers/vita-student' },
