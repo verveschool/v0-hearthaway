@@ -14,6 +14,8 @@ export async function prepareCardCovers(root) {
   const urls = [...new Set(cards.flatMap(card => card.images).filter(Boolean))]
   const cachePath = path.join(root, '.next/cache/legacy-image-fingerprints.json')
   const cache = await readFile(cachePath, 'utf8').then(JSON.parse).catch(() => ({}))
+  const checkedIn = JSON.parse(await readFile(path.join(root, 'app/accommodation/legacy-card-covers.json'), 'utf8'))
+  const previous = new Map(Object.values(checkedIn).filter(Boolean).map(cover => [cover.url, cover.fingerprint]))
   const fingerprints = new Map()
   let cursor = 0
   async function worker() {
@@ -27,13 +29,16 @@ export async function prepareCardCovers(root) {
           if (cache[url]) { fingerprints.set(url, cache[url]); continue }
           const thumbnail = new URL(url)
           if (thumbnail.hostname === 'cdn.brandfolder.io') thumbnail.searchParams.set('width', '384')
-          bytes = (await downloadImage(thumbnail.href, { allowedHosts: ['cdn.brandfolder.io', 'assets.scraye.com'], timeoutMs: 5000 })).bytes
+          if (thumbnail.hostname === 'www.vitastudent.com') thumbnail.searchParams.set('w', '384')
+          bytes = (await downloadImage(thumbnail.href, { allowedHosts: ['cdn.brandfolder.io', 'assets.scraye.com', 'www.vitastudent.com'], timeoutMs: 5000 })).bytes
         }
         const pixels = await sharp(bytes).rotate().resize(96, 96, { fit: 'contain' }).removeAlpha().toColourspace('srgb').raw().toBuffer()
         const hash = createHash('sha256').update(pixels).digest('hex')
         fingerprints.set(url, hash)
         if (!url.startsWith('/')) cache[url] = hash
       } catch (error) {
+        const temporary = error.retryable || ['DNS_FAILED', 'NETWORK_FAILED'].includes(error.code)
+        if (temporary && previous.has(url)) fingerprints.set(url, previous.get(url))
         console.warn('Cover candidate unavailable:', url, error.code ?? error.name)
       }
     }

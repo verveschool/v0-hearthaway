@@ -1,0 +1,20 @@
+{
+  "slug": "homes-for-students",
+  "name": "Homes for Students",
+  "source_type": "sturents-v2",
+  "source_format": "hearthaway-manifest-v1",
+  "listing_hosts": ["sturents.com"],
+  "image_hosts": ["public.sturents.com"],
+  "withdrawn_properties": [
+    { "name": "Ashton House", "city": "Manchester" },
+    { "name": "Beaverbank Place", "city": "Edinburgh" },
+    { "name": "Firhill Court", "city": "Glasgow" }
+  ],
+  "active": false,
+  "permission": {
+    "reference": "StuRents Channel Manager onboarding confirmed in HearthAway Gmail thread 19fd152bbab273ee. Review backend staging and image rights before enabling.",
+    "can_import": false,
+    "can_copy_images": false,
+    "can_republish": false
+  }
+}

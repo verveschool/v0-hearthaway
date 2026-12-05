@@ -1,5 +1,6 @@
 'use client'
 
+import { hearthAwayContact } from '@/lib/contact-details'
 import Navigation from '@/components/navigation'
 import PageBanner from '@/components/page-banner'
 import Footer from '@/components/footer'
@@ -55,7 +56,9 @@ export default function PartnershipsPage() {
               We help education partners stay focused on admissions and student success while HearthAway handles the housing journey.
             </p>
             <a
-              href="https://wa.me/919999965742"
+              href={hearthAwayContact.phone.whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
               className="inline-flex rounded-xl bg-white px-8 py-4 font-bold text-[#00319D] transition hover:bg-[#F2F2F2]"
             >
               Let’s Talk

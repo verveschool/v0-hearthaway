@@ -1,0 +1,17 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "git": {
+    "deploymentEnabled": {
+      "integration/sturents-v2": false,
+      "codex/hfs-sync-readiness": false,
+      "codex/hearthaway-canonical-landing-pages": false,
+      "codex/atlas-house-listing": false
+    }
+  },
+  "crons": [
+    {
+      "path": "/api/cron/homes-for-students",
+      "schedule": "0 6 * * *"
+    }
+  ]
+}

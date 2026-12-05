@@ -4,7 +4,6 @@ import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import Navigation from '@/components/navigation'
 import Footer from '@/components/footer'
-import { PRICE_AVAILABILITY_NOTICE } from '@/app/accommodation/presentation'
 import {
   AddRoomToShortlistForm,
   CreateShortlistForm,
@@ -19,10 +18,7 @@ import {
 } from '@/components/account/forms'
 import { createClient } from '@/lib/supabase/server'
 import { StudentJourneyForms } from '@/components/account/student-journey-forms'
-import {
-  accommodationRoomListings,
-  getAccommodationRoomBySlug,
-} from '@/app/accommodation/listing-data'
+import { catalogueRoom } from '@/app/accommodation/catalogue-server'
 
 export const metadata: Metadata = {
   title: 'My HearthAway Account',
@@ -236,10 +232,19 @@ export default async function AccountPage({
     ),
   }
 
+  const referencedSlugs = [...new Set([
+    ...(savedResult.data ?? []).map(item => item.room_slug),
+    ...(shortlistItemsResult.data ?? []).map(item => item.room_slug),
+    ...(recommendationResult.data ?? []).map(item => item.room_slug),
+    ...(bookingResult.data ?? []).map(item => item.room_slug),
+  ].filter((slug): slug is string => Boolean(slug)))]
+  const resolvedRooms = await Promise.all(referencedSlugs.map(slug => catalogueRoom(slug)))
+  const roomBySlug = new Map(resolvedRooms.filter(room => room !== null).map(room => [room.slug, room]))
+
   const savedRooms = (savedResult.data ?? [])
     .map((saved) => ({
       ...saved,
-      room: getAccommodationRoomBySlug(saved.room_slug),
+      room: roomBySlug.get(saved.room_slug) ?? null,
     }))
     .filter((item) => item.room)
 
@@ -254,7 +259,7 @@ export default async function AccountPage({
   const recommendations = (recommendationResult.data ?? [])
     .map((item) => ({
       ...item,
-      room: getAccommodationRoomBySlug(item.room_slug),
+      room: roomBySlug.get(item.room_slug) ?? null,
     }))
     .filter((item) => item.room)
 
@@ -274,10 +279,6 @@ export default async function AccountPage({
   )
 
   const advisor = advisorResult.data?.[0] ?? null
-
-  const roomBySlug = new Map(
-    accommodationRoomListings.map((room) => [room.slug, room])
-  )
 
   const serviceNames = new Map(
     serviceCatalog.map((service) => [service.slug, service.name])
@@ -377,7 +378,6 @@ export default async function AccountPage({
           {recommendations.length > 0 ? (
             <section className="mt-6 rounded-2xl border border-[#E8E6E1] bg-white p-6 sm:p-8">
               <SectionHeading title="Advisor room recommendations" />
-              <p className="mb-4 text-xs leading-relaxed text-[#6B6860]">{PRICE_AVAILABILITY_NOTICE}</p>
 
               <div className="grid gap-3 sm:grid-cols-2">
                 {recommendations.map(

@@ -1,13 +1,13 @@
 {
-  "checked_on": "2026-11-27",
+  "checked_on": "2026-12-02",
   "homepage": "https://www.hearthaway.com/",
   "scope": "Current homepage providers and repository source adapters; not a contract register.",
   "priority_order": [
     "scraye",
     "campus-living-villages",
-    "housing-anywhere"
+    "homes-for-students"
   ],
-  "priority_basis": "Initial integration order is Scraye, Campus Living Villages, then HousingAnywhere. Existing source adapters form the next review tier. Remaining operators share a readiness tier, followed by marketplaces and institutional scope checks.",
+  "priority_basis": "Latest owner direction supersedes the original queue: keep Scraye and Campus Living Villages in the active first wave; add TPP Housing and the smaller direct operators to the current website-acquisition queue; keep UniPlaces, HousingAnywhere and the very large hostel marketplace deferred until the end. Homes for Students is being prepared through StuRents Channel Manager V2, subject to live account and permission verification. This directory is not a contract register.",
   "partners": [
     {
       "slug": "study-inn",
@@ -55,9 +55,17 @@
       "kind": "operator",
       "website": "https://homesforstudents.co.uk/",
       "homepage_listed": true,
-      "priority_tier": "operator_backlog",
+      "priority_tier": "api_in_progress",
       "first_import_order": null,
-      "provider_key": "homes-for-students"
+      "provider_key": "homes-for-students",
+      "source_route": "StuRents Channel Manager V2 API; account mapping and server credentials pending",
+      "current_source_dependencies": [
+        "server-side StuRents channel credentials",
+        "verified company ID and approved landlord IDs",
+        "independently confirmed complete property count",
+        "verified image host and image-copy permission",
+        "backend partner registration and permission review"
+      ]
     },
     {
       "slug": "autumn-rooms",
@@ -75,13 +83,14 @@
       "kind": "marketplace",
       "website": "https://housinganywhere.com/",
       "homepage_listed": true,
-      "priority_tier": "first_import",
-      "first_import_order": 3,
+      "priority_tier": "deferred_by_owner",
+      "first_import_order": null,
       "provider_key": "housing-anywhere",
       "relationship_status": "owner_confirmed_existing_corporate_partner",
       "inventory_access_status": "corporate_affiliate_agreement_active_feed_addendum_draft_received",
       "source_route": "Outbound marketplace inventory feed promised in existing partner thread",
       "current_source_dependencies": [
+        "deferred by latest owner direction until smaller direct providers are complete",
         "feed-use addendum finalization in existing thread",
         "outbound feed endpoint and schema",
         "image CDN hostnames and referral URL fields"
@@ -94,7 +103,7 @@
       "kind": "marketplace",
       "website": "https://www.uniplaces.com/",
       "homepage_listed": true,
-      "priority_tier": "marketplace_backlog",
+      "priority_tier": "deferred_by_owner",
       "first_import_order": null,
       "provider_key": "uniplaces"
     },
@@ -345,6 +354,42 @@
       "status": "source_directory_only",
       "homepage_listed": false,
       "priority": "verify_relationship"
+    }
+  ],
+  "owner_requested_additions": [
+    {
+      "slug": "tpp-housing",
+      "name": "TPP Housing",
+      "kind": "operator",
+      "website": null,
+      "homepage_listed": false,
+      "priority_tier": "owner_requested_website_acquisition",
+      "provider_key": "tpp-housing",
+      "relationship_status": "owner_named_identity_pending",
+      "inventory_access_status": "not_verified",
+      "source_route": "Website-based listing acquisition intended; official provider URL and exact identity still to be confirmed",
+      "current_source_dependencies": [
+        "confirm exact provider identity and official website",
+        "verify countersigned agreement and listing/image reuse scope",
+        "identify complete inventory source, stable IDs and pagination"
+      ]
+    }
+  ],
+  "deferred_scope": [
+    {
+      "name": "HousingAnywhere",
+      "provider_key": "housing-anywhere",
+      "reason": "Explicitly deferred by latest owner direction; retain feed work for the final phase."
+    },
+    {
+      "name": "UniPlaces",
+      "provider_key": "uniplaces",
+      "reason": "Explicitly deferred by latest owner direction."
+    },
+    {
+      "name": "Large hostel inventory marketplace",
+      "provider_key": null,
+      "reason": "Owner described 100k+ inventory; exact provider identity is not yet confirmed."
     }
   ]
 }

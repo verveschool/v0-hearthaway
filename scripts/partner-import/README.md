@@ -4,7 +4,7 @@ Import a complete authorized portfolio and its property/room images with one bat
 
 ## Current scope
 
-The priority order is Scraye, Campus Living Villages, then HousingAnywhere. The owner has confirmed existing working agreements/inventory-sharing discussions with these partners and that they have asked HearthAway to list their inventory. Treat them as existing relationships, not prospects. `partners.json` records the 30 providers advertised on the HearthAway homepage, the five existing source adapters in this repository, and the extra Amber Student entry found only in the repository's partner directory. Backlog tiers are an operational queue, not a statement about contract status.
+The current owner priority is Scraye and Campus Living Villages first, followed by TPP Housing and the smaller direct operators. Homes for Students is being prepared through the StuRents Channel Manager V2 API, subject to live account and permission verification. UniPlaces and HousingAnywhere, plus the very large hostel marketplace whose identity is still to be confirmed, are explicitly deferred until the end. This latest direction supersedes the original importer queue. `partners.json` records the 30 providers advertised on the HearthAway homepage, the five existing source adapters in this repository, the extra Amber Student entry found only in the repository's partner directory, and TPP Housing as a separately owner-requested addition. Backlog tiers are an operational queue, not a statement about contract status.
 
 Configure the intended Supabase catalogue project explicitly. Imports must preserve existing canonical property and room IDs and public slugs.
 
@@ -48,6 +48,56 @@ HousingAnywhere's file adapter accepts a partner-delivered outbound JSON export 
 To stage on an approved server, use the same command with `stage` and the server-only environment settings documented below. The private bucket and backend partner host allowlists must be configured in that environment. Use the existing stage CLI with the captured manifest for an exact retry. No command here publishes. Never use the historical catalogue promotion script for partner imports.
 
 When projecting a reviewed record, map the selected offer to room.sourceRent with amountMinor, currency and period. Use partnerOffers for each separate contract, retain original photo qualifications privately in the source capture, and use reviewed Supabase Storage URLs for coverImage, gallery and room images. Retain existing catalogue UUIDs, room relationships and editorial fields. The public promotion transaction still requires implementation and review.
+
+## StuRents Channel Manager V2
+
+Homes for Students uses the same batch command and private staging pipeline as other partners.
+The adapter sends only GET requests to the [V2 summary](https://sturents.com/software/developer/channel-summary?version=2)
+and [V2 properties](https://sturents.com/software/developer/properties-list?version=2) endpoints.
+The [general Channel Manager specification](https://api-spec.sturents.com/channel.html) currently describes V3.
+V2 signing follows the [StuRents V2 client](https://github.com/sturents/api-php/blob/2.0.40/src/ChannelClient.php).
+
+StuRents confirmed that HearthAway is Live, the channel keys were regenerated, and Homes for Students can select
+the distributed accounts. Confirm the actual account selection in Channel Manager before using the feed.
+Use the [first live review runbook](../../docs/sturents-first-live-import.md) for the private operator JSON, secure
+commands, daily schedule, acceptance checks and staging permissions. Daily review uses complete snapshots;
+StuRents V2 has no incremental fetch mode.
+
+One job at a time owns the private directory. If a process is killed, confirm the worker has exited before removing
+the empty `.sturents.lock` directory. A persisted request cache prevents repeats for at least 15 minutes and
+honours a longer HTTP `Retry-After` on 429. The next scheduled run can resume after the cooldown. Review the expected
+count if inventory changes and review the account list if access changes.
+
+Each run saves `sturents-source.json`, `manifest.json`, `review.json`, `changes.json` and `snapshot-review.json`
+as it reaches those steps. The change report compares normalized property hashes with the previous successful run
+in the same account scope, ignoring observation timestamps. The snapshot review also records room and offer removals,
+price changes, rates held from public use and withdrawn-property matches. A withdrawal match blocks the batch and
+preserves the prior checkpoint. Missing IDs are review candidates. Full snapshots remain the staging input, and
+identical successful batches skip restaging against the same target and baseline matches. On staging failure,
+retry its saved manifest with the existing `stage --resume` command after reviewing the matching snapshot evidence.
+Keep source captures and the request cache in private storage. Remove obsolete run directories using the operator's
+retention policy.
+
+The mapping uses the landlord and property IDs for source identity and scopes room IDs to the property. V2 PBSA
+records can describe a room type, so a listing-scoped unit represents records with no individual room details.
+For a reviewed single-building landlord account, the private operator JSON can include a `buildings` array.
+Each entry supplies the `landlord`, a stable `building_id`, `name`, `postcode`, `road_name` and `property_number`
+(use an empty string if StuRents has no number). On each capture, the adapter verifies the mapped address before
+grouping PBSA records into one property. The upstream count still covers every record. Room identity retains the
+source listing ID and individual room ID where present, with photos attached to their source room. Unmapped
+same-address records continue through duplicate review. Contract IDs use the title, dates and minimum term
+because the V2 response does not document a durable ID. Collisions are held for review, and edits to those identifying
+fields can produce a new offer ID. Dated offers retain GB/GBP weekly per-person rent, source stock and restrictions.
+Positive aggregate stock can establish availability for a room-type unit. Availability of an individually named room
+remains unknown when V2 supplies only aggregate stock. Ordered property photos use the original URLs and captions.
+Optional booking URLs, 360 photos, and unmapped fields remain in the private source capture. The manifest source
+URL locates the private API record and is unsuitable as a public referral URL.
+
+For an approved test environment, `batch.mjs stage` uses the existing backend partner registration, permissions and
+image allowlists. The shipped Homes for Students configuration is inactive and its image host must be confirmed against
+the authorized feed. To add an operator, add a standard partner config with `source_type: "sturents-v2"` and the
+operator's approved hosts, then supply a separate private account mapping. GB/GBP is the scope of this mapping.
+Live distribution requires separate confirmation with StuRents.
 
 ## Run the offline pilot now
 
@@ -131,7 +181,9 @@ Operate the MVP as a supervised CLI. Its cooperative lease has serialized heartb
 |---|---|---|
 | Scraye | Authorized agent export or agreed outbound feed | Stable listing and room IDs; rental versus sale; original monthly rent; source referral URL; image reuse scope. Agent brochure sharing and inbound bulk listing uploads are different capabilities. |
 | Campus Living Villages | Partner spreadsheet/feed and image pack, or expressly permitted extraction | Village, room type, academic year, contract length, eligibility, weekly rent and availability. A public UK directory is not a confirmed HearthAway allotment. |
-| HousingAnywhere | Contracted outbound marketplace inventory feed | Listing scope, monthly rent/fees, availability/deletion semantics, images and tracked booking links. Do not implement the inbound JSON feed at developers.housinganywhere.com as an inventory export. |
+| TPP Housing | Website-based acquisition intended; official source not yet identified | Confirm exact provider identity and official URL, then verify complete inventory, stable IDs, terms, image reuse and referral links before implementing. |
+| HousingAnywhere | Contracted outbound marketplace inventory feed; deferred by latest owner direction | Revisit only in the final phase. Confirm feed-use addendum, endpoint/schema, availability/deletion semantics, image hosts and tracked booking links. Do not implement the inbound JSON feed at developers.housinganywhere.com as an inventory export. |
+| UniPlaces | Marketplace / website; deferred by latest owner direction | Revisit only in the final phase after the smaller direct operators are complete and inventory/rights are verified. |
 
 ## Publication gate and scaling
 

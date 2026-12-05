@@ -8,7 +8,7 @@ const sourceLink = 'rounded-sm font-semibold text-primary underline decoration-p
 function SourceLink({ source }: { source: GuideSource }) {
   return source.href.startsWith('/')
     ? <Link href={source.href} className={sourceLink}>{source.label}</Link>
-    : <a href={source.href} className={sourceLink}>{source.label}</a>
+    : <a href={source.href} target="_blank" rel="noopener noreferrer" className={sourceLink}>{source.label}</a>
 }
 
 function References({ sources, ids }: { sources: GuideSource[]; ids: string[] }) {

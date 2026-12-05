@@ -1,12 +1,17 @@
 import type { MetadataRoute } from 'next'
 import { countries } from '@/lib/country-data'
 import { cities, universities } from '@/lib/place-data'
+import { accommodationPartners } from '@/app/accommodation/partner-directory'
 import { getMovingAbroadHref, movingAbroadArticles } from '@/lib/moving-abroad-data'
-import { accommodationListings, accommodationRoomListings } from '@/app/accommodation/listing-data'
+import { cataloguePublishedSlugs } from '@/app/accommodation/catalogue-server'
 
-const baseUrl = 'https://hearthaway.com'
+import { siteOrigin } from '@/lib/site-origin'
+import { propertyPath, roomPath } from '@/app/accommodation/canonical'
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const dynamic = 'force-dynamic'
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const { propertySlugs, roomSlugs } = await cataloguePublishedSlugs()
   const staticRoutes = [
     '',
     '/universities',
@@ -18,6 +23,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/accommodation',
     '/accommodation/rooms',
     '/partners',
+    '/providers',
+    ...accommodationPartners.map(({ slug }) => `/providers/${slug}`),
     '/careers',
     '/contact',
     '/privacy',
@@ -30,8 +37,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const cityRoutes = cities.map((city) => `/cities/${city.slug}`)
   const universityRoutes = universities.map((university) => `/universities/${university.slug}`)
   const accommodationRoutes = [
-    ...accommodationListings.map((property) => `/accommodation/property/${property.slug}`),
-    ...accommodationRoomListings.map((room) => `/accommodation/rooms/${room.slug}`),
+    ...propertySlugs.map((slug) => propertyPath(slug)),
+    ...roomSlugs.map((slug) => roomPath(slug)),
   ]
 
   const allRoutes = Array.from(new Set([
@@ -44,7 +51,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ]))
 
   return allRoutes.map((route) => ({
-    url: `${baseUrl}${route}`,
+    url: `${siteOrigin}${route}`,
     lastModified: resourceDates.has(route) ? resourceDates.get(route) : new Date(),
     changeFrequency: route === '' ? 'weekly' : 'monthly',
     priority: route === '' ? 1 : route.startsWith('/accommodation') ? 0.9 : route.startsWith('/universities') || route.startsWith('/cities') ? 0.8 : 0.7,

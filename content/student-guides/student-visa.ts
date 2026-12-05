@@ -6,7 +6,7 @@ export const studentVisa: ReviewedGuide = {
   title: 'How to check financial evidence for a student visa',
   description: 'Separate visa evidence from your living budget and check the right application and arrival steps for your route.',
   topic: 'Before departure',
-  reviewedOn: '2026-11-27',
+  reviewedOn: '2026-12-04',
   related: ['pre-arrival-checklist', 'real-cost-abroad', 'first-week', 'uae-visa-sponsorship'],
   body: {
     introduction: `Before you move money or pay a housing deposit, check two figures: what your visa route asks you to prove and what you’ll actually spend. You can have enough for the visa and still come up short at move-in. You can also have enough for the move but hold the money in a way the visa rules do not accept.
@@ -41,11 +41,11 @@ For cash flow, note the date the loan or award will be released, where it will g
       {
         id: 'uk-student-route',
         title: 'United Kingdom: check the CAS and the bank-fund dates',
-        prose: `For the UK Student route, start with the Confirmation of Acceptance for Studies (CAS), which records relevant course fees and study details. For applications where this requirement applies, GOV.UK lists £1,529 per month in London and £1,171 per month outside London, up to nine months, as checked on 27 November 2026. Use the rate for where you study, even if you plan to live elsewhere. Check allowed offsets and any separate requirements if dependants can apply. The route includes circumstances in which you need not submit financial evidence upfront. The nationality-based document arrangement can still allow UKVI to ask for evidence, so read the eligibility and evidence instructions rather than assuming the underlying requirement disappears.
+        prose: `For the UK Student route, start with the Confirmation of Acceptance for Studies (CAS), which records relevant course fees and study details. For applications where this requirement applies, GOV.UK lists £1,570 per month in London and £1,203 per month outside London, up to nine months, as checked on 4 December 2026. Use the rate for where you study, even if you plan to live elsewhere. Check allowed offsets and any separate requirements if dependants can apply. The route includes circumstances in which you need not submit financial evidence upfront. The nationality-based document arrangement can still allow UKVI to ask for evidence, so read the eligibility and evidence instructions rather than assuming the underlying requirement disappears.
 
 Where the personal bank-funds rule applies, the required balance usually has to be held for at least 28 consecutive days and the end of the evidence period must be within 31 days before the application. The lowest balance in the relevant period matters, rather than just the last day's balance. Keep a cushion for routine deductions and currency changes. Check exactly what the official guidance accepts from a parent or other account holder and which documents accompany the statement.
 
-Illustration using the published outside-London rate checked on the review date: if nine months of maintenance apply, £1,171 × 9 is £10,539. If the relevant outstanding tuition shown on the CAS is £6,000, the example total is £16,539 before any allowed offset or additional requirement. Paying £1,000 from the account towards an unrelated accommodation deposit could take the balance below the intended evidence amount. Recheck the official rule before treating a housing receipt as an offset. This arithmetic illustrates the evidence calculation, while the separate personal budget still needs full rent, utilities and other costs.`,
+Illustration using the published outside-London rate checked on the review date: if nine months of maintenance apply, £1,203 × 9 is £10,827. If the relevant outstanding tuition shown on the CAS is £6,000, the example total is £16,827 before any allowed offset or additional requirement. Paying £1,000 from the account towards an unrelated accommodation deposit could take the balance below the intended evidence amount. Recheck the official rule before treating a housing receipt as an offset. This arithmetic illustrates the evidence calculation, while the separate personal budget still needs full rent, utilities and other costs.`,
         sources: [s.ukVisaAmounts.id, s.ukVisaFunds.id],
       },
       {

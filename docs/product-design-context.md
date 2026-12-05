@@ -67,6 +67,8 @@ The property index filters providers before passing a reduced public data shape 
 
 Legacy `/accommodation/[slug]` routes resolve known property or room slugs and redirect to their canonical detail paths: [legacy resolver](../app/accommodation/[slug]/page.tsx).
 
+On 4 December 2026, the owner requested the STACEY page structure for every accommodation provider. The [provider directory](../app/providers/page.tsx) links each partner to a dedicated profile. The [shared profile](../app/providers/[slug]/page.tsx) introduces the provider and groups its public catalogue properties by city. Partners without published properties keep a profile with an empty listing section.
+
 ### Advisory intake and follow-up
 
 - The matching form and public housing chat post to `/api/get-matched`. The chat answers common questions using predefined guidance. Students who request an advisor can send their destination, move-in timing, budget, contact details and recent questions to the same enquiry inbox.

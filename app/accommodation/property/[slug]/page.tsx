@@ -1,12 +1,13 @@
-import RoomTerms from '@/components/accommodation/room-terms'
+import { getCataloguePartner } from '../../partner-directory'
 import { catalogueProperty } from '../../catalogue-server'
+import { propertyPath } from '../../canonical'
 
 import { cardCover } from '../../card-cover'
 import CardGallery from '@/components/accommodation/card-gallery'
 import CatalogueImage from '@/components/accommodation/catalogue-image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { notFound } from 'next/navigation'
+import { notFound, permanentRedirect } from 'next/navigation'
 import { ArrowLeft, Building2, MapPin } from 'lucide-react'
 import Navigation from '@/components/navigation'
 import PageBanner from '@/components/page-banner'
@@ -16,7 +17,7 @@ import {
   accommodationListings,
   getAccommodationRoomSlug,
 } from '../../listing-data'
-import { PRICE_AVAILABILITY_NOTICE } from '../../presentation'
+import { PRICE_AVAILABILITY_NOTICE, getCardPriceLabel, photoNotice } from '../../presentation'
 
 export function generateStaticParams() {
   return []
@@ -83,6 +84,7 @@ export async function generateMetadata({
   return {
     title,
     description,
+    alternates: { canonical: propertyPath(property.slug) },
     openGraph: {
       title,
       description,
@@ -130,6 +132,7 @@ export default async function PropertyDetailPage({
   const property = await getProperty(slug)
 
   if (!property) notFound()
+  if (property.slug !== slug) permanentRedirect(propertyPath(property.slug))
 
   const gallery = getPropertyImages(property)
   const primaryImage = gallery[0] ?? null
@@ -139,7 +142,8 @@ export default async function PropertyDetailPage({
     : null
 
   const additionalImages = gallery.slice(1)
-  const mapQuery = getDisplayAddress(property)
+  const provider = getCataloguePartner(property.provider)
+  const mapQuery = property.provider === 'leevin-stay' && (!property.address || property.slug === 'leevin-faro-guest-house-faro') ? null : getDisplayAddress(property)
   const cityUniversities = getUniversitiesByCity(property.city)
 
   const mentionedUniversityNames = cityUniversities
@@ -188,7 +192,7 @@ export default async function PropertyDetailPage({
   const wholeHome = property.inventoryKind === 'whole-home'
   const pageLinks = [
     ['overview', 'Property overview'],
-    ['rooms', wholeHome ? 'Homes and pricing' : 'Room types and pricing'],
+    ['rooms', wholeHome ? 'Homes and pricing' : 'Accommodation and pricing'],
     ...(property.amenities.length || property.inclusions.length || property.contractTerms.length
       ? [['amenities', 'Amenities and inclusions']]
       : []),
@@ -206,7 +210,7 @@ export default async function PropertyDetailPage({
         <PageBanner
           title={property.name}
           action={property.roomTypes.length
-            ? { label: wholeHome ? 'See homes and prices' : 'See room types and prices', href: '#rooms' }
+            ? { label: wholeHome ? 'See homes and prices' : 'See accommodation and prices', href: '#rooms' }
             : { label: 'See the location', href: '#location' }}
         />
         <div className="mx-auto flex max-w-7xl flex-col gap-6 px-5 py-8 sm:px-6 lg:px-8 lg:py-12">
@@ -223,12 +227,19 @@ export default async function PropertyDetailPage({
           {/* Property location and price */}
           <header>
             <p className="text-sm font-semibold text-[#00319D]">
-              {[property.city, property.country].filter(Boolean).join(', ')}
+              {provider && (
+                <Link className="underline underline-offset-4" href={`/providers/${provider.slug}`}>
+                  {provider.name}
+                </Link>
+              )}
+              {property.provider !== 'leevin-stay' && (
+                <span>{provider && ' · '}{[property.city, property.country].filter(Boolean).join(', ')}</span>
+              )}
             </p>
 
-            <p className="mt-3 text-lg font-bold text-[#00319D]">From {property.propertyPriceLabel}</p>
+            <p className="mt-3 text-lg font-bold text-[#00319D]">{property.propertyPriceLabel ? `From ${getCardPriceLabel(property.propertyPriceLabel)}` : 'Ask for a quote'}</p>
 
-            {property.address ? (
+            {property.address || property.provider === 'leevin-stay' ? (
               <p className="mt-4 flex items-start gap-2 text-sm leading-relaxed text-[#6B6860] sm:text-base">
                 <MapPin
                   aria-hidden="true"
@@ -263,7 +274,8 @@ export default async function PropertyDetailPage({
               </p>
             </div>
           )}
-          {property.imageDisclaimer ? <p className="rounded-xl bg-[#FFF9E8] px-4 py-3 text-sm leading-relaxed text-[#6B4B00]">{property.imageDisclaimer}</p> : null}
+          {property.imageDisclaimer ? <p className="rounded-xl bg-[#FFF9E8] px-4 py-3 text-sm leading-relaxed text-[#6B4B00]">{photoNotice(property.imageDisclaimer)}</p> : null}
+          {!property.imageDisclaimer && property.roomTypes.some(room => room.imageDisclaimer) ? <p className="rounded-xl bg-[#FFF9E8] px-4 py-3 text-sm text-[#6B4B00]">Some unit photographs are illustrative. Check the notice on each unit.</p> : null}
 
           {/* Property content and sticky sidebar */}
           <div className="grid gap-6 lg:grid-cols-[minmax(0,1.6fr)_minmax(280px,0.7fr)]">
@@ -279,7 +291,7 @@ export default async function PropertyDetailPage({
                   </p>
                 ) : (
                   <p className="text-sm leading-relaxed text-[#6B6860]">
-                    Explore the room options and practical details for this property.
+                    Explore the accommodation options and practical details for this property.
                   </p>
                 )}
 
@@ -293,7 +305,7 @@ export default async function PropertyDetailPage({
                       )
 
                       const photoLabel = (room
-                        ? room.imageLabels?.[image] ?? `${room.name} room${room.priceLabel ? ` · ${room.priceLabel}` : ''}`
+                        ? room.imageLabels?.[image] ?? `${room.name} room${getCardPriceLabel(room.priceLabel) ? ` · ${getCardPriceLabel(room.priceLabel)}` : ''}`
                         : property.galleryLabels?.[image] ??
                           `${property.name} property photo`)
 
@@ -326,8 +338,9 @@ export default async function PropertyDetailPage({
                 ) : null}
               </Section>
 
-              {/* Room types and pricing */}
-              <Section id="rooms" title={wholeHome ? "Homes and pricing" : "Room types and pricing"}>
+              {/* Accommodation and pricing */}
+              <Section id="rooms" title={wholeHome ? 'Homes and pricing' : 'Accommodation and pricing'}>
+                <p className="text-xs leading-relaxed text-[#6B6860]">{PRICE_AVAILABILITY_NOTICE}</p>
                 {property.roomTypes.length ? (
                   <>
                     <div className="mt-5 grid gap-4 md:grid-cols-2">
@@ -345,10 +358,11 @@ export default async function PropertyDetailPage({
                             </div>
                           ) : (
                             <div className="flex aspect-[16/10] items-center justify-center bg-[#F7F6F3] px-4 text-center text-sm text-[#6B6860]">
-                              {wholeHome ? "Home photos coming soon" : "Room photos coming soon"}
+                              {wholeHome ? 'Home photos coming soon' : 'Photos coming soon'}
                             </div>
                           )}
 
+                          {room.imageDisclaimer ? <p className="bg-[#FFF9E8] px-4 py-2 text-xs text-[#6B4B00]">{photoNotice(room.imageDisclaimer)}</p> : null}
                           <div className="p-5">
                             <h3 className="font-heading text-lg font-extrabold text-[#1A1A1A]">
                               {room.name}
@@ -358,20 +372,13 @@ export default async function PropertyDetailPage({
                               href={`/accommodation/rooms/${slug}`}
                               className="mt-1 inline-flex text-sm font-semibold text-[#00319D] underline-offset-4 hover:underline"
                             >
-                              {wholeHome ? "View home details" : "View room details"}
+                              {wholeHome ? 'View home details' : 'View details'}
                             </Link>
 
-                            <div className="mt-4 grid grid-cols-2 gap-3">
-                              <div className="rounded-lg bg-[#F7F6F3] p-3">
-                                <p className="text-xs font-bold tracking-wide text-[#6B6860]">Price</p>
-                                <p className="mt-1 font-heading text-xl font-extrabold text-[#00319D]">{room.priceLabel || "Ask for a quote"}</p>
-                              </div>
-
-                              <div className="rounded-lg bg-[#F7F6F3] p-3">
-                                <p className="mt-2 text-xs leading-relaxed text-[#6B6860]">{PRICE_AVAILABILITY_NOTICE}</p>
-                              </div>
+                            <div className="mt-4 border-t border-[#E8E6E1] pt-3">
+                              <p className="text-xs font-bold tracking-wide text-[#6B6860]">Price</p>
+                              <p className="mt-1 font-heading text-xl font-extrabold text-[#00319D]">{getCardPriceLabel(room.priceLabel) || "Ask for a quote"}</p>
                             </div>
-
 
                             {room.minimumOccupancy !== null ||
                             room.maximumOccupancy !== null ? (
@@ -386,20 +393,6 @@ export default async function PropertyDetailPage({
                               </p>
                             ) : null}
 
-                            <RoomTerms room={room} compact />
-
-                            {room.features?.length ? (
-                              <ul className="mt-3 flex flex-col gap-2 border-t border-[#E8E6E1] pt-3">
-                                {room.features.map((feature) => (
-                                  <li key={feature} className="flex items-start gap-2 text-sm text-[#4C4A45]">
-                                    <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-[#C9783E]" />
-                                    {feature}
-                                  </li>
-                                ))}
-                              </ul>
-                            ) : null}
-
-
                           </div>
                         </article>
                         )
@@ -409,7 +402,6 @@ export default async function PropertyDetailPage({
                 ) : (
                   <div className="rounded-xl bg-[#F7F6F3] p-4">
                     <p className="text-sm text-[#6B6860]">Room categories have not been published for this property.</p>
-                    <p className="mt-3 text-xs leading-relaxed text-[#6B6860]">{PRICE_AVAILABILITY_NOTICE}</p>
                   </div>
                 )}
               </Section>
