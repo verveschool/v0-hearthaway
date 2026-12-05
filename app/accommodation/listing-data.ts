@@ -1,3 +1,6 @@
+import { withLewishamPropertyDetails, withLewishamRoomDetails } from './lewisham-details'
+import { vitaPropertyRate, vitaRoomRate } from './vita-rates'
+import { withVitaPropertyPhotos, withVitaRoomPhoto } from './vita-photos'
 import {
   accommodationFeedDevelopments,
   getDevelopmentDescription,
@@ -12,7 +15,21 @@ import { formatCurrencyAmount, formatSourcePrice } from './presentation'
 
 export { formatSourceAvailability, formatSourcePrice } from './presentation'
 
+export type PartnerRent = { amountMinor: number; currency: string; period: 'week' | 'month' | 'night' | 'term' }
+
 export type AccommodationRoomRecord = {
+  sourceObservedAt?: string
+  cardCoverUrl?: string | null
+  sourceRent?: PartnerRent
+  partnerOffers?: Array<{
+    id: string
+    rent: PartnerRent | null
+    displayRent?: PartnerRent
+    conditions: string[]
+    startDate: string | null
+    endDate: string | null
+    availability: string | null
+  }>
   catalogueId?: string
   catalogueSlug?: string
   sourceId?: string
@@ -23,6 +40,7 @@ export type AccommodationRoomRecord = {
   image: string | null
   images: string[]
   imageLabels?: Record<string, string>
+  imageDisclaimer?: string | null
   priceFrom: number | null
   pricePerNight: number | null
   priceLabel: string | null
@@ -67,8 +85,11 @@ export type AccommodationPricingOption = {
 }
 
 export type AccommodationListingRecord = {
+  sourceObservedAt?: string
+  redirectPropertySlug?: string
+  cardCoverUrl?: string | null
   catalogueId?: string
-  provider: 'vita-student' | 'stacey' | 'iglu' | 'neonwood' | 'study-inn'
+  provider: 'vita-student' | 'stacey' | 'iglu' | 'neonwood' | 'study-inn' | 'scraye' | 'campus-living-villages' | 'housing-anywhere' | 'leevin-stay' | 'homes-for-students'
   sourceBrand?: 'neonwood' | 'tannhaus'
   sourceId?: string
   key: string
@@ -88,6 +109,7 @@ export type AccommodationListingRecord = {
   photoSourceUrl: string | null
   gallery: string[]
   galleryLabels?: Record<string, string>
+  imageDisclaimer?: string | null
   highlights?: string[]
   facilities?: string[]
   transportConnections?: string[]
@@ -495,7 +517,12 @@ for (const listing of newProviderListings) {
   if (new Set(roomIds).size !== roomIds.length) throw new Error(`Duplicate room source ID under ${listing.sourceId}`)
 }
 
-const rawAccommodationListings = [...vitaAccommodationListings, ...staceyListings, ...igluListings, ...newProviderListings, ...studyInnListings]
+const vitaListingsWithPhotos = vitaAccommodationListings.map(property => ({
+  ...withVitaPropertyPhotos(property),
+  roomTypes: property.roomTypes.map(room => withVitaRoomPhoto(property.slug, room)),
+}))
+
+const rawAccommodationListings = [...vitaListingsWithPhotos, ...staceyListings, ...igluListings, ...newProviderListings, ...studyInnListings]
 
 function currencySymbol(country: string | null, fallback?: string): string {
   if (country === 'United Kingdom') return '£'
@@ -643,13 +670,20 @@ function sanitizeListing(property: AccommodationListingRecord): AccommodationLis
   }
 }
 
-export const accommodationListings = rawAccommodationListings.map(sanitizeListing)
+export const accommodationListings = rawAccommodationListings.map(sanitizeListing).map(property =>
+  property.provider === 'vita-student' ? { ...withLewishamPropertyDetails(vitaPropertyRate(property)),
+    roomTypes: property.roomTypes.map(room => vitaRoomRate(property.slug, withLewishamRoomDetails(property.slug, room))) } : property)
 export const allAccommodationListings = accommodationListings
 
 export function getAccommodationProviderName(provider: AccommodationListingRecord['provider']): string {
   return {
     'vita-student': 'Vita Student',
+    scraye: 'Scraye',
+    'campus-living-villages': 'Campus Living Villages',
+    'housing-anywhere': 'HousingAnywhere',
     stacey: 'STACEY',
+    'leevin-stay': 'Leevin Stay',
+    'homes-for-students': 'Homes for Students',
     iglu: 'Iglu',
     neonwood: 'Neon Wood',
     'study-inn': 'Study Inn',

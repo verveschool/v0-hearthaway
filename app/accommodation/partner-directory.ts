@@ -34,7 +34,7 @@ export const accommodationPartners: AccommodationPartner[] = [
   { slug: 'lota-heights', name: 'Lota Heights', kind: 'operator', website: 'https://lotaheights.com/' },
   { slug: 'stacey', name: 'STACEY', kind: 'operator', website: 'https://www.stacey.co/' },
   { slug: 'vivo-living', name: 'Vivo Living', kind: 'operator', website: 'https://vivo-living.com/' },
-  { slug: 'leevin-stay', name: 'Leevin Stay', kind: 'operator', website: 'https://leevin.com/' },
+  { slug: 'leevin-stay', name: 'Leevin Stay', kind: 'operator', website: 'https://leevinstay.com/' },
   { slug: 'acomodo', name: 'Acomodo', kind: 'operator', website: 'https://acomodo.co.uk/' },
   { slug: 'michel-student-hostel', name: 'Michel Student Hostel', kind: 'operator', website: 'https://michelstudenthostel.com/' },
   { slug: 'the-haven-student-living', name: 'The Haven Student Living', kind: 'operator', website: 'https://thehavenstudentliving.com/' },

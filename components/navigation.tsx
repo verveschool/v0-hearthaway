@@ -1,17 +1,18 @@
 
 'use client'
 
+import { scrayePreviewLinks } from '@/lib/scraye-preview'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useState, useEffect, useCallback, useRef } from 'react'
 import { Menu, X, ChevronDown, UserRound } from 'lucide-react'
 
-const brandIconPath = '/brand/  hearthaway_icon_light.png'
-const brandWordmarkPath = '/brand/hearthaway_branding.png'
+const brandIconPath = '/brand-optimized/icon-light.png'
+const brandWordmarkPath = '/brand-optimized/wordmark.png'
 
 type NavSubLink = {
   label: string
-  href: string
+  href?: string
   dividerAfter?: boolean
 }
 
@@ -34,6 +35,8 @@ const navLinks: NavLink[] = [
     { label: 'Ireland', href: '/ireland' },
     { label: 'Italy', href: '/italy' },
     { label: 'Spain', href: '/spain' },
+    { label: 'Dubai', href: '/cities/dubai' },
+    { label: 'France', href: '/france' },
   ],
 },
   {
@@ -42,10 +45,14 @@ const navLinks: NavLink[] = [
     dropdown: [
       { label: 'All Properties', href: '/accommodation' },
       { label: 'All Rooms', href: '/accommodation/rooms', dividerAfter: true },
-      { label: 'Vita Student', href: '/accommodation?provider=vita-student' },
-      { label: 'STACEY', href: '/accommodation?provider=stacey' },
-      { label: 'Iglu', href: '/accommodation?provider=iglu' },
-      { label: 'Neon Wood', href: '/accommodation?provider=neon-wood' },  { label: 'Study Inn', href: '/accommodation?provider=study-inn' },
+      { label: 'Vita Student', href: '/providers/vita-student' },
+      { label: 'STACEY', href: '/providers/stacey' },
+      { label: 'Leevin Stay', href: '/providers/leevin-stay' },
+      { label: 'Iglu', href: '/providers/iglu' },
+      { label: 'Neon Wood', href: '/providers/neon-wood' },
+      { label: 'Study Inn', href: '/providers/study-inn' },
+      ...scrayePreviewLinks,
+      { label: 'Homes for Students' },
     ],
   },
   {
@@ -60,11 +67,13 @@ const navLinks: NavLink[] = [
       { label: 'Student Visa', href: '/moving-abroad/student-visa' },
       {
         label: 'Accommodation Guide',
-        href: '/moving-abroad/accommodation-guide',
+        href: '/moving-abroad/choose-accommodation',
       },
-      { label: 'Budget Planning', href: '/moving-abroad/budget-planning' },
+      { label: 'Budget Planning', href: '/moving-abroad/real-cost-abroad' },
+      { label: 'Avoid Housing Scams', href: '/moving-abroad/avoid-scams' },
+      { label: 'Tenancy Agreements', href: '/moving-abroad/tenancy-agreement' },
       { label: 'How It Works', href: '/how-it-works' },
-      { label: 'About Us', href: '/about-us' },
+      { label: 'About Us', href: '/about' },
     ],
   },
 ]
@@ -213,19 +222,23 @@ export default function Navbar() {
                       className="nav-dropdown absolute left-0 top-full z-50 w-60 pt-2"
                     >
                       <div className="max-h-[70vh] overflow-y-auto rounded-2xl border border-[#E8E6E1] bg-white p-2 shadow-[0_18px_50px_rgba(15,23,42,0.14)]">
-                        {link.dropdown.map((subLink) => (
-                          <Link
-                            key={subLink.label}
-                            href={subLink.href}
-                            className={`flex min-h-11 items-center rounded-lg px-3 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-[#F7F6F3] hover:text-[#01329C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#01329C] ${
-                              subLink.dividerAfter
-                                ? 'mb-2 border-b border-[#E8E6E1] pb-3'
-                                : ''
-                            }`}
-                          >
-                            {subLink.label}
-                          </Link>
-                        ))}
+                        {link.dropdown.map((subLink) =>
+                          subLink.href ? (
+                            <Link
+                              key={subLink.label}
+                              href={subLink.href}
+                              className={`flex min-h-11 items-center rounded-lg px-3 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-[#F7F6F3] hover:text-[#01329C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#01329C] ${
+                                subLink.dividerAfter ? 'mb-2 border-b border-[#E8E6E1] pb-3' : ''
+                              }`}
+                            >
+                              {subLink.label}
+                            </Link>
+                          ) : (
+                            <span key={subLink.label} className="flex min-h-11 items-center px-3 py-2 text-sm font-medium text-slate-700">
+                              {subLink.label}
+                            </span>
+                          )
+                        )}
                       </div>
                     </div>
                   </>
@@ -360,20 +373,24 @@ export default function Navbar() {
                     data-open={openMobileDropdown === idx}
                     className="nav-mobile-submenu flex flex-col gap-1 pl-4"
                   >
-                    {link.dropdown.map((subLink) => (
-                      <Link
-                        key={subLink.label}
-                        href={subLink.href}
-                        onClick={closeMobileDrawer}
-                        className={`nav-link flex min-h-11 items-center rounded-lg px-3 py-2 text-base font-medium text-[#01329C]/75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#01329C] ${
-                          subLink.dividerAfter
-                            ? 'mb-2 border-b border-[#E8E6E1] pb-3'
-                            : ''
-                        }`}
-                      >
-                        {subLink.label}
-                      </Link>
-                    ))}
+                    {link.dropdown.map((subLink) =>
+                      subLink.href ? (
+                        <Link
+                          key={subLink.label}
+                          href={subLink.href}
+                          onClick={closeMobileDrawer}
+                          className={`nav-link flex min-h-11 items-center rounded-lg px-3 py-2 text-base font-medium text-[#01329C]/75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#01329C] ${
+                            subLink.dividerAfter ? 'mb-2 border-b border-[#E8E6E1] pb-3' : ''
+                          }`}
+                        >
+                          {subLink.label}
+                        </Link>
+                      ) : (
+                        <span key={subLink.label} className="flex min-h-11 items-center px-3 py-2 text-base font-medium text-[#01329C]/75">
+                          {subLink.label}
+                        </span>
+                      )
+                    )}
                   </div>
                 </div>
               ) : (

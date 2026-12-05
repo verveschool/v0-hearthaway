@@ -1,6 +1,6 @@
-import { catalogueDatabaseEnabled, catalogueProperty, catalogueRoom } from '../catalogue-server'
-import { notFound, redirect } from 'next/navigation'
-import { accommodationListings, getAccommodationRoomBySlug } from '../listing-data'
+import { catalogueProperty, catalogueRoom } from '../catalogue-server'
+import { notFound, permanentRedirect } from 'next/navigation'
+import { propertyPath, roomPath } from '../canonical'
 
 type LegacyAccommodationPageProps = {
   params: Promise<{ slug: string }>
@@ -8,11 +8,10 @@ type LegacyAccommodationPageProps = {
 
 export default async function LegacyAccommodationPage({ params }: LegacyAccommodationPageProps) {
   const { slug } = await params
-  if ((catalogueDatabaseEnabled() ? await catalogueProperty(slug) : accommodationListings.some((listing) => listing.slug === slug))) {
-    redirect(`/accommodation/property/${slug}`)
-  }
-  if (catalogueDatabaseEnabled() ? await catalogueRoom(slug) : getAccommodationRoomBySlug(slug)) {
-    redirect(`/accommodation/rooms/${slug}`)
-  }
+  const property = await catalogueProperty(slug)
+  if (property) permanentRedirect(propertyPath(property.slug))
+
+  const room = await catalogueRoom(slug)
+  if (room) permanentRedirect(roomPath(room.slug))
   notFound()
 }

@@ -1,7 +1,7 @@
 'use server'
 
 import { revalidatePath } from 'next/cache'
-import { getAccommodationRoomBySlug } from '@/app/accommodation/listing-data'
+import { catalogueRoom } from '@/app/accommodation/catalogue-server'
 import { createClient } from '@/lib/supabase/server'
 
 export type TeamWorkflowActionState = {
@@ -235,7 +235,7 @@ export async function addRoomRecommendationAction(
   const studentId = readText(formData, 'student_id')
   const roomSlug = readText(formData, 'room_slug', 180)
   const note = readText(formData, 'note', 500)
-  if (!isUuid(studentId) || !getAccommodationRoomBySlug(roomSlug)) {
+  if (!isUuid(studentId) || !(await catalogueRoom(roomSlug))) {
     return actionError('Choose a valid room and student account.')
   }
   if (!await ownsStudent(supabase, user.id, studentId)) {

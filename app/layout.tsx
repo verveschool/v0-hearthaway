@@ -3,6 +3,9 @@ import { SpeedInsights } from '@vercel/speed-insights/next'
 import type { Metadata, Viewport } from 'next'
 import { Manrope } from 'next/font/google'
 import { HousingChat } from '@/components/housing-chat'
+import NavigationFeedback from '@/components/navigation-feedback'
+import { Suspense } from 'react'
+import { siteOrigin } from '@/lib/site-origin'
 import './globals.css'
 
 const manrope = Manrope({
@@ -11,7 +14,7 @@ const manrope = Manrope({
   weight: ['300', '400', '500', '600', '700', '800'],
 })
 
-const brandIconPath = '/brand/  hearthaway-icon-dark.png'
+const brandIconPath = '/brand-optimized/icon-dark.png'
 const brandBannerPath = '/All_Students.png'
 
 export const metadata: Metadata = {
@@ -19,7 +22,7 @@ export const metadata: Metadata = {
   // below) against the current deployment's preview URL rather than the production
   // domain. That mismatch is what lets social platforms cache a broken or stale
   // preview image against the wrong host across deployments.
-  metadataBase: new URL('https://hearthaway.com'),
+  metadataBase: new URL(siteOrigin),
   title: 'HearthAway | Student Properties and Rooms',
   description:
     'Explore student properties by city, compare property details, browse student room types, and manage your housing plans with a private HearthAway account.',
@@ -72,6 +75,9 @@ export default function RootLayout({
       className={`${manrope.variable} bg-background`}
     >
       <body className="font-sans antialiased">
+        <Suspense fallback={null}>
+          <NavigationFeedback />
+        </Suspense>
         {children}
         <HousingChat />
         {process.env.NODE_ENV === 'production' && <Analytics />}
@@ -80,3 +86,4 @@ export default function RootLayout({
     </html>
   )
 }
+

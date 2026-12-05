@@ -27,11 +27,11 @@ export function filterProperties(listings: AccommodationListingRecord[], filters
 
     const roomPrices = rooms.flatMap((room) =>
       symbol && room.priceLabel?.startsWith(symbol) && room.priceLabel.includes('/week') && room.priceFrom != null
-        ? [Math.round(room.priceFrom / 10) * 10] : []
+        ? [room.sourceRent || listing.provider === 'vita-student' ? room.priceFrom : Math.round(room.priceFrom / 10) * 10] : []
     )
     const propertyPrice = !roomQuery && symbol && listing.propertyPriceLabel?.startsWith(symbol)
-      && listing.propertyPriceLabel.includes('/week') ? listing.propertyPriceFrom == null ? null : Math.round(listing.propertyPriceFrom / 10) * 10 : null
-    const weeklyPrice = roomPrices.length ? Math.min(...roomPrices) : propertyPrice
+      && listing.propertyPriceLabel.includes('/week') ? listing.propertyPriceFrom == null ? null : listing.provider === 'vita-student' ? listing.propertyPriceFrom : Math.round(listing.propertyPriceFrom / 10) * 10 : null
+    const weeklyPrice = listing.provider === 'vita-student' && propertyPrice != null ? propertyPrice : roomPrices.length ? Math.min(...roomPrices) : propertyPrice
     if (symbol && (sort || maxWeekly !== undefined) && weeklyPrice == null) return []
     if (maxWeekly !== undefined && (weeklyPrice == null || weeklyPrice > maxWeekly)) return []
     return [{ listing: roomQuery ? { ...listing, roomTypes: rooms } : listing, weeklyPrice }]

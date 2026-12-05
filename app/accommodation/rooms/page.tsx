@@ -1,62 +1,69 @@
-import { catalogueDatabaseEnabled, cataloguePageSize, catalogueRoomPage, catalogueSearchParam, type CatalogueSearchParams } from '../catalogue-server'
+import { cardCover } from '../card-cover'
+import { catalogueCities, cataloguePageSize, catalogueRoomPage, catalogueSearchParam, type CatalogueSearchParams } from '../catalogue-server'
 
-import CatalogueImage from '@/components/accommodation/catalogue-image'
+import CardGallery from '@/components/accommodation/card-gallery'
 import type { Metadata } from 'next'
+import { cache } from 'react'
+import { catalogueIndexAlternates } from '../canonical'
 import Link from 'next/link'
 import Navigation from '@/components/navigation'
 import PageBanner from '@/components/page-banner'
 import Footer from '@/components/footer'
 import {
-  accommodationCities,
-  accommodationRoomListings,
   getAccommodationProviderName,
 } from '@/app/accommodation/listing-data'
-import { getRoomPriceDisplay, PRICE_AVAILABILITY_NOTICE } from '@/app/accommodation/presentation'
+import { getCardPriceLabel, getRoomPriceDisplay, PRICE_AVAILABILITY_NOTICE } from '@/app/accommodation/presentation'
 
-export const metadata: Metadata = {
-  title: 'Student Room Types | HearthAway',
-  description:
-    'Browse student room types and see which property each room belongs to.',
+const getCities = cache(catalogueCities)
+const getRoomPage = cache((provider: string | undefined, city: string, query: string, page: string | undefined, sort: string | undefined) =>
+  catalogueRoomPage({ provider, city, query, page, sort }),
+)
+
+async function resolveCatalogue(params: CatalogueSearchParams) {
+  const parsed = catalogueParameters(params)
+  const cities = await getCities(parsed.provider)
+  const city = cities.find((item) => item.toLowerCase() === parsed.city.toLowerCase()) ?? parsed.city
+  const result = await getRoomPage(parsed.provider, city, parsed.query.toLocaleLowerCase(), parsed.page, parsed.sort)
+  return { ...parsed, city, cities, result }
 }
 
 type RoomsPageProps = {
   searchParams: Promise<CatalogueSearchParams>
 }
 
-export default async function RoomsPage({ searchParams }: RoomsPageProps) {
-  const params = await searchParams
-  const city = catalogueSearchParam(params.city) ?? ''
+function catalogueParameters(params: CatalogueSearchParams) {
+  const requestedProvider = catalogueSearchParam(params.provider)
+  const provider = ['scraye', 'leevin-stay', 'stacey', 'vita-student', 'iglu', 'neonwood', 'study-inn', 'homes-for-students'].find(value => value === requestedProvider)
+  const scraye = provider === 'scraye'
+  const city = catalogueSearchParam(params.city)?.trim().slice(0, 120) ?? ''
   const query = catalogueSearchParam(params.query)?.trim().slice(0, 100) ?? ''
-  const page = catalogueSearchParam(params.page) ?? '1'
+  const page = catalogueSearchParam(params.page)
+  const sort = catalogueSearchParam(params.sort)
+  return { scraye, provider, city, query, page, sort }
+}
 
-  const normalizedQuery = query.toLocaleLowerCase()
-  const requestedCity = city.trim().slice(0, 120)
-  const selectedCity = accommodationCities.find((item) => item.toLowerCase() === requestedCity.toLowerCase()) ?? requestedCity
+export async function generateMetadata({ searchParams }: RoomsPageProps): Promise<Metadata> {
+  const { result, provider, city, query, sort } = await resolveCatalogue(await searchParams)
+  return {
+    title: 'Student Room Types | HearthAway',
+    description: 'Browse student room types and see which property each room belongs to.',
+    alternates: catalogueIndexAlternates('/accommodation/rooms', result.current, { provider, city, query: query.toLocaleLowerCase(), sort }),
+  }
+}
 
-  const result = catalogueDatabaseEnabled() ? await catalogueRoomPage({ city: selectedCity, query: normalizedQuery, page }) : null
-  const rooms = result?.listings ?? accommodationRoomListings.filter(({ property, room }) => {
-    if (selectedCity && property.city !== selectedCity) return false
-    if (!normalizedQuery) return true
-
-    return [
-      room.name,
-      property.name,
-      property.city,
-      property.country ?? '',
-      property.provider,
-    ]
-      .join(' ')
-      .toLocaleLowerCase()
-      .includes(normalizedQuery)
-  })
+export default async function RoomsPage({ searchParams }: RoomsPageProps) {
+  const { scraye, provider, city: selectedCity, query, page, sort, cities: accommodationCities, result } = await resolveCatalogue(await searchParams)
+  const rooms = result.listings
 
   const pageCount = Math.max(1, Math.ceil((result?.total ?? rooms.length) / cataloguePageSize))
   const requestedPage = Number(page)
   const currentPage = result?.current ?? (Number.isSafeInteger(requestedPage) ? Math.min(pageCount, Math.max(1, requestedPage)) : 1)
   const pageUrl = (target: number) => {
     const params = new URLSearchParams()
+    if (provider) params.set('provider', provider)
     if (selectedCity) params.set('city', selectedCity)
     if (query) params.set('query', query)
+    if (sort) params.set('sort', sort)
     if (target > 1) params.set('page', String(target))
     const suffix = params.toString()
     return `/accommodation/rooms${suffix ? `?${suffix}` : ''}`
@@ -68,10 +75,10 @@ export default async function RoomsPage({ searchParams }: RoomsPageProps) {
 
       <main className="min-h-screen bg-[#F7F6F3] pb-16">
         <PageBanner
-          title="Find your kind of room"
+          title={scraye ? 'Scraye rooms' : 'Find your kind of room'}
           action={{
             label: 'Browse properties',
-            href: selectedCity ? `/accommodation?city=${encodeURIComponent(selectedCity)}` : '/accommodation',
+            href: scraye ? '/accommodation/scraye-preview' : `/accommodation${new URLSearchParams({ ...(provider ? { provider } : {}), ...(selectedCity ? { city: selectedCity } : {}) }).toString() ? `?${new URLSearchParams({ ...(provider ? { provider } : {}), ...(selectedCity ? { city: selectedCity } : {}) })}` : ''}`,
           }}
         />
 
@@ -84,6 +91,7 @@ export default async function RoomsPage({ searchParams }: RoomsPageProps) {
             method="get"
             className="grid gap-3 rounded-2xl border border-[#E8E6E1] bg-white p-4 sm:grid-cols-[minmax(0,1fr)_220px_auto] sm:items-end sm:p-5"
           >
+            {provider && <input type="hidden" name="provider" value={provider} />}
             <label className="flex flex-col gap-2 text-sm font-semibold text-[#333333]">
               <span>Search rooms</span>
               <input
@@ -111,6 +119,9 @@ export default async function RoomsPage({ searchParams }: RoomsPageProps) {
               </select>
             </label>
 
+            <label className="flex flex-col gap-2 text-sm font-semibold text-[#333333]">Sort by
+              <select name="sort" defaultValue={sort ?? ''} className="min-h-11 rounded-xl border border-[#D8D5CE] bg-white px-3"><option value="">Default</option><option value="price-asc">Weekly price: low to high</option><option value="price-desc">Weekly price: high to low</option></select>
+            </label>
             <div className="flex gap-2">
               <button
                 type="submit"
@@ -120,7 +131,7 @@ export default async function RoomsPage({ searchParams }: RoomsPageProps) {
               </button>
 
               <Link
-                href="/accommodation/rooms"
+                href={scraye ? '/accommodation/rooms?provider=scraye' : '/accommodation/rooms'}
                 className="inline-flex min-h-11 items-center rounded-xl border border-[#D8D5CE] px-4 py-2 text-sm font-semibold text-[#00319D] hover:bg-[#F7F6F3]"
               >
                 Clear
@@ -132,6 +143,8 @@ export default async function RoomsPage({ searchParams }: RoomsPageProps) {
             {result?.total ?? rooms.length} room {(result?.total ?? rooms.length) === 1 ? 'type' : 'types'}
           </p>
 
+          <p className="mt-2 text-xs text-[#6B6860]">{PRICE_AVAILABILITY_NOTICE}</p>
+
           {rooms.length ? (
             <div className="mt-5 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
               {(result ? rooms : rooms.slice((currentPage - 1) * cataloguePageSize, currentPage * cataloguePageSize)).map(({ slug, property, room }) => (
@@ -141,18 +154,14 @@ export default async function RoomsPage({ searchParams }: RoomsPageProps) {
                 >
                   <Link
                     href={`/accommodation/rooms/${slug}`}
-                    className="group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#00319D]"
+                    className="group block h-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#00319D]"
                   >
-                    {room.image || property.coverImage ? (
-                      <CatalogueImage
-                        card
-                        src={room.image ?? property.coverImage ?? ''}
-                        sizes="(min-width: 1280px) 392px, (min-width: 640px) calc((100vw - 84px) / 2), calc(100vw - 40px)"
-                        alt={room.image ? room.imageLabels?.[room.image] ?? `${room.name} room at ${property.name}` : `${room.name} room at ${property.name}`}
-                        className="aspect-[4/3] w-full bg-[#F1F0EC] object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-                        loading="lazy"
-                        decoding="async"
-                      />
+                    {cardCover(slug, room.cardCoverUrl) ? (
+                      <div className="aspect-[4/3] overflow-hidden">
+                        <CardGallery cover={cardCover(slug, room.cardCoverUrl)!} gallery={room.images}
+                          name={property.name} labels={room.imageLabels}
+                          sizes="(min-width: 1280px) 392px, (min-width: 640px) 50vw, 100vw" />
+                      </div>
                     ) : (
                       <div
                         aria-hidden="true"
@@ -185,15 +194,10 @@ export default async function RoomsPage({ searchParams }: RoomsPageProps) {
                             Price
                           </p>
                           <p className="mt-1 text-sm font-bold text-[#00319D]">
-                            {getRoomPriceDisplay(room)}
+                            {getCardPriceLabel(getRoomPriceDisplay(room)) || "Ask for a quote"}
                           </p>
                         </div>
 
-                        <div className="text-right">
-                          <p className="mt-2 rounded-lg bg-[#F7F6F3] p-3 text-left text-xs leading-relaxed text-[#6B6860]">
-                            {PRICE_AVAILABILITY_NOTICE}
-                          </p>
-                        </div>
                       </div>
                     </div>
                   </Link>

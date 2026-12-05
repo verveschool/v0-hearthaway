@@ -1,3 +1,5 @@
+import type { PartnerRent } from './listing-data'
+
 export const PRICE_AVAILABILITY_NOTICE =
   'Prices and availability are indicative catalogue details and may change.'
 
@@ -36,8 +38,33 @@ type RoomPriceFields = {
   priceLabel: string | null
 }
 
-export function getRoomPriceDisplay(room: RoomPriceFields, includeFrom = false): string {
-  void includeFrom
-  return room.priceLabel ?? ''
+// Cards show the amount and billing period, not source verification metadata.
+export function getCardPriceLabel(label?: string | null): string {
+  return (label ?? '').replace(/^Est\.\s*/i, '').replace(
+    /((?:US|AU|A|CA)?[$£€])([\d,]+(?:\.\d+)?)\/night\b/g,
+    (_, symbol: string, amount: string) => formatCurrencyAmount(Number(amount.replace(/,/g, '')) * 7, symbol) + '/week',
+  ).replace(/\s*·\s*2027\/28\s*\(checked 1 Dec 2026\)/gi, '').trim()
 }
 
+export function getRoomPriceDisplay(room: RoomPriceFields, includeFrom = false): string {
+  void includeFrom
+  return getCardPriceLabel(room.priceLabel)
+}
+
+
+export function sourceRentDisplay(rent: PartnerRent) {
+  if (!['week', 'month', 'night', 'term'].includes(rent.period) || !/^[A-Z]{3}$/.test(rent.currency)
+      || !Number.isSafeInteger(rent.amountMinor) || rent.amountMinor < 0) return null
+  const formatter = new Intl.NumberFormat('en-GB', { style: 'currency', currency: rent.currency })
+  const digits = formatter.resolvedOptions().maximumFractionDigits ?? 2
+  const amount = rent.amountMinor / 10 ** digits
+  const label = new Intl.NumberFormat('en-GB', { style: 'currency', currency: rent.currency, minimumFractionDigits: 0 }).format(amount)
+  return { amount, label: `${label}/${rent.period}` }
+}
+
+export function photoNotice(notice?: string | null) {
+  if (notice === 'Illustrative photographs: these images show a similar property and may not depict the exact unit advertised.') {
+    return 'Photos show a similar property. Confirm the exact room before booking.'
+  }
+  return notice
+}

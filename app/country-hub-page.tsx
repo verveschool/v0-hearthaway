@@ -1,10 +1,12 @@
 import Navigation from '@/components/navigation'
 import PageBanner from '@/components/page-banner'
+import DestinationGuideLink from '@/components/destination-guide-link'
 import Footer from '@/components/footer'
 import Image from 'next/image'
 import Link from 'next/link'
 
 import type { CountryPlace } from '@/lib/country-data'
+import { getCountryMovingAbroadLinks, isMovingAbroadCountrySlug } from '@/lib/moving-abroad-data'
 import { cities, universities } from '@/lib/place-data'
 
 type CountryHubPageProps = {
@@ -12,6 +14,7 @@ type CountryHubPageProps = {
 }
 
 export default function CountryHubPage({ country }: CountryHubPageProps) {
+  const movingAbroadLinks = isMovingAbroadCountrySlug(country.slug) ? getCountryMovingAbroadLinks(country.slug) : []
   const countryName = ['uk', 'uae', 'usa', 'netherlands'].includes(country.slug)
     ? `the ${country.name}`
     : country.name
@@ -31,6 +34,8 @@ export default function CountryHubPage({ country }: CountryHubPageProps) {
           title={`Study in ${countryName}`}
           action={{ label: 'Explore student cities', href: '#student-cities' }}
         />
+
+        <DestinationGuideLink country={country} />
 
         {/* Overview */}
         <section className="bg-white py-14 px-6">
@@ -147,14 +152,9 @@ export default function CountryHubPage({ country }: CountryHubPageProps) {
         {/* Moving abroad links */}
         <section className="bg-[#F7F6F3] py-14 px-6">
           <div className="max-w-7xl mx-auto">
-            <div className="max-w-2xl mb-7">
-              <h2 className="font-heading font-bold text-2xl text-[#1A1A1A] mb-3">Plan the move, not just the room</h2>
-              <p className="text-[#6B6860] text-sm leading-relaxed">
-                Use these guides to prepare for visas, budgeting, arrival, and accommodation decisions before you fly to {country.name}.
-              </p>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-              {country.movingAbroadLinks.map((guide) => (
+            <h2 className="mb-6 font-heading text-2xl font-bold text-foreground">Student guides for {country.name}</h2>
+            <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,13rem),1fr))] gap-4">
+              {movingAbroadLinks.map((guide) => (
                 <Link
                   key={guide.href}
                   href={guide.href}
@@ -173,27 +173,6 @@ export default function CountryHubPage({ country }: CountryHubPageProps) {
           </div>
         </section>
 
-        {/* CTA */}
-        <section className="bg-white py-14 px-6">
-          <div className="max-w-7xl mx-auto">
-            <div className="bg-[#00319D] rounded-2xl p-8 lg:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
-              <div className="max-w-xl">
-                <h3 className="font-heading font-bold text-2xl lg:text-3xl text-white mb-3 text-balance">
-                  Ready to find student accommodation in {country.name}?
-                </h3>
-                <p className="text-white/70 text-base leading-relaxed">
-                  Tell us your university, budget, and move-in timeline. We&apos;ll help you compare suitable options before you arrive.
-                </p>
-              </div>
-              <Link
-                href="/get-matched"
-                className="brand-cta flex-shrink-0 px-8 py-4 font-bold text-base shadow-lg"
-              >
-                Get Matched
-              </Link>
-            </div>
-          </div>
-        </section>
       </main>
       <Footer />
     </>
