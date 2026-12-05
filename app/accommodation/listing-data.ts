@@ -87,7 +87,7 @@ export type AccommodationListingRecord = {
   redirectPropertySlug?: string
   cardCoverUrl?: string | null
   catalogueId?: string
-  provider: 'vita-student' | 'stacey' | 'iglu' | 'neonwood' | 'study-inn' | 'scraye' | 'campus-living-villages' | 'housing-anywhere' | 'leevin-stay'
+  provider: 'vita-student' | 'stacey' | 'iglu' | 'neonwood' | 'study-inn' | 'scraye' | 'campus-living-villages' | 'housing-anywhere' | 'leevin-stay' | 'homes-for-students'
   sourceBrand?: 'neonwood' | 'tannhaus'
   sourceId?: string
   key: string

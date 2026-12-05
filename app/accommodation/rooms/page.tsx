@@ -33,7 +33,7 @@ type RoomsPageProps = {
 
 function catalogueParameters(params: CatalogueSearchParams) {
   const requestedProvider = catalogueSearchParam(params.provider)
-  const provider = ['scraye', 'leevin-stay', 'stacey', 'vita-student', 'iglu', 'neonwood', 'study-inn'].find(value => value === requestedProvider)
+  const provider = ['scraye', 'leevin-stay', 'stacey', 'vita-student', 'iglu', 'neonwood', 'study-inn', 'homes-for-students'].find(value => value === requestedProvider)
   const scraye = provider === 'scraye'
   const city = catalogueSearchParam(params.city)?.trim().slice(0, 120) ?? ''
   const query = catalogueSearchParam(params.query)?.trim().slice(0, 100) ?? ''
