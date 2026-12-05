@@ -202,7 +202,7 @@ export default function Footer() {
             <Link href="/" aria-label="HearthAway home" className="inline-flex w-fit items-center">
               <Image src={brandWordmarkPath} alt="HearthAway" width={336} height={100} className="h-auto w-36 sm:w-40" />
             </Link>
-            <div className="flex flex-wrap items-center justify-center gap-x-4 text-xs text-[#56544E]">
+            <div className="flex flex-wrap items-center justify-start gap-x-4 text-xs text-[#56544E] sm:justify-center">
               <p>© 2026 JIRAIYA EDUCATION LLP</p>
               <ul className="flex items-center gap-x-4">
                 {legalLinks.map(link => (
