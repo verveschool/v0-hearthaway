@@ -54,6 +54,7 @@ export default async function RoomDetailPage({ params }: RoomPageProps) {
   const user = preview ? null : (await (await createClient()).auth.getUser()).data.user
 
   const hero = room.image ?? room.images[0] ?? cardCover(entry.slug, room.cardCoverUrl)
+  const notice = photoNotice(room.imageDisclaimer)
   // Some Iglu room photos are supplied only as 380 × 460 tiles.
   // Keep those images at their native width to avoid stretching them across the hero.
   const isIgluRoomTile = property.provider === 'iglu' && /^\/iglu\/.*380x460/i.test(hero ?? '')
@@ -74,7 +75,7 @@ export default async function RoomDetailPage({ params }: RoomPageProps) {
                   <CatalogueImage src={hero} alt={room.imageLabels?.[hero] ?? property.name} sizes="(max-width: 412px) calc(100vw - 32px), 380px" className="h-auto w-full max-w-[380px] rounded-xl" fetchPriority="high" decoding="async" />
                 </div>
               ) : hero ? <CatalogueImage src={hero} alt={room.imageLabels?.[hero] ?? property.name} className="aspect-[16/9] w-full bg-[#F1F0EC] object-cover" fetchPriority="high" decoding="async" /> : <div aria-hidden="true" className="aspect-[16/9] bg-[#F1F0EC]" />}
-              {room.imageDisclaimer ? <p className="bg-[#FFF9E8] px-5 py-3 text-sm leading-relaxed text-[#6B4B00]">{photoNotice(room.imageDisclaimer)}</p> : null}
+              {notice ? <p className="bg-[#FFF9E8] px-5 py-3 text-sm leading-relaxed text-[#6B4B00]">{notice}</p> : null}
               {room.images.some(image => image !== hero) ? <div className="grid grid-cols-2 gap-3 p-4 sm:grid-cols-3 sm:p-6">{[...new Set(room.images)].filter(image => image !== hero).map((image, index) => <CatalogueImage key={image} src={image} alt={room.imageLabels?.[image] ?? `${room.name} at ${property.name}, photo ${index + 2}`} className="aspect-[4/3] w-full rounded-xl bg-[#F1F0EC] object-cover" loading="lazy" decoding="async" />)}</div> : null}
               {(room.floorplans?.length || room.floorplan) ? <div className="border-t border-[#E8E6E1] p-5 sm:p-6">{(room.floorplans?.length ? room.floorplans : [{ image: room.floorplan!, label: `${room.name} floor plan` }]).map((plan) => <figure key={plan.image} className="mb-5 last:mb-0"><CatalogueImage original src={plan.image} alt={plan.label} className="mx-auto max-h-[28rem] w-auto max-w-full object-contain" loading="lazy" decoding="async" /><figcaption className="mt-2 text-center text-xs text-[#6B6860]">{plan.label}</figcaption></figure>)}{room.floorplanNote ? <p className="mt-3 text-center text-xs text-[#6B6860]">{room.floorplanNote}</p> : null}</div> : null}
               <div className="p-6 sm:p-9">

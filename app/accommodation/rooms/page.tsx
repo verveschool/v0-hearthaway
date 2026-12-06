@@ -13,7 +13,7 @@ import Footer from '@/components/footer'
 import {
   getAccommodationProviderName,
 } from '@/app/accommodation/listing-data'
-import { getCardPriceLabel, getRoomPriceDisplay, PRICE_AVAILABILITY_NOTICE } from '@/app/accommodation/presentation'
+import { getCardPriceLabel, getRoomPriceDisplay, photoNotice, PRICE_AVAILABILITY_NOTICE } from '@/app/accommodation/presentation'
 
 const getCities = cache(catalogueCities)
 const getRoomPage = cache((provider: string | undefined, city: string, query: string, page: string | undefined, sort: string | undefined) =>
@@ -149,63 +149,66 @@ export default async function RoomsPage({ searchParams }: RoomsPageProps) {
 
           {rooms.length ? (
             <div className="mt-5 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-              {(result ? rooms : rooms.slice((currentPage - 1) * cataloguePageSize, currentPage * cataloguePageSize)).map(({ slug, property, room }) => (
-                <article
-                  key={slug}
-                  className="overflow-hidden rounded-2xl border border-[#E8E6E1] bg-white transition-shadow hover:shadow-md"
-                >
-                  <Link
-                    href={`/accommodation/rooms/${slug}`}
-                    className="group block h-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#00319D]"
+              {(result ? rooms : rooms.slice((currentPage - 1) * cataloguePageSize, currentPage * cataloguePageSize)).map(({ slug, property, room }) => {
+                const notice = photoNotice(room.imageDisclaimer)
+                return (
+                  <article
+                    key={slug}
+                    className="overflow-hidden rounded-2xl border border-[#E8E6E1] bg-white transition-shadow hover:shadow-md"
                   >
-                    {cardCover(slug, room.cardCoverUrl) ? (
-                      <div className="aspect-[4/3] overflow-hidden">
-                        <CardGallery cover={cardCover(slug, room.cardCoverUrl)!} gallery={room.images}
-                          name={property.name} labels={room.imageLabels}
-                          sizes="(min-width: 1280px) 392px, (min-width: 640px) 50vw, 100vw" />
-                      </div>
-                    ) : (
-                      <div
-                        aria-hidden="true"
-                        className="aspect-[4/3] bg-[#F1F0EC]"
-                      />
-                    )}
-                    {room.imageDisclaimer ? <p className="bg-[#FFF9E8] px-4 py-2 text-xs leading-relaxed text-[#6B4B00]">{room.imageDisclaimer}</p> : null}
+                    <Link
+                      href={`/accommodation/rooms/${slug}`}
+                      className="group block h-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#00319D]"
+                    >
+                      {cardCover(slug, room.cardCoverUrl) ? (
+                        <div className="aspect-[4/3] overflow-hidden">
+                          <CardGallery cover={cardCover(slug, room.cardCoverUrl)!} gallery={room.images}
+                            name={property.name} labels={room.imageLabels}
+                            sizes="(min-width: 1280px) 392px, (min-width: 640px) 50vw, 100vw" />
+                        </div>
+                      ) : (
+                        <div
+                          aria-hidden="true"
+                          className="aspect-[4/3] bg-[#F1F0EC]"
+                        />
+                      )}
+                      {notice ? <p className="bg-[#FFF9E8] px-4 py-2 text-xs leading-relaxed text-[#6B4B00]">{notice}</p> : null}
 
-                    <div className="p-5">
-                      <div className="flex items-center justify-between gap-3">
-                        <span className="rounded-full bg-[#F7F6F3] px-3 py-1 text-[11px] font-bold tracking-wide text-[#00319D]">
-                          {getAccommodationProviderName(property.provider)}
-                        </span>
+                      <div className="p-5">
+                        <div className="flex items-center justify-between gap-3">
+                          <span className="rounded-full bg-[#F7F6F3] px-3 py-1 text-[11px] font-bold tracking-wide text-[#00319D]">
+                            {getAccommodationProviderName(property.provider)}
+                          </span>
 
-                        <span className="text-xs text-[#6B6860]">
-                          {property.city}
-                        </span>
-                      </div>
-
-                      <h2 className="mt-4 font-heading text-xl font-extrabold text-[#1A1A1A] group-hover:text-[#00319D]">
-                        {room.name}
-                      </h2>
-
-                      <p className="mt-1 text-sm text-[#6B6860]">
-                        {property.name}
-                      </p>
-
-                      <div className="mt-4 flex items-end justify-between gap-3 border-t border-[#E8E6E1] pt-4">
-                        <div>
-                          <p className="text-[11px] font-bold tracking-wide text-[#6B6860]">
-                            Price
-                          </p>
-                          <p className="mt-1 text-sm font-bold text-[#00319D]">
-                            {getCardPriceLabel(getRoomPriceDisplay(room)) || "Ask for a quote"}
-                          </p>
+                          <span className="text-xs text-[#6B6860]">
+                            {property.city}
+                          </span>
                         </div>
 
+                        <h2 className="mt-4 font-heading text-xl font-extrabold text-[#1A1A1A] group-hover:text-[#00319D]">
+                          {room.name}
+                        </h2>
+
+                        <p className="mt-1 text-sm text-[#6B6860]">
+                          {property.name}
+                        </p>
+
+                        <div className="mt-4 flex items-end justify-between gap-3 border-t border-[#E8E6E1] pt-4">
+                          <div>
+                            <p className="text-[11px] font-bold tracking-wide text-[#6B6860]">
+                              Price
+                            </p>
+                            <p className="mt-1 text-sm font-bold text-[#00319D]">
+                              {getCardPriceLabel(getRoomPriceDisplay(room)) || "Ask for a quote"}
+                            </p>
+                          </div>
+
+                        </div>
                       </div>
-                    </div>
-                  </Link>
-                </article>
-              ))}
+                    </Link>
+                  </article>
+                )
+              })}
             </div>
           ) : (
             <div className="mt-5 rounded-2xl border border-[#E8E6E1] bg-white p-8 text-center">

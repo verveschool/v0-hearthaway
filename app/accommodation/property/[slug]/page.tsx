@@ -134,6 +134,8 @@ export default async function PropertyDetailPage({
   if (!property) notFound()
   if (property.slug !== slug) permanentRedirect(propertyPath(property.slug))
 
+  const propertyPhotoNotice = photoNotice(property.imageDisclaimer)
+
   const gallery = getPropertyImages(property)
   const primaryImage = gallery[0] ?? null
 
@@ -274,8 +276,8 @@ export default async function PropertyDetailPage({
               </p>
             </div>
           )}
-          {property.imageDisclaimer ? <p className="rounded-xl bg-[#FFF9E8] px-4 py-3 text-sm leading-relaxed text-[#6B4B00]">{photoNotice(property.imageDisclaimer)}</p> : null}
-          {!property.imageDisclaimer && property.roomTypes.some(room => room.imageDisclaimer) ? <p className="rounded-xl bg-[#FFF9E8] px-4 py-3 text-sm text-[#6B4B00]">Some unit photographs are illustrative. Check the notice on each unit.</p> : null}
+          {propertyPhotoNotice ? <p className="rounded-xl bg-[#FFF9E8] px-4 py-3 text-sm leading-relaxed text-[#6B4B00]">{propertyPhotoNotice}</p> : null}
+          {!propertyPhotoNotice && property.roomTypes.some(room => photoNotice(room.imageDisclaimer)) ? <p className="rounded-xl bg-[#FFF9E8] px-4 py-3 text-sm text-[#6B4B00]">Some unit photographs are illustrative. Check the notice on each unit.</p> : null}
 
           {/* Property content and sticky sidebar */}
           <div className="grid gap-6 lg:grid-cols-[minmax(0,1.6fr)_minmax(280px,0.7fr)]">
@@ -347,6 +349,7 @@ export default async function PropertyDetailPage({
                       {property.roomTypes.map((room) => {
                         const slug = room.catalogueSlug ?? getAccommodationRoomSlug(property.slug, room.name)
                         const cover = cardCover(slug, room.cardCoverUrl)
+                        const roomPhotoNotice = photoNotice(room.imageDisclaimer)
                         return (
                         <article
                           key={slug}
@@ -362,7 +365,7 @@ export default async function PropertyDetailPage({
                             </div>
                           )}
 
-                          {room.imageDisclaimer ? <p className="bg-[#FFF9E8] px-4 py-2 text-xs text-[#6B4B00]">{photoNotice(room.imageDisclaimer)}</p> : null}
+                          {roomPhotoNotice ? <p className="bg-[#FFF9E8] px-4 py-2 text-xs text-[#6B4B00]">{roomPhotoNotice}</p> : null}
                           <div className="p-5">
                             <h3 className="font-heading text-lg font-extrabold text-[#1A1A1A]">
                               {room.name}
