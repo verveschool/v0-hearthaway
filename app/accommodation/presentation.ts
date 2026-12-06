@@ -63,8 +63,9 @@ export function sourceRentDisplay(rent: PartnerRent) {
 }
 
 export function photoNotice(notice?: string | null) {
-  if (notice === 'Illustrative photographs: these images show a similar property and may not depict the exact unit advertised.') {
-    return 'Photos show a similar property. Confirm the exact room before booking.'
-  }
+  if (
+    notice === 'Illustrative photographs: these images show a similar property and may not depict the exact unit advertised.' ||
+    notice === 'Photos show a similar property. Confirm the exact room before booking.'
+  ) return null
   return notice
 }

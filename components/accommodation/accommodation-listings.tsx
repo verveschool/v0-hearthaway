@@ -28,6 +28,7 @@ export function PropertyCard({ listing, filters, compact = false }: {
   compact?: boolean
 }) {
   const previewImage = cardCover(listing.slug, listing.cardCoverUrl)
+  const notice = photoNotice(listing.imageDisclaimer)
   const currencySymbol = filters.currency && weeklyCurrencies[filters.currency]
   const comparableOnly = currencySymbol && (filters.maxWeekly !== undefined || filters.sort)
   const candidates = listing.roomTypes
@@ -67,7 +68,7 @@ export function PropertyCard({ listing, filters, compact = false }: {
         </span>
         {listing.imageDisclaimer ? <span className="absolute right-4 top-4 rounded-full bg-white/95 px-3 py-1.5 text-xs font-bold text-[#6B4B00] shadow-sm">Illustrative photos</span> : null}
       </div>
-      {listing.imageDisclaimer ? <p className="bg-[#FFF9E8] px-4 py-2 text-xs leading-relaxed text-[#6B4B00]">{photoNotice(listing.imageDisclaimer)}</p> : null}
+      {notice ? <p className="bg-[#FFF9E8] px-4 py-2 text-xs leading-relaxed text-[#6B4B00]">{notice}</p> : null}
 
       <div className="flex flex-1 flex-col p-5 sm:p-6">
         <div>
