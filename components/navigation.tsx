@@ -53,7 +53,7 @@ const navLinks: NavLink[] = [
       { label: 'Neon Wood', href: '/providers/neon-wood' },
       { label: 'Study Inn', href: '/providers/study-inn' },
       ...scrayePreviewLinks,
-      { label: 'Homes for Students' },
+      { label: 'Homes for Students', href: '/providers/homes-for-students' },
     ],
   },
   {
