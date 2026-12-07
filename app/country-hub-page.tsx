@@ -66,6 +66,26 @@ export default function CountryHubPage({ country }: CountryHubPageProps) {
           </div>
         </section>
 
+        {country.slug === 'uk' && (
+          <section className="bg-white px-6 py-8" aria-labelledby="uk-graduate-visa">
+            <div className="mx-auto max-w-7xl">
+              <h2 id="uk-graduate-visa" className="mb-3 font-heading text-xl font-extrabold">
+                Staying in the UK after graduation
+              </h2>
+              <p className="max-w-3xl text-sm leading-relaxed text-[#6B6860]">
+                For eligible graduates, the Graduate visa lasts two years if you apply by 31 December 2026
+                and 18 months if you apply from 1 January 2027. Graduates with a PhD or other doctoral
+                qualification can stay for three years. Apply from inside the UK after your education
+                provider reports your successful course completion to the Home Office and before your
+                Student or Tier 4 (General) visa expires.
+              </p>
+              <a href="https://www.gov.uk/graduate-visa" className="mt-3 inline-block text-sm font-semibold text-[#01329C] underline">
+                Check Graduate visa eligibility on GOV.UK
+              </a>
+            </div>
+          </section>
+        )}
+
         {/* Featured cities */}
         <section id="student-cities" className="scroll-mt-28 bg-[#F7F6F3] py-14 px-6">
           <div className="max-w-7xl mx-auto">
