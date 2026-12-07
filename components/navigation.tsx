@@ -3,6 +3,7 @@
 
 import { accommodationPartners } from '@/app/accommodation/partner-directory'
 import { scrayePreviewEnabled } from '@/lib/scraye-preview'
+import { countries } from '@/lib/country-data'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useState, useEffect, useCallback, useRef } from 'react'
@@ -23,22 +24,37 @@ type NavLink = {
   dropdown?: NavSubLink[]
 }
 
+const destinationGroups = [
+  { title: 'Cities', links: [
+    { name: 'London', href: '/cities/london' }, { name: 'Dubai', href: '/cities/dubai' },
+    { name: 'Dublin', href: '/cities/dublin' }, { name: 'All cities', href: '/cities' },
+  ] },
+  { title: 'Universities', links: [
+    { name: 'Middlesex University Dubai', href: '/universities/middlesex-dubai' },
+    { name: 'All universities', href: '/universities' },
+  ] },
+  { title: 'Countries', links: [...countries].sort((a,b) => a.name.localeCompare(b.name, 'en')).map(c => ({ name: c.name, href: '/' + c.slug })) },
+]
+
+function DestinationMenu({ mobile, close }: { mobile?: boolean; close: () => void }) {
+  return <div className="grid gap-3 lg:grid-cols-2">
+    {destinationGroups.map(({ title, links }) => {
+      const items = <ul className={title === 'Countries' ? 'lg:columns-2' : ''}>{links.map(({ name, href }) =>
+        <li key={href} className="break-inside-avoid"><Link href={href} onClick={close} className="flex min-h-11 items-center rounded px-2 text-sm hover:bg-[#F7F6F3] focus-visible:ring-2">{name}</Link></li>
+      )}</ul>
+      return mobile ? <details key={title}><summary className="cursor-pointer px-2 py-3 font-bold">{title}</summary>{items}</details> :
+        <section key={title} className={title === 'Countries' ? 'col-start-2 row-start-1 row-span-2' : 'col-start-1'}>
+          <h3 className="px-2 text-sm font-bold">{title}</h3>{items}
+        </section>
+    })}
+  </div>
+}
+
 const navLinks: NavLink[] = [
 {
   label: 'Destinations',
   href: '/cities',
-  dropdown: [
-    { label: 'All Universities', href: '/universities' },
-    { label: 'All Cities', href: '/cities', dividerAfter: true },
-    { label: 'United Kingdom', href: '/uk' },
-    { label: 'Australia', href: '/australia' },
-    { label: 'Germany', href: '/germany' },
-    { label: 'Ireland', href: '/ireland' },
-    { label: 'Italy', href: '/italy' },
-    { label: 'Spain', href: '/spain' },
-    { label: 'Dubai', href: '/cities/dubai' },
-    { label: 'France', href: '/france' },
-  ],
+  dropdown: [],
 },
   {
     label: 'Accommodation',
@@ -273,11 +289,11 @@ export default function Navbar() {
                       aria-hidden={activeDropdown !== idx}
                       inert={activeDropdown !== idx}
                       data-open={activeDropdown === idx}
-                      className={`nav-dropdown absolute top-full z-50 pt-2 ${link.label === 'Accommodation' ? 'left-1/2 -ml-[24rem] w-[48rem]' : 'left-0 w-60'}`}
+                      className={`nav-dropdown absolute top-full z-50 pt-2 ${link.label !== 'Resources' ? 'left-1/2 -ml-[24rem] w-[48rem]' : 'left-0 w-60'}`}
                     >
                       <div className="max-h-[70vh] overflow-y-auto rounded-2xl border border-[#E8E6E1] bg-white p-4 shadow-[0_18px_50px_rgba(15,23,42,0.14)]">
                         <div className={link.label === 'Accommodation' ? 'grid grid-cols-[12rem_1fr] gap-4' : ''}>
-                        <div>{link.dropdown.map((subLink) =>
+                        <div>{link.label === 'Destinations' && <DestinationMenu close={() => setActiveDropdown(null)} />}{link.dropdown.map((subLink) =>
                           subLink.href ? (
                             <Link
                               key={subLink.label}
@@ -429,8 +445,9 @@ export default function Navbar() {
                     inert={openMobileDropdown !== idx}
                     data-open={openMobileDropdown === idx}
                     className="nav-mobile-submenu flex flex-col gap-1 pl-4"
-                    style={link.label === 'Accommodation' && openMobileDropdown === idx ? { maxHeight: 'none', overflow: 'visible' } : undefined}
+                    style={link.label !== 'Resources' && openMobileDropdown === idx ? { maxHeight: 'none', overflow: 'visible' } : undefined}
                   >
+                    {link.label === 'Destinations' && <DestinationMenu mobile close={closeMobileDrawer} />}
                     {link.dropdown.map((subLink) =>
                       subLink.href ? (
                         <Link
