@@ -30,3 +30,17 @@ export async function GET(request) {
     return Response.json({accounts:summary},{headers:{'Cache-Control':'no-store'}})
   } catch(e) { return Response.json({error:e.message},{status:503,headers:{'Cache-Control':'no-store'}}) }
 }
+
+export async function POST(request) {
+  const secret = process.env.HFS_DISCOVERY_SECRET
+  const expected = Buffer.from('Bearer ' + (secret || ''))
+  const supplied = Buffer.from(request.headers.get('authorization') || '')
+  if (!secret || expected.length !== supplied.length || !timingSafeEqual(expected, supplied)) return Response.json({error:'Unauthorized'}, {status:401})
+  try {
+    const input = await request.json()
+    const db = createClient(process.env.ACCOMMODATION_SUPABASE_URL, process.env.ACCOMMODATION_SUPABASE_SECRET_KEY || process.env.ACCOMMODATION_SUPABASE_SERVICE_ROLE_KEY, {auth:{persistSession:false}})
+    const {data,error} = await db.rpc('ha_stage_sturents_discovery',{landlord:input.landlord,page:input.page})
+    if(error) return Response.json({error:'Could not stage page'},{status:503})
+    return Response.json({snapshot:data},{headers:{'Cache-Control':'no-store'}})
+  } catch { return Response.json({error:'Invalid capture'},{status:400}) }
+}
