@@ -295,18 +295,18 @@ export async function catalogueRecommendationRooms() {
 
 export async function listedProviderInventory() {
   const client = catalogueClient()
-  const counts = new Map<string, { count: number; cities: Set<string> }>()
+  const counts = new Map<string, { count: number; countries: Set<string> }>()
   for (let start = 0; ; start += 500) {
-    const { data, error } = await client.from(properties).select('provider,city')
+    const { data, error } = await client.from(properties).select('provider,country')
       .is('payload->>redirectPropertySlug', null).order('id').range(start, start + 499)
     if (error) throw error
     for (const row of data) {
-      const entry = counts.get(row.provider) ?? { count: 0, cities: new Set<string>() }
+      const entry = counts.get(row.provider) ?? { count: 0, countries: new Set<string>() }
       entry.count++
-      if (row.city) entry.cities.add(row.city)
+      if (row.country) entry.countries.add(row.country)
       counts.set(row.provider, entry)
     }
     if (data.length < 500) break
   }
-  return Object.fromEntries([...counts].map(([key, entry]) => [key, { count: entry.count, cities: [...entry.cities].sort() }]))
+  return Object.fromEntries([...counts].map(([key, entry]) => [key, { count: entry.count, countries: [...entry.countries].sort() }]))
 }
