@@ -9,7 +9,7 @@ import PageBanner from '@/components/page-banner'
 
 export const metadata: Metadata = {
   title: 'Accommodation providers | HearthAway',
-  description: 'Meet the accommodation providers on HearthAway and explore their listed properties by city.',
+  description: 'Meet the accommodation providers on HearthAway and explore their listed properties by country.',
   alternates: { canonical: '/providers' },
 }
 
@@ -30,10 +30,10 @@ export default async function ProvidersPage() {
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {providers.map((provider) => (
               <li key={provider.slug}>
-                <Link href={`/providers/${provider.slug}`} className="flex min-h-14 h-full flex-col items-start justify-center gap-2 rounded-xl border border-[#E8E6E1] bg-white px-5 py-3 font-semibold text-[#00319D] hover:underline focus-visible:ring-2">
+                <Link href={`/providers/${provider.slug}`} className="flex min-h-14 h-full flex-col items-start justify-start text-left gap-2 rounded-xl border border-[#E8E6E1] bg-white px-5 py-3 font-semibold text-[#00319D] hover:underline focus-visible:ring-2">
                   <span className="text-xl">{provider.name}</span>
                   <span className="text-sm text-slate-700">{inventory[provider.catalogueKey ?? provider.slug].count} {inventory[provider.catalogueKey ?? provider.slug].count === 1 ? 'property' : 'properties'}</span>
-                  <span className="line-clamp-2 text-sm font-normal text-slate-600">{inventory[provider.catalogueKey ?? provider.slug].cities.join(' · ')}</span>
+                  <span className="text-sm font-normal text-slate-600">{inventory[provider.catalogueKey ?? provider.slug].countries.join(', ')}</span>
                 </Link>
               </li>
             ))}
