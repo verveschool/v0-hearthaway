@@ -29,9 +29,8 @@ const sortedCountries = [...countries].sort((a, b) => a.name.localeCompare(b.nam
 const navLinks: NavLink[] = [
 {
   label: 'Destinations',
-  href: '/cities',
+  href: '/universities',
   dropdown: [
-    { label: 'All Cities', href: '/cities' },
     { label: 'All Universities', href: '/universities' },
   ],
 },
