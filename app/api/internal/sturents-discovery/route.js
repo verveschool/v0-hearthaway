@@ -17,6 +17,13 @@ export async function GET(request) {
   try {
     const client = sturentsClient({channel:process.env.STURENTS_CHANNEL_ID,key:process.env.STURENTS_CHANNEL_KEY,requestGate,timeoutMs:15000})
     const url = new URL(request.url)
+    if (url.searchParams.get('refresh') === 'yes') {
+      if (!process.env.CRON_SECRET) throw Error('Missing sync authentication')
+      const sync = await fetch('https://www.hearthaway.com/api/cron/homes-for-students', {
+        headers: { authorization: 'Bearer ' + process.env.CRON_SECRET }, cache: 'no-store'
+      })
+      return new Response(await sync.text(), { status: sync.status, headers: { 'content-type':'application/json', 'cache-control':'no-store' } })
+    }
     const landlord = url.searchParams.get('landlord')
     if (landlord) {
       if (!['P2G6OJWQ90', '16YJ416Q85'].includes(landlord)) return Response.json({error:'Unsupported account'}, {status:400})

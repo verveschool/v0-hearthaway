@@ -41,7 +41,7 @@ export async function GET(request) {
   if (!claim.data) return Response.json({ error: 'Sync is in cooldown' }, { status: 429 })
   let phase = 'capture'
   try {
-    const client = sturentsClient({
+    const sourceClient = sturentsClient({
       channel: process.env.STURENTS_CHANNEL_ID,
       key: process.env.STURENTS_CHANNEL_KEY,
       timeoutMs: 10_000,
@@ -57,13 +57,21 @@ export async function GET(request) {
         },
       },
     })
+    let summaryPromise
+    const client = { ...sourceClient, summary: () => summaryPromise ??= sourceClient.summary() }
     const accounts = await captureSturents(client, {
       company_id: 'D1JQ84GOR7', landlord_ids: buildings.map(building => building.landlord),
       maximum_count: 10000, maximum_requests: 4,
     })
+    const houses = await captureSturents(client, {
+      company_id: 'D1JQ8MEQOR', landlord_ids: ['P2G6OJWQ90', '16YJ416Q85'],
+      maximum_count: 10000, maximum_requests: 50,
+    })
     phase = 'validation'
     const withdrawn = new Set(config.withdrawn_properties.map(item => item.name.toLowerCase()))
     if (accounts.some(account => account.pages.some(page => page.properties.some(property =>
+      withdrawn.has(property.address?.property_name?.trim().toLowerCase()))))) throw new Error('Withdrawn property requires review')
+    if (houses.some(account => account.pages.some(page => page.properties.some(property =>
       withdrawn.has(property.address?.property_name?.trim().toLowerCase()))))) throw new Error('Withdrawn property requires review')
     const count = accounts.reduce((sum, account) => sum + account.pages.reduce((total, page) => total + page.properties.length, 0), 0)
     const manifest = sturentsManifest(accounts, 'homes-for-students', new Date().toISOString(), count, buildings)
@@ -71,9 +79,19 @@ export async function GET(request) {
     if (audit.errors.length || audit.items.some(item => item.status !== 'ready')) throw new Error('Snapshot validation failed')
     const projected = projectHomesForStudents(manifest, slugs)
     phase = 'reconciliation'
+    const stagedPages = []
+    for (const account of houses) {
+      for (const page of account.pages) {
+        const staged = await db.rpc('ha_stage_sturents_discovery', { landlord: account.landlord, page })
+        if (staged.error || typeof staged.data !== 'string') throw new Error('Could not stage house page')
+        stagedPages.push(staged.data)
+      }
+    }
+    const houseResult = await db.rpc('ha_publish_sturents_houses', { snapshot_keys: stagedPages })
+    if (houseResult.error) throw new Error('House reconciliation requires review')
     const result = await db.rpc('ha_apply_hfs_sync', { properties: projected, source: accounts })
     if (result.error) throw new Error('Catalogue reconciliation failed')
-    return Response.json({ success: true, ...result.data })
+    return Response.json({ success: true, ...result.data, houses: houseResult.data })
   } catch {
     const failure = await db.rpc('ha_fail_hfs_sync', { started_at: claim.data, phase })
     console.error('Homes for Students sync failed', { phase, startedAt: claim.data, recorded: failure.data === true })
