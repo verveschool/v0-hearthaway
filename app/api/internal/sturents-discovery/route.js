@@ -16,6 +16,15 @@ export async function GET(request) {
   }
   try {
     const client = sturentsClient({channel:process.env.STURENTS_CHANNEL_ID,key:process.env.STURENTS_CHANNEL_KEY,requestGate,timeoutMs:15000})
+    const url = new URL(request.url)
+    const landlord = url.searchParams.get('landlord')
+    if (landlord) {
+      if (!['P2G6OJWQ90', '16YJ416Q85'].includes(landlord)) return Response.json({error:'Unsupported account'}, {status:400})
+      const page = Number(url.searchParams.get('page') || '1')
+      if (!Number.isSafeInteger(page) || page < 1 || page > 1000) return Response.json({error:'Invalid page'}, {status:400})
+      const result = await client.properties(landlord, page)
+      return Response.json(result, {headers:{'Cache-Control':'no-store'}})
+    }
     const summary = await client.summary()
     if (!Array.isArray(summary)) throw Error('Invalid summary')
     return Response.json({accounts:summary},{headers:{'Cache-Control':'no-store'}})
