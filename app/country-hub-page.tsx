@@ -1,3 +1,4 @@
+import { ukCityPhotos } from '@/lib/uk-city-photos'
 import Navigation from '@/components/navigation'
 import PageBanner from '@/components/page-banner'
 import DestinationGuideLink from '@/components/destination-guide-link'
@@ -108,10 +109,11 @@ export default function CountryHubPage({ country }: CountryHubPageProps) {
                   className="group overflow-hidden rounded-2xl border border-[#E8E6E1] hover:shadow-xl transition-all duration-300 bg-white"
                 >
                   <div className="relative h-52 overflow-hidden">
-{city.image ? (
+{(country.slug === 'uk' && ukCityPhotos[city.slug]) || city.image ? (
                     <Image
-                      src={city.image}
+                      src={(country.slug === 'uk' && ukCityPhotos[city.slug]?.src) || city.image!}
                       alt={`View of ${city.name}`}
+                      style={country.slug === 'uk' ? { filter: 'saturate(0.78)' } : undefined}
                       fill
                       className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
@@ -131,6 +133,10 @@ export default function CountryHubPage({ country }: CountryHubPageProps) {
                 </Link>
               ))}
             </div>
+            {country.slug === 'uk' && <details className="mt-4 text-sm"><summary>City photo credits</summary><ul>{featuredCities.map(city => {
+              const photo = ukCityPhotos[city.slug]
+              return photo ? <li key={city.slug}><a href={photo.source}>{photo.credit}</a> · <a href={photo.license}>Licence</a> · cropped and colour adjusted</li> : null
+            })}</ul></details>}
           </div>
         </section>
 
