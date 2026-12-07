@@ -78,7 +78,18 @@ const sortedProviders = accommodationPartners
 
 function ProviderBrowser({ onNavigate, mobile = false }: { onNavigate: () => void; mobile?: boolean }) {
   const [query, setQuery] = useState('')
+  const [listed, setListed] = useState<string[] | null>(null)
+  const [failed, setFailed] = useState(false)
+  useEffect(() => {
+    const controller = new AbortController()
+    fetch('/api/listed-providers', { signal: controller.signal }).then(async response => {
+      if (!response.ok) throw new Error('Provider list unavailable')
+      setListed(await response.json())
+    }).catch(() => { if (!controller.signal.aborted) setFailed(true) })
+    return () => controller.abort()
+  }, [])
   const matchingProviders = sortedProviders.filter((provider) =>
+    listed?.includes(provider.catalogueKey ?? provider.slug) &&
     provider.name.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase())
   )
 
@@ -115,7 +126,7 @@ function ProviderBrowser({ onNavigate, mobile = false }: { onNavigate: () => voi
           ))}
         </ul>
       ) : (
-        <p className="py-4 text-sm text-[#6B6860]">No providers found. Try another name.</p>
+        <p className="py-4 text-sm text-[#6B6860]">{failed ? 'Open View all to browse providers.' : listed ? 'No providers found. Try another name.' : 'Loading providers…'}</p>
       )}
     </div>
   )
@@ -283,7 +294,7 @@ export default function Navbar() {
                             </span>
                           )
                         )}</div>
-                        {link.label === 'Accommodation' && <ProviderBrowser onNavigate={() => setActiveDropdown(null)} />}
+                        {link.label === 'Accommodation' && activeDropdown === idx && <ProviderBrowser onNavigate={() => setActiveDropdown(null)} />}
                         </div>
                       </div>
                     </div>
@@ -438,7 +449,7 @@ export default function Navbar() {
                         </span>
                       )
                     )}
-                    {link.label === 'Accommodation' && <ProviderBrowser mobile onNavigate={closeMobileDrawer} />}
+                    {link.label === 'Accommodation' && openMobileDropdown === idx && <ProviderBrowser mobile onNavigate={closeMobileDrawer} />}
                   </div>
                 </div>
               ) : (
