@@ -1,7 +1,8 @@
 
 'use client'
 
-import { scrayePreviewLinks } from '@/lib/scraye-preview'
+import { accommodationPartners } from '@/app/accommodation/partner-directory'
+import { scrayePreviewEnabled } from '@/lib/scraye-preview'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useState, useEffect, useCallback, useRef } from 'react'
@@ -46,14 +47,6 @@ const navLinks: NavLink[] = [
       { label: 'All Providers', href: '/providers' },
       { label: 'All Properties', href: '/accommodation' },
       { label: 'All Rooms', href: '/accommodation/rooms', dividerAfter: true },
-      { label: 'Vita Student', href: '/providers/vita-student' },
-      { label: 'STACEY', href: '/providers/stacey' },
-      { label: 'Leevin Stay', href: '/providers/leevin-stay' },
-      { label: 'Iglu', href: '/providers/iglu' },
-      { label: 'Neon Wood', href: '/providers/neon-wood' },
-      { label: 'Study Inn', href: '/providers/study-inn' },
-      ...scrayePreviewLinks,
-      { label: 'Homes for Students', href: '/providers/homes-for-students' },
     ],
   },
   {
@@ -78,6 +71,66 @@ const navLinks: NavLink[] = [
     ],
   },
 ]
+
+const sortedProviders = accommodationPartners
+  .filter((provider) => provider.slug !== 'scraye' || scrayePreviewEnabled)
+  .sort((a, b) => a.name.localeCompare(b.name, 'en'))
+
+function ProviderBrowser({ onNavigate, mobile = false }: { onNavigate: () => void; mobile?: boolean }) {
+  const [query, setQuery] = useState('')
+  const [listed, setListed] = useState<string[] | null>(null)
+  const [failed, setFailed] = useState(false)
+  useEffect(() => {
+    const controller = new AbortController()
+    fetch('/api/listed-providers', { signal: controller.signal }).then(async response => {
+      if (!response.ok) throw new Error('Provider list unavailable')
+      setListed(await response.json())
+    }).catch(() => { if (!controller.signal.aborted) setFailed(true) })
+    return () => controller.abort()
+  }, [])
+  const matchingProviders = sortedProviders.filter((provider) =>
+    listed?.includes(provider.catalogueKey ?? provider.slug) &&
+    provider.name.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase())
+  )
+
+  return (
+    <div className={mobile ? 'border-t border-[#E8E6E1] px-3 pt-4' : 'border-l border-[#E8E6E1] pl-5'}>
+      <div className="flex items-center justify-between gap-3">
+        <h3 className="text-sm font-bold text-[#1A1A1A]">Browse providers</h3>
+        <Link href="/providers" onClick={onNavigate} className="rounded text-sm font-semibold text-[#01329C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#01329C]">
+          View all
+        </Link>
+      </div>
+      <label className="mt-3 block">
+        <span className="sr-only">Search providers</span>
+        <input
+          type="search"
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          placeholder="Search providers"
+          className="min-h-11 w-full rounded-lg border border-[#E8E6E1] bg-[#F7F6F3] px-3 text-sm text-[#1A1A1A] placeholder:text-[#6B6860] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#01329C]"
+        />
+      </label>
+      {matchingProviders.length ? (
+        <ul className={mobile ? 'mt-2 grid grid-cols-1 gap-0.5' : 'mt-2 grid grid-cols-2 gap-x-4 gap-y-0.5 xl:grid-cols-3'}>
+          {matchingProviders.map((provider) => (
+            <li key={provider.slug}>
+              <Link
+                href={`/providers/${provider.slug}`}
+                onClick={onNavigate}
+                className="flex min-h-11 items-center rounded-lg px-2 py-2 text-sm font-medium text-[#1A1A1A] hover:bg-[#F7F6F3] hover:text-[#01329C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#01329C]"
+              >
+                {provider.name}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="py-4 text-sm text-[#6B6860]">{failed ? 'Open View all to browse providers.' : listed ? 'No providers found. Try another name.' : 'Loading providers…'}</p>
+      )}
+    </div>
+  )
+}
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
@@ -220,10 +273,11 @@ export default function Navbar() {
                       aria-hidden={activeDropdown !== idx}
                       inert={activeDropdown !== idx}
                       data-open={activeDropdown === idx}
-                      className="nav-dropdown absolute left-0 top-full z-50 w-60 pt-2"
+                      className={`nav-dropdown absolute top-full z-50 pt-2 ${link.label === 'Accommodation' ? 'left-1/2 -ml-[24rem] w-[48rem]' : 'left-0 w-60'}`}
                     >
-                      <div className="max-h-[70vh] overflow-y-auto rounded-2xl border border-[#E8E6E1] bg-white p-2 shadow-[0_18px_50px_rgba(15,23,42,0.14)]">
-                        {link.dropdown.map((subLink) =>
+                      <div className="max-h-[70vh] overflow-y-auto rounded-2xl border border-[#E8E6E1] bg-white p-4 shadow-[0_18px_50px_rgba(15,23,42,0.14)]">
+                        <div className={link.label === 'Accommodation' ? 'grid grid-cols-[12rem_1fr] gap-4' : ''}>
+                        <div>{link.dropdown.map((subLink) =>
                           subLink.href ? (
                             <Link
                               key={subLink.label}
@@ -239,7 +293,9 @@ export default function Navbar() {
                               {subLink.label}
                             </span>
                           )
-                        )}
+                        )}</div>
+                        {link.label === 'Accommodation' && activeDropdown === idx && <ProviderBrowser onNavigate={() => setActiveDropdown(null)} />}
+                        </div>
                       </div>
                     </div>
                   </>
@@ -373,6 +429,7 @@ export default function Navbar() {
                     inert={openMobileDropdown !== idx}
                     data-open={openMobileDropdown === idx}
                     className="nav-mobile-submenu flex flex-col gap-1 pl-4"
+                    style={link.label === 'Accommodation' && openMobileDropdown === idx ? { maxHeight: 'none', overflow: 'visible' } : undefined}
                   >
                     {link.dropdown.map((subLink) =>
                       subLink.href ? (
@@ -392,6 +449,7 @@ export default function Navbar() {
                         </span>
                       )
                     )}
+                    {link.label === 'Accommodation' && openMobileDropdown === idx && <ProviderBrowser mobile onNavigate={closeMobileDrawer} />}
                   </div>
                 </div>
               ) : (
