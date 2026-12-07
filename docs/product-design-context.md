@@ -217,3 +217,4 @@ Live review during setup covered the homepage, property index and one Vita prope
 | Date | Change | Basis |
 | --- | --- | --- |
 | 15 November 2026 | Established product/design context and evidence boundaries | Owner instructions; pinned main-branch source/tree; read-only public website review |
+| 8 December 2026 | Added searchable provider navigation for desktop and mobile | Owner-approved menu redesign; providers use the existing shared directory, which must be updated for new provider pages |
