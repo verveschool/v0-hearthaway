@@ -2,7 +2,6 @@
 const nextConfig = {
   outputFileTracingIncludes: {
     '/api/cron/homes-for-students': ['./scripts/partner-import/configs/*.json'],
-    '/api/internal/sturents-discovery': ['./scripts/partner-import/configs/*.json'],
   },
   // Bypasses all strict TypeScript compilation and type errors during build
   typescript: {
