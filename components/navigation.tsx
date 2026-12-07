@@ -2,6 +2,7 @@
 'use client'
 
 import { accommodationPartners } from '@/app/accommodation/partner-directory'
+import { scrayePreviewEnabled } from '@/lib/scraye-preview'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useState, useEffect, useCallback, useRef } from 'react'
@@ -71,7 +72,8 @@ const navLinks: NavLink[] = [
   },
 ]
 
-const sortedProviders = [...accommodationPartners]
+const sortedProviders = accommodationPartners
+  .filter((provider) => provider.slug !== 'scraye' || scrayePreviewEnabled)
   .sort((a, b) => a.name.localeCompare(b.name, 'en'))
 
 function ProviderBrowser({ onNavigate, mobile = false }: { onNavigate: () => void; mobile?: boolean }) {
