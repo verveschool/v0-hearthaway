@@ -236,6 +236,15 @@ test('keeps conflicting disabled terms separate without treating them as availab
   assert.notEqual(conflict.items[0].status, 'ready')
 })
 
+test('numeric room identifiers retain the same identity as strings', () => {
+  const item = listing('with-rooms')
+  item.room_details = [{ room_id: 42, room_name: 'Room 42' }]
+  item.contracts[0].prices[0].room_name = 'Room 42'
+  const numeric = manifest([['A', item]]).properties[0].rooms[0].external_id
+  item.room_details[0].room_id = '42'
+  assert.equal(manifest([['A', item]]).properties[0].rooms[0].external_id, numeric)
+})
+
 test('reviewed PBSA building groups retain room identities and reject address drift', () => {
   const first = listing('type-1')
   const second = listing('type-2')
