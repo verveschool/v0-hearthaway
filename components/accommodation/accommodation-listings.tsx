@@ -53,6 +53,13 @@ export function PropertyCard({ listing, filters, compact = false }: {
             notice={notice}
             labels={Object.assign({}, ...listing.roomTypes.map(room => Object.fromEntries(room.images.map(src => [src, room.imageLabels?.[src] ?? room.name]))), listing.galleryLabels)}
             notices={Object.assign({}, ...listing.roomTypes.map(room => Object.fromEntries(room.images.map(src => [src, photoNotice(room.imageDisclaimer) ?? notice]))))}
+            photoListings={Object.assign({}, ...listing.roomTypes.map(room => Object.fromEntries(room.images.map(src => [src, {
+              kind: (room.inventoryKind === 'whole-home' ? 'home' : 'room') as 'home' | 'room',
+              propertyName: listing.name, roomName: room.name, location: listing.city,
+              priceLabel: getCardPriceLabel(room.priceLabel) || undefined,
+              href: `/accommodation/rooms/${room.catalogueSlug ?? listing.slug + '--' + room.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
+              linkLabel: room.inventoryKind === 'whole-home' ? 'View home details' : 'View room details',
+            }]))))}
             listing={{ kind: 'property', propertyName: listing.name, location: [listing.city, listing.country].filter(Boolean).join(', '),
               priceLabel: mixedUnits ? undefined : startingLabel ? `From ${getCardPriceLabel(startingLabel)}` : undefined,
               href: `/accommodation/property/${listing.slug}`, linkLabel: 'View property' }}
