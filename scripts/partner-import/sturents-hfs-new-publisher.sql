@@ -67,10 +67,10 @@ begin
     insert into catalogue.properties(slug,provider,city_id,source_key)
       values(item->>'slug','homes-for-students',city_id,item->>'key') returning id into p_id;
     p_order:=p_order+1;
-    insert into public.ha_catalogue_properties(id,slug,provider,city,country,sort_order,search_text,payload,card_payload,weekly_gbp)
+    insert into public.ha_catalogue_properties(id,slug,provider,city,country,sort_order,search_text,payload,card_payload)
       values(p_id,item->>'slug','homes-for-students',item->>'city','United Kingdom',p_order,
         lower(concat_ws(' ',item->>'name',item->>'city',item->>'address','Homes for Students')),
-        item-'rooms',item-'rooms',(item->>'propertyPriceFrom')::numeric);
+        item-'rooms',item-'rooms');
     ordinal_no:=0;
     for room in select value from jsonb_array_elements(item->'rooms') loop
       if coalesce(room->>'catalogueSlug','') not like (item->>'slug')||'--%'
@@ -94,9 +94,9 @@ begin
       insert into catalogue.rooms(slug,property_id,source_key,identity_basis)
         values(room->>'catalogueSlug',p_id,room->>'sourceId','StuRents landlord and property ID') returning id into r_id;
       ordinal_no:=ordinal_no+1; r_order:=r_order+1;
-      insert into public.ha_catalogue_rooms(id,slug,property_id,ordinal,sort_order,search_text,payload,card_payload,weekly_gbp)
+      insert into public.ha_catalogue_rooms(id,slug,property_id,ordinal,sort_order,search_text,payload,card_payload)
         values(r_id,room->>'catalogueSlug',p_id,ordinal_no,r_order,
-          lower(concat_ws(' ',room->>'name',item->>'name',item->>'city')),room,room,(room->>'priceFrom')::numeric);
+          lower(concat_ws(' ',room->>'name',item->>'name',item->>'city')),room,room);
       inserted_rooms:=inserted_rooms+1;
     end loop;
     inserted_properties:=inserted_properties+1;
