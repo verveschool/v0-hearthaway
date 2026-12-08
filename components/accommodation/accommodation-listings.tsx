@@ -45,16 +45,14 @@ export function PropertyCard({ listing, filters, compact = false }: {
   const buildingNames = [...new Set(listing.buildings.flatMap((building) => building.name ? [building.name] : []))]
 
   return (
-    <Link
-      href={`/accommodation/property/${listing.slug}`}
-      aria-label={`View ${listing.name} student property in ${listing.city}`}
-      className="group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-[#E8E6E1] bg-white transition-shadow hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00319D] focus-visible:ring-offset-2"
-    >
+    <article className="group flex flex-col overflow-hidden rounded-2xl border border-[#E8E6E1] bg-white transition-shadow hover:shadow-md">
       <div className="relative aspect-[4/3] overflow-hidden bg-[#F1F0EC]">
         {previewImage ? (
           <CardGallery cover={previewImage} name={listing.name}
             gallery={[...listing.gallery, ...listing.roomTypes.flatMap(room => room.images)]}
-            labels={listing.galleryLabels}
+            notice={notice}
+            labels={Object.assign({}, ...listing.roomTypes.map(room => Object.fromEntries(room.images.map(src => [src, room.imageLabels?.[src] ?? room.name]))), listing.galleryLabels)}
+            notices={Object.assign({}, ...listing.roomTypes.map(room => Object.fromEntries(room.images.map(src => [src, photoNotice(room.imageDisclaimer) ?? notice]))))}
             sizes="(min-width: 1280px) 410px, (min-width: 640px) 50vw, 100vw"
           />
         ) : (
@@ -63,11 +61,16 @@ export function PropertyCard({ listing, filters, compact = false }: {
             <span className="text-sm font-semibold">Property photos coming soon</span>
           </div>
         )}
-        <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1.5 text-xs font-bold text-[#00319D] shadow-sm">
+        <span className="pointer-events-none absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1.5 text-xs font-bold text-[#00319D] shadow-sm">
           {listing.city}
         </span>
-        {listing.imageDisclaimer ? <span className="absolute right-4 top-4 rounded-full bg-white/95 px-3 py-1.5 text-xs font-bold text-[#6B4B00] shadow-sm">Illustrative photos</span> : null}
+        {listing.imageDisclaimer ? <span className="pointer-events-none absolute right-4 top-4 rounded-full bg-white/95 px-3 py-1.5 text-xs font-bold text-[#6B4B00] shadow-sm">Illustrative photos</span> : null}
       </div>
+    <Link
+      href={`/accommodation/property/${listing.slug}`}
+      aria-label={`View ${listing.name} student property in ${listing.city}`}
+      className="flex flex-1 flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00319D] focus-visible:ring-offset-2"
+    >
       {notice ? <p className="bg-[#FFF9E8] px-4 py-2 text-xs leading-relaxed text-[#6B4B00]">{notice}</p> : null}
 
       <div className="flex flex-1 flex-col p-5 sm:p-6">
@@ -93,6 +96,7 @@ export function PropertyCard({ listing, filters, compact = false }: {
         </div>
       </div>
     </Link>
+    </article>
   )
 }
 

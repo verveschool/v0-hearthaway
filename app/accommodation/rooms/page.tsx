@@ -154,16 +154,12 @@ export default async function RoomsPage({ searchParams }: RoomsPageProps) {
                 return (
                   <article
                     key={slug}
-                    className="overflow-hidden rounded-2xl border border-[#E8E6E1] bg-white transition-shadow hover:shadow-md"
+                    className="flex flex-col overflow-hidden rounded-2xl border border-[#E8E6E1] bg-white transition-shadow hover:shadow-md"
                   >
-                    <Link
-                      href={`/accommodation/rooms/${slug}`}
-                      className="group block h-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#00319D]"
-                    >
                       {cardCover(slug, room.cardCoverUrl) ? (
                         <div className="aspect-[4/3] overflow-hidden">
                           <CardGallery cover={cardCover(slug, room.cardCoverUrl)!} gallery={room.images}
-                            name={property.name} labels={room.imageLabels}
+                            notice={notice} name={`${room.name} at ${property.name}`} labels={room.imageLabels}
                             sizes="(min-width: 1280px) 392px, (min-width: 640px) 50vw, 100vw" />
                         </div>
                       ) : (
@@ -172,6 +168,10 @@ export default async function RoomsPage({ searchParams }: RoomsPageProps) {
                           className="aspect-[4/3] bg-[#F1F0EC]"
                         />
                       )}
+                    <Link
+                      href={`/accommodation/rooms/${slug}`}
+                      className="group block flex-1 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#00319D]"
+                    >
                       {notice ? <p className="bg-[#FFF9E8] px-4 py-2 text-xs leading-relaxed text-[#6B4B00]">{notice}</p> : null}
 
                       <div className="p-5">
