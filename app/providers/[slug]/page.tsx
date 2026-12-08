@@ -11,6 +11,7 @@ import Navigation from '@/components/navigation'
 import PageBanner from '@/components/page-banner'
 import { defaultBookingChecks, providerGuides } from '@/lib/provider-pages'
 
+const CLV_SOCIAL_IMAGE = 'https://cdn.campuslivingvillages.com/public/HeroBlock/15410/Images/WSU-1__ScaleMaxWidthWzE5MjBd.png'
 const ESAW_SOCIAL_IMAGE = 'https://esaw.london/media/y5vgdlwd/premium-studio-front-view-1.webp'
 const HFS_SOCIAL_IMAGE = 'https://public.sturents.com/photos/9245671.jpg'
 const LEEVIN_SOCIAL_IMAGE = 'https://media-cdn.holidaycheck.com/image/fetch/w_640%2Ch_480%2Cc_fit%2Cq_auto%2Cf_auto/https%3A%2F%2Fi.travelapi.com%2Flodging%2F101000000%2F100620000%2F100615100%2F100615042%2F176adf9a.jpg'
@@ -26,6 +27,24 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: `${title} | HearthAway`,
     description: partner.about,
     alternates: { canonical: `/providers/${partner.slug}` },
+    ...(partner.slug === 'campus-living-villages'
+      ? {
+          openGraph: {
+            title: `${title} | HearthAway`,
+            description: partner.about,
+            url: 'https://www.hearthaway.com/providers/campus-living-villages',
+            siteName: 'HearthAway',
+            type: 'website',
+            images: [{ url: CLV_SOCIAL_IMAGE, width: 1920, height: 1080, alt: 'Exterior of Western Sydney University Village Parramatta' }],
+          },
+          twitter: {
+            card: 'summary_large_image',
+            title: `${title} | HearthAway`,
+            description: partner.about,
+            images: [CLV_SOCIAL_IMAGE],
+          },
+        }
+      : {}),
     ...(partner.slug === 'esaw'
       ? {
           openGraph: {
