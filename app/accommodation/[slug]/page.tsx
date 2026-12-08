@@ -43,7 +43,8 @@ type LegacyAccommodationPageProps = {
 
 export default async function LegacyAccommodationPage({ params }: LegacyAccommodationPageProps) {
   const { slug } = await params
-  const property = await catalogueProperty(legacyPropertySlugs[slug] ?? slug)
+  const targetSlug = Object.hasOwn(legacyPropertySlugs, slug) ? legacyPropertySlugs[slug] : slug
+  const property = await catalogueProperty(targetSlug)
   if (property) permanentRedirect(propertyPath(property.slug))
 
   const room = await catalogueRoom(slug)
