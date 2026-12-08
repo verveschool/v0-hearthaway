@@ -146,7 +146,14 @@ export default async function PropertyDetailPage({
   const photos = gallery.map(src => {
     const room = property.roomTypes.find(item => item.images.includes(src))
     return { src, label: room?.imageLabels?.[src] ?? property.galleryLabels?.[src] ?? room?.name,
-      notice: photoNotice(room?.imageDisclaimer) ?? propertyPhotoNotice }
+      notice: photoNotice(room?.imageDisclaimer) ?? propertyPhotoNotice,
+      listing: room ? {
+        kind: (room.inventoryKind === 'whole-home' ? 'home' : 'room') as 'home' | 'room',
+        propertyName: property.name, roomName: room.name, location: property.city,
+        priceLabel: getCardPriceLabel(room.priceLabel) || undefined,
+        href: `/accommodation/rooms/${room.catalogueSlug ?? getAccommodationRoomSlug(property.slug, room.name)}`,
+        linkLabel: room.inventoryKind === 'whole-home' ? 'View home details' : 'View room details',
+      } : undefined }
   })
   const additionalImages = gallery.slice(1, 4)
   const provider = getCataloguePartner(property.provider)
