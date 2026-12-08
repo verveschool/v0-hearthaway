@@ -16,6 +16,8 @@ const ESAW_SOCIAL_IMAGE = 'https://esaw.london/media/y5vgdlwd/premium-studio-fro
 const HFS_SOCIAL_IMAGE = 'https://public.sturents.com/photos/9245671.jpg'
 const LEEVIN_SOCIAL_IMAGE = 'https://media-cdn.holidaycheck.com/image/fetch/w_640%2Ch_480%2Cc_fit%2Cq_auto%2Cf_auto/https%3A%2F%2Fi.travelapi.com%2Flodging%2F101000000%2F100620000%2F100615100%2F100615042%2F176adf9a.jpg'
 
+const PFP_SOCIAL_IMAGE = 'https://pfpstudents.co.uk/media/z40emn2y/virginia-house-external.webp?width=1200&v=1dd1dd9a91a6150&hmac=90b85e4e6a3cb76229c83c7b6e7ea9b6591e8ad99bcbe0c29b86e3783a6f2c4b'
+
 export const dynamic = 'force-dynamic'
 type Props = { params: Promise<{ slug: string }> }
 
@@ -78,6 +80,24 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
             title: 'Homes for Students accommodation | HearthAway',
             description: partner.about,
             images: [HFS_SOCIAL_IMAGE],
+          },
+        }
+      : {}),
+    ...(partner.slug === 'pfp-students'
+      ? {
+          openGraph: {
+            title: `${title} | HearthAway`,
+            description: partner.about,
+            url: 'https://www.hearthaway.com/providers/pfp-students',
+            siteName: 'HearthAway',
+            type: 'website',
+            images: [{ url: PFP_SOCIAL_IMAGE, width: 1200, height: 865, alt: 'Virginia House exterior in Egham' }],
+          },
+          twitter: {
+            card: 'summary_large_image',
+            title: `${title} | HearthAway`,
+            description: partner.about,
+            images: [PFP_SOCIAL_IMAGE],
           },
         }
       : {}),
