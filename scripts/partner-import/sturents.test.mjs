@@ -220,6 +220,22 @@ test('maps prices, stock, images and explicit room relationships into the import
   assert.throws(() => manifest([['B', named]]), /exactly one/)
 })
 
+test('keeps conflicting disabled terms separate without treating them as available', () => {
+  const item = listing('closed')
+  item.contracts_disabled = [
+    { ...structuredClone(item.contracts[0]), title: 'Closed year', prices: [{ price_per_person_per_week: 225 }] },
+    { ...structuredClone(item.contracts[0]), title: 'Closed year', prices: [{ price_per_person_per_week: 315 }] },
+  ]
+  const report = auditManifest(manifest([['A', item]]), { config, now: observed })
+  const offers = report.items[0].normalized.rooms[0].offers
+  assert.equal(report.items[0].status, 'ready')
+  assert.equal(new Set(offers.map(offer => offer.external_id)).size, 3)
+  assert.deepEqual(offers.filter(offer => offer.status === 'unavailable').map(offer => offer.price_minor).sort(), [22500, 31500])
+  item.contracts.push(structuredClone(item.contracts[0]))
+  const conflict = auditManifest(manifest([['A', item]]), { config, now: observed })
+  assert.notEqual(conflict.items[0].status, 'ready')
+})
+
 test('reviewed PBSA building groups retain room identities and reject address drift', () => {
   const first = listing('type-1')
   const second = listing('type-2')
