@@ -20,6 +20,8 @@ const PFP_SOCIAL_IMAGE = 'https://pfpstudents.co.uk/media/z40emn2y/virginia-hous
 
 const MISU_SOCIAL_IMAGE = 'https://static.wixstatic.com/media/fda3f7_4ff54b72408246e695da28c4ceff85f1~mv2.jpg/v1/fill/w_956,h_602,q_90,enc_avif,quality_auto/fda3f7_4ff54b72408246e695da28c4ceff85f1~mv2.jpg'
 
+const KSK_SOCIAL_IMAGE = 'https://www.birmingham.ac.uk/media-library/dubai/accommodation/ksk-pool.x01d43660.jpg?f=webp&fit=crop&height=692&q=80&width=1152'
+
 export const dynamic = 'force-dynamic'
 type Props = { params: Promise<{ slug: string }> }
 
@@ -82,6 +84,24 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
             title: 'Homes for Students accommodation | HearthAway',
             description: partner.about,
             images: [HFS_SOCIAL_IMAGE],
+          },
+        }
+      : {}),
+    ...(partner.slug === 'ksk-homes'
+      ? {
+          openGraph: {
+            title: `${title} | HearthAway`,
+            description: partner.about,
+            url: 'https://www.hearthaway.com/providers/ksk-homes',
+            siteName: 'HearthAway',
+            type: 'website',
+            images: [{ url: KSK_SOCIAL_IMAGE, width: 1152, height: 692, alt: 'KSK Homes student residence and outdoor pool in Dubai' }],
+          },
+          twitter: {
+            card: 'summary_large_image',
+            title: `${title} | HearthAway`,
+            description: partner.about,
+            images: [KSK_SOCIAL_IMAGE],
           },
         }
       : {}),
