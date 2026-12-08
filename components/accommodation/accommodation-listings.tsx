@@ -53,6 +53,9 @@ export function PropertyCard({ listing, filters, compact = false }: {
             notice={notice}
             labels={Object.assign({}, ...listing.roomTypes.map(room => Object.fromEntries(room.images.map(src => [src, room.imageLabels?.[src] ?? room.name]))), listing.galleryLabels)}
             notices={Object.assign({}, ...listing.roomTypes.map(room => Object.fromEntries(room.images.map(src => [src, photoNotice(room.imageDisclaimer) ?? notice]))))}
+            listing={{ kind: 'property', propertyName: listing.name, location: [listing.city, listing.country].filter(Boolean).join(', '),
+              priceLabel: mixedUnits ? undefined : startingLabel ? `From ${getCardPriceLabel(startingLabel)}` : undefined,
+              href: `/accommodation/property/${listing.slug}`, linkLabel: 'View property' }}
             sizes="(min-width: 1280px) 410px, (min-width: 640px) 50vw, 100vw"
           />
         ) : (
