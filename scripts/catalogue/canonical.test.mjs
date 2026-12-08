@@ -109,8 +109,8 @@ test('sign-in stays out of search and enquiry variants use one canonical', async
   for (const path of ['/sign-in', '/sign-in?next=%2Faccommodation%2Frooms%2Ftest']) {
     const response = await request(path)
     assert.equal(response.status, 200, path)
-    const markup = (await response.text()).replace(/<script\\b[^>]*>[\\s\\S]*?<\\/script>/g, '')
-    assert.match(markup, /<meta\\b[^>]*name="robots"[^>]*content="[^\"]*noindex/i, path)
+    const markup = (await response.text()).replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '')
+    assert.match(markup, /<meta\b[^>]*name="robots"[^>]*content="[^\"]*noindex/i, path)
   }
   for (const path of ['/get-matched', '/get-matched?city=padua', '/get-matched?room=example']) {
     await assertCanonical(path, '/get-matched')
