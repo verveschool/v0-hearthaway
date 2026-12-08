@@ -9,94 +9,94 @@ export type ProviderGuide = {
 
 export const providerGuides: Partial<Record<string, ProviderGuide>> = {
   'homes-for-students': {
-    introduction: 'On HearthAway you can explore Atlas House in Exeter, Hollingbury House in Brighton and St Leonard’s House in Lancaster, alongside individual rooms from UK Student Houses. For a studio, compare the layout and tenancy dates. For a room in a shared house, check how many people share the kitchen and bathroom and whether the weekly rent includes bills.',
+    introduction: "The range covers different ways of living, from studios and en-suite rooms to rooms in shared houses. Explore the individual properties to compare their location, room options and facilities.",
   },
   'amber-student': {
-    introduction: 'Two rooms in the same city can come from different operators. Check who manages each building and compare the full cost for the dates you need.',
+    introduction: "Each property is managed by its own operator, so the room types, facilities and tenancy terms vary. Explore individual listings to compare the options for your city.",
   },
   'study-inn': {
-    introduction: 'If housekeeping matters to you, check how often your room is cleaned and whether the kitchen is included. Look at the floor plan to see which spaces you would share.',
+    introduction: "The brand is known for a service-led approach that includes housekeeping and furnished accommodation. Room layouts and the facilities available can differ by residence, so explore the individual property to see what fits your routine.",
   },
   'neon-wood': {
-    introduction: 'Look at the building name as well as the city when comparing Neon Wood and Tannhaus. Check the apartment layout, what furniture comes with it and the route to your teaching campus.',
+    introduction: "On HearthAway, the Neon Wood collection also includes Tannhaus properties. Explore each building to compare its location, apartment layout and facilities for your time in Germany.",
   },
   'the-social-hub': {
-    introduction: 'For a semester stay, compare the dates and total cost of the student arrangement. Check which shared spaces you can use for cooking, studying and laundry during your stay.',
+    introduction: "Student residents can live in a furnished space while making use of the wider community around the building. Facilities and student stay arrangements differ by location, so look at the individual property for its details.",
   },
   'autumn-rooms': {
-    introduction: 'If you are moving for a course or placement, start with its end date. Check that the minimum rental period fits and ask who else shares the home.',
+    introduction: "The homes and living arrangements can differ from one listing to another. Explore the available properties to understand the location, room setup and length of stay that suits your plans.",
   },
   'housing-anywhere': {
-    introduction: 'Decide whether you need a private bedroom or a whole apartment. Compare the amount due before moving in, including any deposit or fees, alongside the monthly rent.',
+    introduction: "The platform brings together homes from different advertisers rather than operating one uniform style of residence. Each listing has its own location, rental terms and living arrangements.",
   },
   'uniplaces': {
-    introduction: 'For a shared home, check which photos show your bedroom and which show communal areas. For an entire apartment, confirm how many people the agreement covers.',
+    introduction: "Homes on the platform come from different landlords and providers, so their layouts and tenancy arrangements vary. Explore individual listings to find a place that suits your university, budget and dates.",
   },
   'studapart': {
-    introduction: 'If you are searching through a university housing portal, check which documents the landlord or residence needs. Ask whether a guarantor is required before choosing a move-in date.',
+    introduction: "Depending on the listing, students may find a room in a shared home, a residence or a more independent apartment. Each home has its own location, application requirements and rental terms.",
   },
   'scraye': {
-    introduction: 'In London, compare the journey from the front door to your teaching campus at the time of your first class. When looking at flats with several bedrooms, check whether the quoted rent covers the whole flat.',
+    introduction: "Scraye offers a way to explore the wider private rental market alongside dedicated student residences. Properties differ in size and layout, from individual homes to flats that may suit a group sharing together.",
   },
   'iglu': {
-    introduction: 'A room in a shared apartment and a studio can offer quite different day-to-day routines. Compare kitchen access, bathroom arrangements and how many flatmates you would live with.',
+    introduction: "Iglu combines furnished rooms with communal spaces where residents can study, relax and meet one another. Each building has its own mix of rooms and facilities, so explore the locations that work for your campus.",
   },
   'cloud-student-homes': {
-    introduction: 'An en-suite bedroom gives you a private bathroom, but the kitchen may be shared. If you want your own cooking space too, check the studio floor plan before choosing a tenancy.',
+    introduction: "The residences bring private study space together with shared areas for day-to-day student life. Room types and facilities differ by building, giving students a choice of arrangements to compare.",
   },
   'campus-living-villages': {
-    introduction: 'Match the village address to the campus where your course is taught. If you teach or study through the summer, check whether the agreement covers the weeks after exams.',
+    introduction: "Accommodation ranges from rooms in shared apartments to private studios, with communal spaces and student activities at many villages. Each village has its own room types, facilities and connection to campus, so explore the properties for your university.",
   },
   'nexity-studea': {
-    introduction: 'For a furnished apartment, ask what is already in the kitchenette and what bedding you need to bring. Check which utilities are included when comparing monthly costs.',
+    introduction: "The accommodation centres on private living spaces, with services and shared facilities that vary by residence. Explore each property to understand the apartment, location and facilities available.",
   },
   'strategic-housing-group': {
-    introduction: 'Start with the individual residence and its address. The room agreement is where to check who manages the building, what facilities residents can use and which charges are included.',
+    introduction: "The group is associated with student living brands including The Myriad. Individual residences have their own identity, location and room choices, so explore the relevant property for the details of your stay.",
   },
   'the-myriad': {
-    introduction: 'In Dubai, compare your route to campus with your class timetable. If you plan to share a bedroom, check how much storage each resident gets and whether the quoted price is per person.',
+    introduction: "The Myriad Dubai is in Dubai International Academic City, while The Myriad Muscat serves students in Oman. Each residence has its own room arrangements, facilities and eligibility requirements.",
   },
   'university-of-malta': {
-    introduction: 'Use the building where your classes meet as the destination when comparing journeys. For a placement or a single semester, check that the rental dates cover your first and last teaching days.',
+    introduction: "Accommodation needs depend on where your course is taught and how you plan to travel. Explore the homes listed on HearthAway to find a location and living arrangement that works for your studies.",
   },
   'pfp-students': {
-    introduction: 'Start with the campus you attend, then compare residences in that city. Look at the shared kitchen and laundry arrangements as well as the bedroom when weighing up two rooms.',
+    introduction: "Its residences offer different room styles and shared facilities depending on the property. Explore each building to see how its location and accommodation fit your university life.",
   },
   'esaw': {
-    introduction: 'If you expect to use a shuttle, ask whether it serves your campus and when the last return runs. Include transport in your budget when comparing the residence with a room closer to class.',
+    introduction: "The provider focuses on supported student living, with services such as housekeeping and transport offered for its Dubai accommodation. Facilities, room arrangements and services can vary, so check the details of the specific listing.",
   },
   'endsleigh-park': {
-    introduction: 'For a stay near the University of Hull, compare the cost for your exact dates. If you plan to cook regularly, check which kitchen facilities come with the room.',
+    introduction: "The property combines bedrooms with shared facilities and offers different lengths of stay. Explore its room options to find the arrangement that fits your time in Hull.",
   },
   'eos-residence': {
-    introduction: 'If you are studying at IMU, check the journey to the campus or placement site you will attend. Ask which furnishings are in the bedroom and which facilities are shared.',
+    introduction: "The residence provides a student-focused setting for people studying in the area. Explore the individual accommodation details to understand the room layout, facilities and location.",
   },
   'ksk-homes': {
-    introduction: 'Compare the bedroom occupancy and desk space first. For a shared room, confirm whether you reserve one bed or the entire room and how the price is quoted.',
+    introduction: "The residence brings student rooms together with shared spaces for daily life and socialising. Room occupancy and facilities differ by option, so explore the property to find the right arrangement.",
   },
   'misu-housing': {
-    introduction: 'For a Wembley Park flat, check the door-to-door journey to your university, including the walk to the station. If you are moving with friends, confirm the total flat rent and permitted occupancy.',
+    introduction: "The accommodation provides a more independent alternative to a traditional student hall. Each home has its own layout, location and terms, making it useful to compare the individual options.",
   },
   'lota-heights': {
-    introduction: 'For an apartment in Coventry, compare the walk to your teaching building with the route to the city centre. Check the furniture inventory before deciding what to bring.',
+    introduction: "The property offers private living space alongside facilities for everyday student life. Explore the available apartments to compare their layout and the journey to your campus.",
   },
   'vivo-living': {
-    introduction: 'Check what proof of enrolment the residence accepts, especially if you are still waiting for final course documents. Match the tenancy dates to your course calendar.',
+    introduction: "The accommodation and facilities vary between locations. Explore the individual residences to compare their rooms, shared spaces and connections to your university.",
   },
   'acomodo': {
-    introduction: 'When comparing furnished homes, check what is provided in the kitchen as well as the bedroom. If you are moving with a friend, ask whether both rooms can be reserved for the same dates.',
+    introduction: "The homes vary in size and living arrangements, from individual rooms to shared properties. Explore the listings for each city to see the accommodation and furnishings available.",
   },
   'michel-student-hostel': {
-    introduction: 'For a hostel stay, ask whether a reservation is for one bed or a whole bedroom. Check access to cooking and laundry facilities if you plan to stay for a full term.',
+    introduction: "Hostel arrangements can include shared bedrooms and common spaces, with the exact setup depending on the property. Explore the individual listing for the room and facilities offered.",
   },
   'the-haven-student-living': {
-    introduction: 'For classes at University College Cork, compare the route to your department. Check whether the tenancy covers exam weeks and any time you plan to spend in Cork over the summer.',
+    introduction: "The accommodation is designed around student life, with furnished living space and shared facilities. Explore the property to compare its rooms and find a location that suits your course.",
   },
   stacey: {
     heading: 'STACEY coliving in Germany',
     pageTitle: 'STACEY Coliving in Germany',
     anchor: 'stacey',
-    introduction: 'In Berlin, start by comparing Mitte and Moabit against your campus commute. In Hamburg, check whether a short-stay location or a longer rental suits your term dates. In Vallendar, compare the address with your teaching buildings at WHU.',
+    introduction: "The homes cater to different lengths of stay and offer a way to live alongside other residents. Each location has its own room layouts and facilities, so explore the homes that suit your city and plans.",
     checks: [
       'Check whether the room has a private or shared bathroom and which kitchen and common areas you can use.',
       'Confirm the minimum stay, move-in date, deposit, bills and cleaning included in your quote. The terms can differ between short and long stays.',
@@ -107,7 +107,7 @@ export const providerGuides: Partial<Record<string, ProviderGuide>> = {
   'vita-student': {
     pageTitle: 'Vita Student Accommodation',
     anchor: 'vita',
-    introduction: 'Look at the room details and the complete tenancy cost together. Facilities, room layouts, contract lengths and availability can differ by property and academic year.',
+    introduction: "The Vita Student experience focuses on services and community as well as the room itself. The accommodation and facilities vary between buildings, from studios to shared apartments, so explore the property that suits your city and course.",
     checks: [
       'Compare the room layout, kitchen and bathroom arrangements, and accessibility features for your preferred room.',
       'Confirm the academic year, tenancy length, total price, payment dates, deposit and cancellation terms.',
@@ -116,7 +116,7 @@ export const providerGuides: Partial<Record<string, ProviderGuide>> = {
     enquiry: 'Ask HearthAway about a Vita Student room',
   },
   'leevin-stay': {
-    introduction: 'Start with your city, then open a property to see its rooms. If you are comparing a shared student house with a hostel or guest house, check whether the price covers one bed or the whole room.',
+    introduction: "Its student houses bring residents together in shared homes, while room arrangements vary by property. Explore each location to compare private and shared options and find a place that fits your stay.",
     checks: [
       'Check how many people share the bedroom, bathroom and kitchen.',
       'Confirm whether the property accepts your full stay, especially if you need a room for a whole term.',
