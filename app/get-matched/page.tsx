@@ -1,7 +1,12 @@
+import type { Metadata } from 'next'
 import { catalogueSearchParam, type CatalogueSearchParams } from '../accommodation/catalogue-server'
 import { getEnquiryContext } from '../accommodation/enquiry-context'
 import { getCityBySlug } from '@/lib/place-data'
 import MatchingForm from './matching-form'
+
+export const metadata: Metadata = {
+  alternates: { canonical: '/get-matched' },
+}
 
 export default async function GetMatchedPage({ searchParams }: { searchParams: Promise<CatalogueSearchParams> }) {
   const params = await searchParams

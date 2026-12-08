@@ -60,6 +60,9 @@ test('property and room details stay separately indexable, including tracking va
 test('legacy paths permanently redirect to the matching inventory; unknown slugs return 404', async () => {
   for (const [path, expected] of [
     [`/accommodation/${propertySlug}`, propertyPath],
+    ['/accommodation/iglu-broadway', '/accommodation/property/sydney-broadway'],
+    ['/accommodation/neon-wood-tu3', '/accommodation/property/neonwood-tu3'],
+    ['/accommodation/vita-student-bruce-street', '/accommodation/property/belfast-belfast-bruce-street'],
     [`/accommodation/${roomSlug}`, roomPath],
     ['/accommodation/scraye-preview', '/accommodation?provider=scraye'],
     ['/accommodation?provider=neonhomes&city=Berlin&page=2&sort=price-asc', '/accommodation?provider=neon-wood&city=Berlin&page=2&sort=price-asc'],
@@ -98,5 +101,18 @@ test('unfiltered pagination stays crawlable and canonicalizes equivalent page nu
     await assertCanonical(`${path}?page=2`, `${path}?page=2`)
     await assertCanonical(`${path}?page=002&utm_source=canonical-test`, `${path}?page=2`)
     await assertCanonical(`${path}?page=invalid`, path)
+  }
+})
+
+
+test('sign-in stays out of search and enquiry variants use one canonical', async () => {
+  for (const path of ['/sign-in', '/sign-in?next=%2Faccommodation%2Frooms%2Ftest']) {
+    const response = await request(path)
+    assert.equal(response.status, 200, path)
+    const markup = (await response.text()).replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '')
+    assert.match(markup, /<meta\b[^>]*name="robots"[^>]*content="[^\"]*noindex/i, path)
+  }
+  for (const path of ['/get-matched', '/get-matched?city=padua', '/get-matched?room=example']) {
+    await assertCanonical(path, '/get-matched')
   }
 })
