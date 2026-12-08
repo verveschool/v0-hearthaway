@@ -7,6 +7,7 @@ import { signInAction } from '@/app/auth/actions'
 import { createClient } from '@/lib/supabase/server'
 
 export const metadata: Metadata = {
+  robots: { index: false, follow: true },
   title: 'Sign in | HearthAway',
   description: 'Sign in to manage your HearthAway student profile and accommodation journey.',
 }
