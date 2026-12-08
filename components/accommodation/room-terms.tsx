@@ -16,11 +16,16 @@ export default function RoomTerms({ room, compact = false }: { room: Accommodati
     if (!start && !end && !duration) return []
     return [[option.academicYear, duration, start && `starts ${start}`, end && `ends ${end}`].filter(Boolean).join(' · ')]
   }))]
-  const offers = room.catalogueSlug?.startsWith('homes-for-students-')
+  const isHfs = room.catalogueSlug?.startsWith('homes-for-students-')
+  const offers = isHfs
     ? (room.partnerOffers ?? []).filter(offer => offer.availability === 'available' &&
         !!offer.endDate && /^\d{4}-\d{2}-\d{2}$/.test(offer.endDate) && offer.endDate >= new Date().toISOString().slice(0, 10))
     : room.partnerOffers ?? []
-  const conditions = [...new Set(offers.flatMap(offer => offer.conditions).filter(Boolean))]
+  const conditions = [...new Set(offers.flatMap(offer => offer.conditions).filter(Boolean).map(condition => {
+    if (!isHfs) return condition
+    return condition.replace(/^(Deposit per person|Fee per person) \(GBP minor units\): (\d+)$/, (_, label: string, minor: string) =>
+      `${label}: £${(Number(minor) / 100).toLocaleString('en-GB', { maximumFractionDigits: 2 })}`)
+  }))]
   const features = [room.accommodationFormat, room.configuration].filter(Boolean)
   return (
     <dl className="mt-4 space-y-3 text-sm text-[#4C4A45]">
