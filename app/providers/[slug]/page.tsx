@@ -18,6 +18,8 @@ const LEEVIN_SOCIAL_IMAGE = 'https://media-cdn.holidaycheck.com/image/fetch/w_64
 
 const PFP_SOCIAL_IMAGE = 'https://pfpstudents.co.uk/media/z40emn2y/virginia-house-external.webp?width=1200&v=1dd1dd9a91a6150&hmac=90b85e4e6a3cb76229c83c7b6e7ea9b6591e8ad99bcbe0c29b86e3783a6f2c4b'
 
+const MISU_SOCIAL_IMAGE = 'https://static.wixstatic.com/media/fda3f7_4ff54b72408246e695da28c4ceff85f1~mv2.jpg/v1/fill/w_956,h_602,q_90,enc_avif,quality_auto/fda3f7_4ff54b72408246e695da28c4ceff85f1~mv2.jpg'
+
 export const dynamic = 'force-dynamic'
 type Props = { params: Promise<{ slug: string }> }
 
@@ -80,6 +82,24 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
             title: 'Homes for Students accommodation | HearthAway',
             description: partner.about,
             images: [HFS_SOCIAL_IMAGE],
+          },
+        }
+      : {}),
+    ...(partner.slug === 'misu-housing'
+      ? {
+          openGraph: {
+            title: `${title} | HearthAway`,
+            description: partner.about,
+            url: 'https://www.hearthaway.com/providers/misu-housing',
+            siteName: 'HearthAway',
+            type: 'website',
+            images: [{ url: MISU_SOCIAL_IMAGE, width: 956, height: 602, alt: 'Kitchen in a Misu Housing flat in Wembley Park' }],
+          },
+          twitter: {
+            card: 'summary_large_image',
+            title: `${title} | HearthAway`,
+            description: partner.about,
+            images: [MISU_SOCIAL_IMAGE],
           },
         }
       : {}),
