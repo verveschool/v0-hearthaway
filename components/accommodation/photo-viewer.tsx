@@ -5,7 +5,7 @@ import { ChevronLeft, ChevronRight, X, ZoomIn, ZoomOut } from 'lucide-react'
 import CatalogueImage from './catalogue-image'
 import Link from 'next/link'
 
-export type Photo = { src: string; label?: string; notice?: string | null }
+export type Photo = { src: string; label?: string; notice?: string | null; listing?: PhotoListingContext }
 export type PhotoListingContext = {
   kind: 'property' | 'room' | 'home'
   propertyName: string
@@ -82,6 +82,7 @@ export function PhotoViewer({ photos, name, index, select, close, listing, inclu
   const [zoom, setZoom] = useState(false)
   const detail = includePageSidebar
   const photo = photos[index]
+  const activeListing = photo.listing ?? listing
   const change = (next: number) => {
     if (next < 0 || next >= photos.length || next === index) return
     setZoom(false)
@@ -122,7 +123,7 @@ export function PhotoViewer({ photos, name, index, select, close, listing, inclu
     }}
     onClick={e => { if (e.target === e.currentTarget) close() }}
     className="fixed inset-0 m-auto max-h-[100dvh] w-full max-w-[100vw] overflow-auto overscroll-contain bg-transparent p-2 text-white backdrop:bg-black/90 sm:p-5">
-    <div className={`mx-auto grid max-w-[110rem] gap-4 ${detail || listing ? 'lg:grid-cols-[minmax(0,1fr)_minmax(18rem,25%)]' : ''}`}>
+    <div className={`mx-auto grid max-w-[110rem] gap-4 ${detail || activeListing ? 'lg:grid-cols-[minmax(0,1fr)_minmax(18rem,25%)]' : ''}`}>
       <section className="grid h-[64dvh] min-h-[18rem] min-w-0 grid-rows-[auto_minmax(0,1fr)_auto] sm:h-[calc(100dvh-2.5rem)]">
         <header className="flex items-center gap-2 px-2 text-sm">
           <strong className="mr-auto truncate">{name}</strong>
@@ -148,8 +149,8 @@ export function PhotoViewer({ photos, name, index, select, close, listing, inclu
         </div>
         <footer className="px-2 py-2 text-center text-sm">{photo.label}{photo.notice && <p className="text-xs">{photo.notice}</p>}</footer>
       </section>
-      {(detail || listing) && <aside className="min-w-0 space-y-3 text-black lg:max-h-[calc(100dvh-2.5rem)] lg:overflow-auto">
-        {listing && <ListingContextPanel listing={listing} close={close} />}
+      {(detail || activeListing) && <aside className="min-w-0 space-y-3 text-black lg:max-h-[calc(100dvh-2.5rem)] lg:overflow-auto">
+        {activeListing && <ListingContextPanel listing={activeListing} close={close} />}
         {detail && <div ref={panel} className="min-w-0 lg:[&>aside]:static" />}
       </aside>}
     </div>
