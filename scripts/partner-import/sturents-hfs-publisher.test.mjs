@@ -8,11 +8,13 @@ try {
   await db.exec(`
     create role anon; create role authenticated; create role service_role;
     create schema catalogue; create schema catalogue_staging;
+    create table catalogue.providers(slug text primary key);
+    insert into catalogue.providers values('homes-for-students');
     create table catalogue.cities(id uuid primary key default gen_random_uuid(), country text not null, name text not null, unique(country,name));
-    create table catalogue.properties(id uuid primary key default gen_random_uuid(), slug text unique, provider text, city_id uuid references catalogue.cities(id), source_key text, unique(provider,source_key));
+    create table catalogue.properties(id uuid primary key default gen_random_uuid(), slug text unique, provider text references catalogue.providers(slug), city_id uuid references catalogue.cities(id), source_key text, unique(provider,source_key));
     create table catalogue.rooms(id uuid primary key default gen_random_uuid(), slug text unique, property_id uuid references catalogue.properties(id), source_key text, identity_basis text);
-    create table public.ha_catalogue_properties(id uuid primary key references catalogue.properties(id), slug text, provider text, city text, country text, sort_order int, search_text text, payload jsonb, card_payload jsonb, weekly_gbp numeric);
-    create table public.ha_catalogue_rooms(id uuid primary key references catalogue.rooms(id), slug text, property_id uuid references public.ha_catalogue_properties(id), ordinal int, sort_order int, search_text text, payload jsonb, card_payload jsonb, weekly_gbp numeric);
+    create table public.ha_catalogue_properties(id uuid primary key references catalogue.properties(id), slug text unique, provider text, city text, country text, sort_order int unique, search_text text, payload jsonb, card_payload jsonb, weekly_gbp numeric);
+    create table public.ha_catalogue_rooms(id uuid primary key references catalogue.rooms(id), slug text unique, property_id uuid references public.ha_catalogue_properties(id), ordinal int, sort_order int unique, search_text text, payload jsonb, card_payload jsonb, weekly_gbp numeric, unique(property_id,ordinal));
     create table catalogue_staging.source_snapshots(source_commit text primary key, snapshot jsonb);
   `)
   await db.exec(await readFile(new URL('./sturents-hfs-new-publisher.sql', import.meta.url), 'utf8'))
