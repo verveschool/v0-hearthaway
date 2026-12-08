@@ -220,6 +220,25 @@ test('reviewed PBSA building groups retain room identities and reject address dr
   assert.throws(() => grouped([first, second]), /reviewed building address/)
 })
 
+test('reviewed address variants retain one building identity and reject new variants', () => {
+  const first = listing('type-1')
+  const second = listing('type-2')
+  first.address = { ...first.address, property_name: 'Example Hall', property_number: '54' }
+  second.address = { ...first.address, road_name: 'Example Lane' }
+  const building = { landlord: 'A', building_id: 'example-hall', name: 'Example Hall',
+    postcode: 'YO1 1AA', road_name: 'Example Road', property_number: '54',
+    address_aliases: [{ postcode: 'YO1 1AA', road_name: 'Example Lane', property_number: '54' }] }
+  const group = entries => sturentsManifest([{ landlord: 'A', pages: [page(entries)] }], partner, observed, 2, [building])
+  const result = group([first, second])
+  assert.equal(result.properties.length, 1)
+  assert.equal(result.properties[0].rooms.length, 2)
+  assert.deepEqual(result, group([second, first]))
+  second.address.road_name = 'Different Street'
+  assert.throws(() => group([first, second]), /reviewed building address/)
+  building.address_aliases = [{ postcode: 'YO1 1AA', road_name: 'Example Lane' }]
+  assert.throws(() => group([first, second]), /address aliases/)
+})
+
 test('content diffs preserve identifiers and existing catalogue UUIDs across hourly captures', () => {
   const first = manifest([['A', listing('A')], ['B', listing('B')]])
   const before = auditManifest(first, { config, now: observed })
