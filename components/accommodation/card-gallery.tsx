@@ -2,11 +2,11 @@
 
 import { useRef, useState } from 'react'
 import CatalogueImage from './catalogue-image'
-import { PhotoArrows, PhotoViewer } from './photo-viewer'
+import { PhotoArrows, PhotoViewer, type PhotoListingContext } from './photo-viewer'
 
-type Props = { cover: string; gallery: string[]; labels?: Record<string, string>; notices?: Record<string, string>; notice?: string | null; name: string; sizes: string }
+type Props = { cover: string; gallery: string[]; labels?: Record<string, string>; notices?: Record<string, string>; notice?: string | null; name: string; sizes: string; listing?: PhotoListingContext }
 
-export default function CardGallery({ cover, gallery, labels, notices, notice, name, sizes }: Props) {
+export default function CardGallery({ cover, gallery, labels, notices, notice, name, sizes, listing }: Props) {
   const images = [...new Set([cover, ...gallery].filter(Boolean))]
   const [index, setIndex] = useState(0)
   const [open, setOpen] = useState(false)
@@ -50,6 +50,6 @@ export default function CardGallery({ cover, gallery, labels, notices, notice, n
     </div>
     <PhotoArrows index={index} count={images.length} select={select} />
     {images.length > 1 && <span className="pointer-events-none absolute bottom-2 right-2 rounded bg-black/70 px-2 py-1 text-xs tabular-nums text-white">{index + 1} / {images.length}</span>}
-    {open && <PhotoViewer name={name} photos={images.map(src => ({ src, label: labels?.[src], notice: notices?.[src] ?? notice }))} index={index} select={select} close={() => setOpen(false)} />}
+    {open && <PhotoViewer name={name} listing={listing} photos={images.map(src => ({ src, label: labels?.[src], notice: notices?.[src] ?? notice }))} index={index} select={select} close={() => setOpen(false)} />}
   </div>
 }
