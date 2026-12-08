@@ -1,4 +1,5 @@
 import { canonicalHash } from '../core.mjs'
+import { createHash } from 'node:crypto'
 
 function money(value) {
   if (value == null) return null
@@ -62,6 +63,7 @@ function propertyManifest(landlord, property, observedAt) {
       images: [], offers: [],
     }
   })
+  const disabledOffers = new WeakSet()
   for (const [terms, disabled] of [[contracts, false], [property.contracts_disabled ?? [], true]]) {
     for (const contract of terms) {
       if (!Array.isArray(contract.prices) || !contract.prices.length) throw new Error('StuRents contract is missing its prices')
@@ -82,7 +84,7 @@ function propertyManifest(landlord, property, observedAt) {
             .sort(([a], [b]) => a.localeCompare(b, 'en')).map(([utility]) => 'Included: ' + utility),
           ...(contract.restrictions ?? []).map(restriction => restriction.terms).filter(Boolean),
         ].filter(Boolean)
-        room.offers.push({
+        const offer = {
           // V2 does not document a contract ID. Rent, stock and booking URL are mutable.
           external_id: 'term:' + canonicalHash([contract.title?.trim() ?? '', contract.start_date || null,
             contract.end_date || null, contract.min_contract_days ?? null]),
@@ -93,7 +95,27 @@ function propertyManifest(landlord, property, observedAt) {
           status: disabled || property.disabled || available === 0 ? 'unavailable' :
             contract.restricted ? 'restricted' : available !== null && !roomDetails.length ? 'available' : 'unknown',
           conditions,
-        })
+        }
+        if (disabled) disabledOffers.add(offer)
+        room.offers.push(offer)
+      }
+    }
+  }
+
+  // Some feeds repeat a disabled contract with the same dates but different
+  // prices. Preserve both as unavailable without treating either as a live rate.
+  for (const room of rooms) {
+    const groups = new Map()
+    for (const offer of room.offers) groups.set(offer.external_id, [...(groups.get(offer.external_id) ?? []), offer])
+    for (const offers of groups.values()) {
+      if (offers.length < 2 || offers.some(offer => !disabledOffers.has(offer))) continue
+      const seen = new Map()
+      for (const offer of offers) {
+        const { observed_at, ...identity } = offer
+        const hash = createHash('sha256').update(JSON.stringify(identity)).digest('hex').slice(0, 16)
+        const count = seen.get(hash) ?? 0
+        seen.set(hash, count + 1)
+        offer.external_id += ':unavailable:' + hash + ':' + count
       }
     }
   }
