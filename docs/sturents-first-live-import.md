@@ -147,3 +147,9 @@ which is not extended by this discovery path. Once scope, rights, mappings and
 request budget are reviewed, production support requires corresponding route and
 SQL snapshot contract changes and a separate approved release and import. Never
 interpret a successful discovery as publication readiness.
+
+A reviewed `buildings` mapping may include `address_aliases`, an array of exact
+`postcode`, `road_name`, and `property_number` triples. Each triple must be
+verified against the same building before it is added. Unknown variants, differing
+cities or conflicting UPRNs still fail closed. The canonical address and building
+ID remain unchanged.
