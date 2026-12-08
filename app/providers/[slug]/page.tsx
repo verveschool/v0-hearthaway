@@ -135,9 +135,9 @@ export default async function ProviderPage({ params }: Props) {
         />
         <div className="mx-auto max-w-5xl space-y-10 px-6 py-10 sm:py-14">
           <div>
-            <p className="max-w-3xl text-lg leading-relaxed text-[#4C4A45]">{partner.about}</p>
+            <p className="max-w-3xl text-lg leading-relaxed text-[#4C4A45]">{guide?.introduction[0] ?? partner.about}</p>
             {guide?.introduction && (
-              <p className="mt-3 max-w-3xl leading-relaxed text-[#4C4A45]">{guide.introduction}</p>
+              <p className="mt-3 max-w-3xl leading-relaxed text-[#4C4A45]">{guide.introduction[1]}</p>
             )}
           </div>
           <section aria-labelledby={propertiesId}>
