@@ -30,9 +30,7 @@ const navLinks: NavLink[] = [
 {
   label: 'Destinations',
   href: '/universities',
-  dropdown: [
-    { label: 'All Universities', href: '/universities' },
-  ],
+  dropdown: [],
 },
   {
     label: 'Accommodation',
@@ -85,16 +83,16 @@ function DirectoryBrowser({ onNavigate, mobile = false, destinations }: { onNavi
   }, [destinations])
   const matchingProviders = sortedProviders.filter((provider) =>
     listed?.includes(provider.catalogueKey ?? provider.slug) &&
-    provider.name.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase())
+    (provider.name.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase()) || (provider.slug === 'campus-living-villages' && 'clv'.includes(query.trim().toLocaleLowerCase())))
   )
 
   const entries = destinations
     ? sortedCountries.filter(country => (country.name + ' ' + country.slug).toLowerCase().includes(query.trim().toLowerCase())).map(country => ({ name: country.name, href: '/' + country.slug }))
-    : matchingProviders.map(provider => ({ name: provider.name, href: '/providers/' + provider.slug }))
+    : matchingProviders.map(provider => ({ name: provider.slug === 'campus-living-villages' ? 'CLV' : provider.name, href: '/providers/' + provider.slug }))
   const searchLabel = destinations ? 'Search countries' : 'Search providers'
 
   return (
-    <div className={mobile ? 'border-t border-[#E8E6E1] px-3 pt-4' : 'border-l border-[#E8E6E1] pl-5'}>
+    <div className={mobile ? (destinations ? 'px-3 pt-4' : 'border-t border-[#E8E6E1] px-3 pt-4') : (destinations ? '' : 'border-l border-[#E8E6E1] pl-5')}>
       <div className="flex items-center justify-between gap-3">
         <h3 className="text-sm font-bold text-[#1A1A1A]">{destinations ? 'Browse countries' : 'Browse providers'}</h3>
         {!destinations && <Link href="/providers" onClick={onNavigate} className="rounded text-sm font-semibold text-[#01329C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#01329C]">
@@ -238,15 +236,11 @@ export default function Navbar() {
                 {link.dropdown ? (
                   <>
                     <div className="nav-link flex items-center rounded-lg text-sm font-bold text-[#01329C]">
-                      <Link
-                        href={link.href}
-                        onClick={() => {
-                          setActiveDropdown(null)
-                        }}
-                        className="rounded-lg py-2 pl-2.5 pr-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#01329C]"
-                      >
-                        {link.label}
-                      </Link>
+                      {link.label === 'Destinations' ? (
+                        <button type="button" onClick={() => setActiveDropdown(activeDropdown === idx ? null : idx)} className="rounded-lg py-2 pl-2.5 pr-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#01329C]">{link.label}</button>
+                      ) : (
+                        <Link href={link.href} onClick={() => setActiveDropdown(null)} className="rounded-lg py-2 pl-2.5 pr-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#01329C]">{link.label}</Link>
+                      )}
                       <button
                         id={`desktop-button-${idx}`}
                         type="button"
@@ -276,7 +270,7 @@ export default function Navbar() {
                       className={`nav-dropdown absolute top-full z-50 pt-2 ${link.label !== 'Resources' ? 'left-1/2 -ml-[24rem] w-[48rem]' : 'left-0 w-60'}`}
                     >
                       <div className="max-h-[70vh] overflow-y-auto rounded-2xl border border-[#E8E6E1] bg-white p-4 shadow-[0_18px_50px_rgba(15,23,42,0.14)]">
-                        <div className={link.label !== 'Resources' ? 'grid grid-cols-[12rem_1fr] gap-4' : ''}>
+                        <div className={link.label === 'Accommodation' ? 'grid grid-cols-[12rem_1fr] gap-4' : ''}>
                         <div>{link.dropdown.map((subLink) =>
                           subLink.href ? (
                             <Link
@@ -395,13 +389,11 @@ export default function Navbar() {
               {link.dropdown ? (
                 <div>
                   <div className="flex items-center">
-                    <Link
-                      href={link.href}
-                      onClick={closeMobileDrawer}
-                      className="nav-link flex min-h-11 min-w-0 flex-1 items-center rounded-lg px-3 py-2 text-sm font-bold text-[#01329C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#01329C]"
-                    >
-                      {link.label}
-                    </Link>
+                    {link.label === 'Destinations' ? (
+                      <button type="button" onClick={() => setOpenMobileDropdown(openMobileDropdown === idx ? null : idx)} className="nav-link flex min-h-11 min-w-0 flex-1 items-center rounded-lg px-3 py-2 text-sm font-bold text-[#01329C]">{link.label}</button>
+                    ) : (
+                      <Link href={link.href} onClick={closeMobileDrawer} className="nav-link flex min-h-11 min-w-0 flex-1 items-center rounded-lg px-3 py-2 text-sm font-bold text-[#01329C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#01329C]">{link.label}</Link>
+                    )}
                     <button
                       type="button"
                       onClick={() =>
