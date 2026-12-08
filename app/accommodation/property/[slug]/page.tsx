@@ -347,11 +347,9 @@ export default async function PropertyDetailPage({
                             decoding="async"
                           />
 
-                          {(
-                            <figcaption className="px-3 py-2 text-xs font-semibold text-[#4C4A45]">
-                              {photoLabel}
-                            </figcaption>
-                          ) : null}
+                          <figcaption className="px-3 py-2 text-xs font-semibold text-[#4C4A45]">
+                            {photoLabel}
+                          </figcaption>
                         </figure>
                       )
                     })}
