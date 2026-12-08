@@ -8,6 +8,7 @@ import { auditManifest } from './core.mjs'
 import { captureSturents, discoverSturentsAccounts, sturentsClient } from './adapters/sturents-client.mjs'
 import { sturentsChanges, sturentsManifest } from './adapters/sturents.mjs'
 import { syncSturents } from './sturents-sync.mjs'
+import { planHfsImport } from './sturents-hfs-plan.mjs'
 
 const partner = 'homes-for-students'
 const configPath = new URL('./configs/homes-for-students.json', import.meta.url)
@@ -170,6 +171,29 @@ test('incomplete pages, duplicate IDs and revoked access never produce a complet
 const manifest = (records, observedAt = observed) => sturentsManifest(
   records.map(([landlord, ...properties]) => ({ landlord, pages: [page(properties)] })),
   partner, observedAt, records.reduce((sum, [, ...properties]) => sum + properties.length, 0))
+
+test('review plan preserves existing slugs, proposes stable new slugs and holds duplicates', () => {
+  const first = listing('first')
+  const second = listing('second')
+  second.address = { ...second.address, postcode: 'YO2 2BB', road_name: 'Second Road', property_name: 'Second Hall' }
+  const input = manifest([['A', first], ['B', second]])
+  const [one, two] = input.properties
+  const baseline = { properties: [{ id: 'existing-id', slug: 'existing-slug', provider: partner,
+    source_key: one.external_id, name: one.name, city: one.city, country: one.country,
+    address: one.address, postcode: one.postcode }] }
+  const plan = planHfsImport(input, config, baseline, observed)
+  assert.equal(plan.counts.update, 1)
+  assert.equal(plan.counts.create, 1)
+  assert.equal(plan.projected.find(p => p.key === one.external_id).slug, 'existing-slug')
+  assert.equal(plan.projected.find(p => p.key === two.external_id).slug,
+    planHfsImport(input, config, baseline, observed).projected.find(p => p.key === two.external_id).slug)
+  const other = { id: 'other', slug: 'existing-other', provider: 'other', name: two.name,
+    city: two.city, country: two.country, address: two.address, postcode: two.postcode }
+  const conflict = planHfsImport(input, config, { properties: [...baseline.properties, other] }, observed)
+  assert.equal(conflict.counts.held, 1)
+  assert.equal(conflict.projected.length, 1)
+  assert.throws(() => planHfsImport(input, config, {}, observed), /baseline/)
+})
 
 test('maps prices, stock, images and explicit room relationships into the importer', () => {
   const stock = listing('Stock', 0)
