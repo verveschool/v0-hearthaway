@@ -2,101 +2,188 @@ export type ProviderGuide = {
   heading?: string
   pageTitle?: string
   anchor?: string
-  introduction?: string
+  introduction: readonly [string, string]
   checks?: string[]
   enquiry?: string
 }
 
 export const providerGuides: Partial<Record<string, ProviderGuide>> = {
   'homes-for-students': {
-    introduction: "The range covers different ways of living, from studios and en-suite rooms to rooms in shared houses. Explore the individual properties to compare their location, room options and facilities.",
+    introduction: [
+      "Homes for Students manages both purpose-built student residences and shared houses. That gives students a choice between a room in a residential neighbourhood and a building with on-site facilities and a larger student community.",
+      "Its portfolio spans the UK and Ireland. HearthAway carries UK listings in cities such as Exeter, Brighton, Lancaster, Derby, Lincoln and Liverpool.",
+    ],
   },
   'amber-student': {
-    introduction: "Each property is managed by its own operator, so the room types, facilities and tenancy terms vary. Explore individual listings to compare the options for your city.",
+    introduction: [
+      "Amber is a booking marketplace built around student housing. It brings listings from different operators into one search, so you can compare a room in a shared flat with a studio or a room in a managed residence.",
+      "Its search spans university cities in the UK, Ireland, continental Europe, Australia and North America.",
+    ],
   },
   'study-inn': {
-    introduction: "The brand is known for a service-led approach that includes housekeeping and furnished accommodation. Room layouts and the facilities available can differ by residence, so explore the individual property to see what fits your routine.",
+    introduction: [
+      "Study Inn runs furnished student residences with a service model that includes housekeeping. Its buildings combine private rooms and studios with places to study, exercise or spend time with other residents, depending on the site.",
+      "Study Inn operates in English university cities including Birmingham, Leeds and Nottingham.",
+    ],
   },
   'neon-wood': {
-    introduction: "On HearthAway, the Neon Wood collection also includes Tannhaus properties. Explore each building to compare its location, apartment layout and facilities for your time in Germany.",
+    introduction: [
+      "Neon Wood offers furnished student apartments for people who want their own space alongside common areas. The HearthAway collection also includes Tannhaus, a separate brand with furnished apartments.",
+      "The collection is centred on Berlin, Germany, where the buildings are spread across different neighbourhoods.",
+    ],
   },
   'the-social-hub': {
-    introduction: "Student residents can live in a furnished space while making use of the wider community around the building. Facilities and student stay arrangements differ by location, so look at the individual property for its details.",
+    introduction: [
+      "The Social Hub puts student stays, hotel rooms and coworking under one roof. Students have their own furnished space alongside shared areas used by other residents, travellers and local members.",
+      "Its hubs are in European cities including Amsterdam, Berlin, Barcelona and Florence.",
+    ],
   },
   'autumn-rooms': {
-    introduction: "The homes and living arrangements can differ from one listing to another. Explore the available properties to understand the location, room setup and length of stay that suits your plans.",
+    introduction: [
+      "Autumn Rooms helps international students and working professionals arrange furnished housing when they move abroad. Its listings include rooms in shared homes as well as whole properties.",
+      "Its rental catalogue includes homes in the UK, Ireland and Germany, with listings in places such as London, Dublin and Berlin.",
+    ],
   },
   'housing-anywhere': {
-    introduction: "The platform brings together homes from different advertisers rather than operating one uniform style of residence. Each listing has its own location, rental terms and living arrangements.",
+    introduction: [
+      "HousingAnywhere connects renters with landlords and property managers for medium and longer stays. Its mix of private bedrooms, studios and whole apartments is geared towards people arranging a move remotely.",
+      "The marketplace operates internationally, with a strong presence in European cities such as Amsterdam, Berlin and Barcelona.",
+    ],
   },
   'uniplaces': {
-    introduction: "Homes on the platform come from different landlords and providers, so their layouts and tenancy arrangements vary. Explore individual listings to find a place that suits your university, budget and dates.",
+    introduction: [
+      "Uniplaces is a rental marketplace built around booking a furnished home before you arrive. It brings together private rooms, studios and whole flats from different landlords, including options for students spending a semester abroad.",
+      "Its European network includes Lisbon, Porto, Madrid, Barcelona and other university cities.",
+    ],
   },
   'studapart': {
-    introduction: "Depending on the listing, students may find a room in a shared home, a residence or a more independent apartment. Each home has its own location, application requirements and rental terms.",
+    introduction: [
+      "Studapart connects students with landlords, residence operators and other housing providers. It also runs housing portals for partner institutions, so some students first encounter it through their school or university.",
+      "Its catalogue is centred on France, with options in Paris and university cities such as Lyon and Bordeaux.",
+    ],
   },
   'scraye': {
-    introduction: "Scraye offers a way to explore the wider private rental market alongside dedicated student residences. Properties differ in size and layout, from individual homes to flats that may suit a group sharing together.",
+    introduction: [
+      "Scraye is a private rental platform that brings together homes offered by landlords and agents. Its mix of flats and houses makes it an option for students who want an entire home or are planning to rent together as a group.",
+      "The Scraye properties on HearthAway are in London and cover multiple neighbourhoods across the city.",
+    ],
   },
   'iglu': {
-    introduction: "Iglu combines furnished rooms with communal spaces where residents can study, relax and meet one another. Each building has its own mix of rooms and facilities, so explore the locations that work for your campus.",
+    introduction: [
+      "Iglu runs Australian student residences where furnished studios and bedrooms in shared apartments sit alongside dedicated study and social spaces. Its buildings suit students who want the independence of a private room with a student community close by.",
+      "Iglu operates in Sydney, Melbourne and Brisbane, with properties in different neighbourhoods and close to transport.",
+    ],
   },
   'cloud-student-homes': {
-    introduction: "The residences bring private study space together with shared areas for day-to-day student life. Room types and facilities differ by building, giving students a choice of arrangements to compare.",
+    introduction: [
+      "Cloud Student Homes runs purpose-built student residences with options ranging from en-suite bedrooms in shared flats to self-contained studios. The choice is useful if you want your own bathroom and are deciding whether to share a kitchen.",
+      "Its portfolio covers UK university towns and cities, including locations outside the largest student markets.",
+    ],
   },
   'campus-living-villages': {
-    introduction: "Accommodation ranges from rooms in shared apartments to private studios, with communal spaces and student activities at many villages. Each village has its own room types, facilities and connection to campus, so explore the properties for your university.",
+    introduction: [
+      "Campus Living Villages works with universities to run student villages on or near campus. Many villages pair rooms in shared flats or private studios with communal spaces and resident activities.",
+      "HearthAway carries its UK and Australian villages, from Bournemouth, London and Salford to Sydney, Melbourne and Perth.",
+    ],
   },
   'nexity-studea': {
-    introduction: "The accommodation centres on private living spaces, with services and shared facilities that vary by residence. Explore each property to understand the apartment, location and facilities available.",
+    introduction: [
+      "Nexity Studéa runs furnished student residences in France. Its apartments are designed for independent living, with a private space for day-to-day routines and services that vary by building.",
+      "Its network stretches across French university cities, including Paris and its suburbs, Lyon and Toulouse.",
+    ],
   },
   'strategic-housing-group': {
-    introduction: "The group is associated with student living brands including The Myriad. Individual residences have their own identity, location and room choices, so explore the relevant property for the details of your stay.",
+    introduction: [
+      "Strategic Housing Group develops and operates residential communities, including student accommodation under The Myriad brand. Its developments bring rooms, study space and shared facilities together within the same residence.",
+      "The group is based in Dubai. Its Myriad student residences include sites in Dubai, UAE, and Muscat, Oman.",
+    ],
   },
   'the-myriad': {
-    introduction: "The Myriad Dubai is in Dubai International Academic City, while The Myriad Muscat serves students in Oman. Each residence has its own room arrangements, facilities and eligibility requirements.",
+    introduction: [
+      "The Myriad runs purpose-built student residences that combine private or shared bedrooms with spaces for studying, exercising and meeting other residents. The room mix and facilities are specific to each building.",
+      "The Myriad Dubai is in Dubai International Academic City in the UAE. The Myriad Muscat serves students in Muscat, Oman.",
+    ],
   },
   'university-of-malta': {
-    introduction: "Accommodation needs depend on where your course is taught and how you plan to travel. Explore the homes listed on HearthAway to find a location and living arrangement that works for your studies.",
+    introduction: [
+      "The University of Malta is a higher education institution. For incoming students, knowing where classes take place is the first step in choosing accommodation and planning the commute.",
+      "Its main campus is in Msida. The university also operates sites elsewhere in Malta, so the best location for a room depends on the campus where your programme is taught.",
+    ],
   },
   'pfp-students': {
-    introduction: "Its residences offer different room styles and shared facilities depending on the property. Explore each building to see how its location and accommodation fit your university life.",
+    introduction: [
+      "PfP Students manages purpose-built residences and university accommodation. Its portfolio ranges from studios and en-suite rooms to university-allocated halls, where the institution can set eligibility and handle applications.",
+      "Its UK residences cover Cambridge, Colchester, Egham, Glasgow, Norwich and Sheffield. The Colchester halls are applied for through the University of Essex, and All Saints Green in Norwich is reserved for Norwich University of the Arts students.",
+    ],
   },
   'esaw': {
-    introduction: "The provider focuses on supported student living, with services such as housekeeping and transport offered for its Dubai accommodation. Facilities, room arrangements and services can vary, so check the details of the specific listing.",
+    introduction: [
+      "ESAW offers furnished student accommodation with private and shared options. It also offers practical move-in support through services such as housekeeping and transport to education districts.",
+      "ESAW is based at Al Khail Gate in Al Quoz, Dubai. Its transport serves Dubai Knowledge Park and Dubai International Academic City.",
+    ],
   },
   'endsleigh-park': {
-    introduction: "The property combines bedrooms with shared facilities and offers different lengths of stay. Explore its room options to find the arrangement that fits your time in Hull.",
+    introduction: [
+      "Endsleigh Park is a single property that welcomes students and other guests. It offers bedrooms with shared facilities and can suit students looking for a base for a shorter period as well as those arranging a longer stay.",
+      "The property is in Hull, England, close to the University of Hull.",
+    ],
   },
   'eos-residence': {
-    introduction: "The residence provides a student-focused setting for people studying in the area. Explore the individual accommodation details to understand the room layout, facilities and location.",
+    introduction: [
+      "EOS Residence provides housing for students at IMU University. IMU works with EOS to help students find accommodation around their campus.",
+      "Its accommodation serves students in Bukit Jalil, Kuala Lumpur, where IMU has its main campus.",
+    ],
   },
   'ksk-homes': {
-    introduction: "The residence brings student rooms together with shared spaces for daily life and socialising. Room occupancy and facilities differ by option, so explore the property to find the right arrangement.",
+    introduction: [
+      "KSK Homes offers furnished single and twin rooms in a purpose-built student residence. Shared study rooms, lounges, a gym and a pool give residents space beyond their bedrooms.",
+      "The residence is in Dubai International Academic City, within walking distance of the University of Birmingham Dubai campus.",
+    ],
   },
   'misu-housing': {
-    introduction: "The accommodation provides a more independent alternative to a traditional student hall. Each home has its own layout, location and terms, making it useful to compare the individual options.",
+    introduction: [
+      "Misu Housing offers furnished studios and apartments for students who prefer an independent rental. The homes are organised around private living space instead of a bedroom within a traditional hall.",
+      "Its London portfolio includes Wembley Park in the northwest of the city.",
+    ],
   },
   'lota-heights': {
-    introduction: "The property offers private living space alongside facilities for everyday student life. Explore the available apartments to compare their layout and the journey to your campus.",
+    introduction: [
+      "Lota Heights offers furnished student apartments for people who want a self-contained place for their studies. The setup is centred on independent living, with each apartment serving as a private base.",
+      "The property is in Coventry, England, close to the city centre and Coventry University.",
+    ],
   },
   'vivo-living': {
-    introduction: "The accommodation and facilities vary between locations. Explore the individual residences to compare their rooms, shared spaces and connections to your university.",
+    introduction: [
+      "Vivo Living offers furnished studios and en-suite rooms in shared student apartments. Some residences offer shorter contracts that can suit a term, placement or language course.",
+      "Its English portfolio includes residences in Newcastle, Liverpool, Lancaster and Bradford.",
+    ],
   },
   'acomodo': {
-    introduction: "The homes vary in size and living arrangements, from individual rooms to shared properties. Explore the listings for each city to see the accommodation and furnishings available.",
+    introduction: [
+      "Acomodo furnishes and manages rental homes for students and other renters. Its options include individual rooms in shared properties, with day-to-day living organised around a house or flat.",
+      "Its accommodation spans Dublin and Limerick in Ireland and London in the UK.",
+    ],
   },
   'michel-student-hostel': {
-    introduction: "Hostel arrangements can include shared bedrooms and common spaces, with the exact setup depending on the property. Explore the individual listing for the room and facilities offered.",
+    introduction: [
+      "Michel Student Hostel offers student accommodation in a hostel setting, with bedrooms and common facilities arranged for communal living.",
+      "HearthAway has yet to confirm the locations covered by Michel Student Hostel.",
+    ],
   },
   'the-haven-student-living': {
-    introduction: "The accommodation is designed around student life, with furnished living space and shared facilities. Explore the property to compare its rooms and find a location that suits your course.",
+    introduction: [
+      "The Haven Student Living offers furnished accommodation for students who want a base close to their university. Its student residence combines private living space with shared facilities.",
+      "The Haven is in Cork, Ireland, close to University College Cork.",
+    ],
   },
   stacey: {
     heading: 'STACEY coliving in Germany',
     pageTitle: 'STACEY Coliving in Germany',
     anchor: 'stacey',
-    introduction: "The homes cater to different lengths of stay and offer a way to live alongside other residents. Each location has its own room layouts and facilities, so explore the homes that suit your city and plans.",
+    introduction: [
+      "STACEY offers furnished rooms and suites in shared homes, with private bedrooms and common areas for cooking and spending time with housemates. The homes cater to different lengths of stay.",
+      "Its German homes include locations in Berlin, Hamburg and Vallendar, with several neighbourhoods to choose from in Berlin and Hamburg.",
+    ],
     checks: [
       'Check whether the room has a private or shared bathroom and which kitchen and common areas you can use.',
       'Confirm the minimum stay, move-in date, deposit, bills and cleaning included in your quote. The terms can differ between short and long stays.',
@@ -107,7 +194,10 @@ export const providerGuides: Partial<Record<string, ProviderGuide>> = {
   'vita-student': {
     pageTitle: 'Vita Student Accommodation',
     anchor: 'vita',
-    introduction: "The Vita Student experience focuses on services and community as well as the room itself. The accommodation and facilities vary between buildings, from studios to shared apartments, so explore the property that suits your city and course.",
+    introduction: [
+      "Vita Student runs furnished student residences that pair private living space with an active building community. At many properties, shared study areas and gyms sit alongside services such as weekday breakfast and housekeeping.",
+      "Vita Student operates in the UK and Spain, with residences in cities including Manchester, Leeds and Barcelona.",
+    ],
     checks: [
       'Compare the room layout, kitchen and bathroom arrangements, and accessibility features for your preferred room.',
       'Confirm the academic year, tenancy length, total price, payment dates, deposit and cancellation terms.',
@@ -116,7 +206,10 @@ export const providerGuides: Partial<Record<string, ProviderGuide>> = {
     enquiry: 'Ask HearthAway about a Vita Student room',
   },
   'leevin-stay': {
-    introduction: "Its student houses bring residents together in shared homes, while room arrangements vary by property. Explore each location to compare private and shared options and find a place that fits your stay.",
+    introduction: [
+      "Leevin Stay offers furnished student housing in shared homes. Room options vary by house and include private bedrooms and shared rooms. The wider Leevin collection also offers hostel and guest-house stays.",
+      "Its student homes are in Dublin, Cork and Limerick, Ireland.",
+    ],
     checks: [
       'Check how many people share the bedroom, bathroom and kitchen.',
       'Confirm whether the property accepts your full stay, especially if you need a room for a whole term.',
