@@ -125,12 +125,22 @@ function buildingManifest(landlord, records, building, observedAt) {
   if ([id, name, postcode, road].some(value => typeof value !== 'string' || !value.trim())) {
     throw new Error('StuRents building mapping needs a stable ID, name, postcode and road')
   }
+  // Address alternatives must be reviewed explicitly; a shared postcode alone
+  // does not prove that listings belong to the same building.
+  const aliases = building.address_aliases ?? []
+  if (!Array.isArray(aliases) || aliases.some(alias => !alias ||
+      [alias.postcode, alias.road_name].some(value => typeof value !== 'string' || !value.trim()) ||
+      typeof alias.property_number !== 'string')) {
+    throw new Error('StuRents address aliases require postcode, road and property number')
+  }
+  const addresses = [{ postcode, road_name: road, property_number: number }, ...aliases]
   const sites = new Set(records.map(({ address }) => addressKey(address?.city)))
   const uprns = new Set(records.map(({ address }) => addressKey(address?.uprn)).filter(Boolean))
   if (!records.length || sites.size !== 1 || uprns.size > 1 || records.some(property =>
-    property.designation !== 'pbsa' || addressKey(property.address?.postcode) !== addressKey(postcode) ||
-    addressKey(property.address?.road_name) !== addressKey(road) ||
-    addressKey(property.address?.property_number) !== addressKey(number))) {
+    property.designation !== 'pbsa' || !addresses.some(alias =>
+      addressKey(property.address?.postcode) === addressKey(alias.postcode) &&
+      addressKey(property.address?.road_name) === addressKey(alias.road_name) &&
+      addressKey(property.address?.property_number) === addressKey(alias.property_number)))) {
     throw new Error('StuRents records no longer match the reviewed building address')
   }
   const ordered = [...records].sort((a, b) => Number(a.disabled) - Number(b.disabled) ||
