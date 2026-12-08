@@ -1,6 +1,6 @@
 'use client'
 
-import { createContext, useContext, useLayoutEffect, useRef, useState, type ComponentProps, type ReactNode } from 'react'
+import { createContext, useContext, useEffectEvent, useLayoutEffect, useRef, useState, type ComponentProps, type ReactNode } from 'react'
 import { ChevronLeft, ChevronRight, X, ZoomIn, ZoomOut } from 'lucide-react'
 import CatalogueImage from './catalogue-image'
 
@@ -46,6 +46,9 @@ export function PhotoViewer({ photos, name, index, select, close }: {
     setZoom(false)
     select(next)
   }
+  const followSectionLink = useEffectEvent((event: MouseEvent) => {
+    if (event.target instanceof Element && event.target.closest('a[href^="#"]')) close()
+  })
   useLayoutEffect(() => {
     const modal = dialog.current!
     const opener = document.activeElement
@@ -56,8 +59,11 @@ export function PhotoViewer({ photos, name, index, select, close }: {
     const parent = sidebar && sidebar.parentNode
     const sibling = sidebar && sidebar.nextSibling
     if (sidebar && panel.current) panel.current.appendChild(sidebar)
+    const onSidebarClick = (event: MouseEvent) => followSectionLink(event)
+    sidebar?.addEventListener('click', onSidebarClick)
     modal.showModal()
     return () => {
+      sidebar?.removeEventListener('click', onSidebarClick)
       modal.close()
       if (sidebar && parent) parent.insertBefore(sidebar, sibling)
       document.documentElement.style.overflow = overflow
@@ -101,7 +107,7 @@ export function PhotoViewer({ photos, name, index, select, close }: {
         </div>
         <footer className="px-2 py-2 text-center text-sm">{photo.label}{photo.notice && <p className="text-xs">{photo.notice}</p>}</footer>
       </section>
-      {detail && <div ref={panel} onClick={e => { if ((e.target as Element).closest('a[href^="#"]')) close() }} className="min-w-0 text-black lg:max-h-[calc(100dvh-2.5rem)] lg:overflow-auto lg:[&>aside]:static" />}
+      {detail && <div ref={panel} className="min-w-0 text-black lg:max-h-[calc(100dvh-2.5rem)] lg:overflow-auto lg:[&>aside]:static" />}
     </div>
   </dialog>
 }
