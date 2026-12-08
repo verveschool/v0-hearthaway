@@ -4,7 +4,7 @@ import { propertyPath } from '../../canonical'
 
 import { cardCover } from '../../card-cover'
 import CardGallery from '@/components/accommodation/card-gallery'
-import CatalogueImage from '@/components/accommodation/catalogue-image'
+import { DetailImage, DetailPhotos } from '@/components/accommodation/photo-viewer'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound, permanentRedirect } from 'next/navigation'
@@ -143,6 +143,11 @@ export default async function PropertyDetailPage({
     ? property.roomTypes.find((room) => room.images.includes(primaryImage))?.name ?? null
     : null
 
+  const photos = gallery.map(src => {
+    const room = property.roomTypes.find(item => item.images.includes(src))
+    return { src, label: room?.imageLabels?.[src] ?? property.galleryLabels?.[src] ?? room?.name,
+      notice: photoNotice(room?.imageDisclaimer) ?? propertyPhotoNotice }
+  })
   const additionalImages = gallery.slice(1)
   const provider = getCataloguePartner(property.provider)
   const mapQuery = property.provider === 'leevin-stay' && (!property.address || property.slug === 'leevin-faro-guest-house-faro') ? null : getDisplayAddress(property)
@@ -208,6 +213,7 @@ export default async function PropertyDetailPage({
     <>
       <Navigation />
 
+      <DetailPhotos photos={photos} name={property.name}>
       <main className="bg-[#F7F6F3]">
         <PageBanner
           title={property.name}
@@ -255,7 +261,7 @@ export default async function PropertyDetailPage({
           {/* Primary property image */}
           {primaryImage ? (
             <figure className="overflow-hidden rounded-2xl bg-[#E8E6E1]">
-              <CatalogueImage
+              <DetailImage
                 src={primaryImage}
                 alt={
                   (primaryImageRoom
@@ -316,7 +322,7 @@ export default async function PropertyDetailPage({
                           key={`${image}-${index}`}
                           className={`${index === 0 ? 'col-span-2 row-span-2' : ''} overflow-hidden rounded-xl bg-[#F7F6F3]`}
                         >
-                          <CatalogueImage
+                          <DetailImage
                             src={image}
                             alt={
                               room
@@ -357,7 +363,7 @@ export default async function PropertyDetailPage({
                         >
                           {cover ? (
                             <div className="aspect-[16/10]">
-                              <CardGallery cover={cover} gallery={room.images} labels={room.imageLabels} name={room.name} sizes="(max-width: 768px) 100vw, 32vw" />
+                              <CardGallery notice={roomPhotoNotice} cover={cover} gallery={room.images} labels={room.imageLabels} name={room.name} sizes="(max-width: 768px) 100vw, 32vw" />
                             </div>
                           ) : (
                             <div className="flex aspect-[16/10] items-center justify-center bg-[#F7F6F3] px-4 text-center text-sm text-[#6B6860]">
@@ -584,7 +590,7 @@ export default async function PropertyDetailPage({
             </div>
 
             {/* Sticky sidebar */}
-            <aside className="h-fit space-y-5 lg:sticky lg:top-28">
+            <aside id="gallery-detail-sidebar" className="h-fit space-y-5 lg:sticky lg:top-28">
 
               {/* On this page navigation */}
               <nav
@@ -613,6 +619,7 @@ export default async function PropertyDetailPage({
           </div>
         </div>
       </main>
+      </DetailPhotos>
 
       <Footer />
     </>

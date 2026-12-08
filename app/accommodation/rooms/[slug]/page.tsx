@@ -2,7 +2,7 @@ import { cardCover } from '../../card-cover'
 import RoomTerms from '@/components/accommodation/room-terms'
 import { catalogueRoom } from '../../catalogue-server'
 import { roomPath } from '../../canonical'
-import CatalogueImage from '@/components/accommodation/catalogue-image'
+import { DetailImage, DetailPhotos } from '@/components/accommodation/photo-viewer'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -55,12 +55,18 @@ export default async function RoomDetailPage({ params }: RoomPageProps) {
 
   const hero = room.image ?? room.images[0] ?? cardCover(entry.slug, room.cardCoverUrl)
   const notice = photoNotice(room.imageDisclaimer)
+  const plans = room.floorplans?.length ? room.floorplans : room.floorplan ? [{ image: room.floorplan, label: `${room.name} floor plan` }] : []
+  const photos = [...new Set([...(hero ? [hero] : []), ...room.images, ...plans.map(plan => plan.image)])].map(src => {
+    const plan = plans.find(item => item.image === src)
+    return { src, label: plan?.label ?? room.imageLabels?.[src], notice: plan ? room.floorplanNote : notice }
+  })
   // Some Iglu room photos are supplied only as 380 × 460 tiles.
   // Keep those images at their native width to avoid stretching them across the hero.
   const isIgluRoomTile = property.provider === 'iglu' && /^\/iglu\/.*380x460/i.test(hero ?? '')
   return (
     <>
       <Navigation />
+      <DetailPhotos photos={photos} name={`${room.name} at ${property.name}`}>
       <main className="min-h-screen bg-[#F7F6F3] pb-16">
         <PageBanner
           title={room.name}
@@ -72,12 +78,12 @@ export default async function RoomDetailPage({ params }: RoomPageProps) {
             <section className="overflow-hidden rounded-3xl border border-[#E8E6E1] bg-white">
               {hero && isIgluRoomTile ? (
                 <div className="flex justify-center bg-[#F1F0EC] p-4 sm:p-6">
-                  <CatalogueImage src={hero} alt={room.imageLabels?.[hero] ?? property.name} sizes="(max-width: 412px) calc(100vw - 32px), 380px" className="h-auto w-full max-w-[380px] rounded-xl" fetchPriority="high" decoding="async" />
+                  <DetailImage src={hero} alt={room.imageLabels?.[hero] ?? property.name} sizes="(max-width: 412px) calc(100vw - 32px), 380px" className="h-auto w-full max-w-[380px] rounded-xl" fetchPriority="high" decoding="async" />
                 </div>
-              ) : hero ? <CatalogueImage src={hero} alt={room.imageLabels?.[hero] ?? property.name} className="aspect-[16/9] w-full bg-[#F1F0EC] object-cover" fetchPriority="high" decoding="async" /> : <div aria-hidden="true" className="aspect-[16/9] bg-[#F1F0EC]" />}
+              ) : hero ? <DetailImage src={hero} alt={room.imageLabels?.[hero] ?? property.name} className="aspect-[16/9] w-full bg-[#F1F0EC] object-cover" fetchPriority="high" decoding="async" /> : <div aria-hidden="true" className="aspect-[16/9] bg-[#F1F0EC]" />}
               {notice ? <p className="bg-[#FFF9E8] px-5 py-3 text-sm leading-relaxed text-[#6B4B00]">{notice}</p> : null}
-              {room.images.some(image => image !== hero) ? <div className="grid grid-cols-2 gap-3 p-4 sm:grid-cols-3 sm:p-6">{[...new Set(room.images)].filter(image => image !== hero).map((image, index) => <CatalogueImage key={image} src={image} alt={room.imageLabels?.[image] ?? `${room.name} at ${property.name}, photo ${index + 2}`} className="aspect-[4/3] w-full rounded-xl bg-[#F1F0EC] object-cover" loading="lazy" decoding="async" />)}</div> : null}
-              {(room.floorplans?.length || room.floorplan) ? <div className="border-t border-[#E8E6E1] p-5 sm:p-6">{(room.floorplans?.length ? room.floorplans : [{ image: room.floorplan!, label: `${room.name} floor plan` }]).map((plan) => <figure key={plan.image} className="mb-5 last:mb-0"><CatalogueImage original src={plan.image} alt={plan.label} className="mx-auto max-h-[28rem] w-auto max-w-full object-contain" loading="lazy" decoding="async" /><figcaption className="mt-2 text-center text-xs text-[#6B6860]">{plan.label}</figcaption></figure>)}{room.floorplanNote ? <p className="mt-3 text-center text-xs text-[#6B6860]">{room.floorplanNote}</p> : null}</div> : null}
+              {room.images.some(image => image !== hero) ? <div className="grid grid-cols-2 gap-3 p-4 sm:grid-cols-3 sm:p-6">{[...new Set(room.images)].filter(image => image !== hero).map((image, index) => <DetailImage key={image} src={image} alt={room.imageLabels?.[image] ?? `${room.name} at ${property.name}, photo ${index + 2}`} className="aspect-[4/3] w-full rounded-xl bg-[#F1F0EC] object-cover" loading="lazy" decoding="async" />)}</div> : null}
+              {(room.floorplans?.length || room.floorplan) ? <div className="border-t border-[#E8E6E1] p-5 sm:p-6">{plans.map((plan) => <figure key={plan.image} className="mb-5 last:mb-0"><DetailImage original src={plan.image} alt={plan.label} className="mx-auto max-h-[28rem] w-auto max-w-full object-contain" loading="lazy" decoding="async" /><figcaption className="mt-2 text-center text-xs text-[#6B6860]">{plan.label}</figcaption></figure>)}{room.floorplanNote ? <p className="mt-3 text-center text-xs text-[#6B6860]">{room.floorplanNote}</p> : null}</div> : null}
               <div className="p-6 sm:p-9">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="rounded-full bg-[#F7F6F3] px-3 py-1 text-xs font-bold tracking-wide text-[#00319D]">{getAccommodationProviderName(property.provider)}</span>
@@ -96,7 +102,7 @@ export default async function RoomDetailPage({ params }: RoomPageProps) {
               </div>
             </section>
 
-            <aside className="h-fit rounded-3xl border border-[#E8E6E1] bg-white p-6 sm:p-8 lg:sticky lg:top-28">
+            <aside id="gallery-detail-sidebar" className="h-fit rounded-3xl border border-[#E8E6E1] bg-white p-6 sm:p-8 lg:sticky lg:top-28">
               <h2 className="font-heading text-lg font-extrabold text-[#1A1A1A]">{wholeHome ? 'Home information' : 'Room information'}</h2>
               <RoomTerms room={room} />
               <div className="mt-5">
@@ -111,6 +117,7 @@ export default async function RoomDetailPage({ params }: RoomPageProps) {
           </div>
         </div>
       </main>
+      </DetailPhotos>
       <Footer />
     </>
   )
