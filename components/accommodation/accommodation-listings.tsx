@@ -7,7 +7,7 @@ import CardGallery from './card-gallery'
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, Building2, MapPin } from 'lucide-react'
-import type { AccommodationListingRecord } from '@/app/accommodation/listing-data'
+import { getAccommodationRoomSlug, type AccommodationListingRecord } from '@/app/accommodation/listing-data'
 import { filterProperties, weeklyCurrencies, type PropertyFilters } from '@/app/accommodation/property-filters'
 
 type AccommodationListingsProps = {
@@ -57,7 +57,7 @@ export function PropertyCard({ listing, filters, compact = false }: {
               kind: (room.inventoryKind === 'whole-home' ? 'home' : 'room') as 'home' | 'room',
               propertyName: listing.name, roomName: room.name, location: listing.city,
               priceLabel: getCardPriceLabel(room.priceLabel) || undefined,
-              href: `/accommodation/rooms/${room.catalogueSlug ?? listing.slug + '--' + room.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
+              href: `/accommodation/rooms/${room.catalogueSlug ?? getAccommodationRoomSlug(listing.slug, room.name)}`,
               linkLabel: room.inventoryKind === 'whole-home' ? 'View home details' : 'View room details',
             }]))))}
             listing={{ kind: 'property', propertyName: listing.name, location: [listing.city, listing.country].filter(Boolean).join(', '),
