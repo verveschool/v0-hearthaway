@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto'
 
 export function projectHomesForStudents(manifest, slugs) {
-  if (manifest?.partner !== 'homes-for-students' || manifest.complete !== true || !Array.isArray(manifest.properties)) {
+  if (manifest?.review_only === true || manifest?.partner !== 'homes-for-students' || manifest.complete !== true || !Array.isArray(manifest.properties)) {
     throw new Error('Expected a complete Homes for Students manifest')
   }
   const observed = manifest.observed_at?.slice(0, 10)

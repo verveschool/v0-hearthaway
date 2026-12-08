@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import test from 'node:test'
 import { auditManifest } from './core.mjs'
-import { captureSturents, sturentsClient } from './adapters/sturents-client.mjs'
+import { captureSturents, discoverSturentsAccounts, sturentsClient } from './adapters/sturents-client.mjs'
 import { sturentsChanges, sturentsManifest } from './adapters/sturents.mjs'
 import { syncSturents } from './sturents-sync.mjs'
 
@@ -324,4 +324,44 @@ test('flexible snapshot accepts additions but rejects counts beyond the bound', 
   const result = await captureSturents(client, flexible)
   assert.equal(result[0].pages[0].properties.length, 2)
   await assert.rejects(captureSturents(client, { ...flexible, maximum_count: 1 }), /total changed/)
+})
+
+
+test('discovery scopes accounts to the reviewed company and refuses duplicate identities', () => {
+  const result = discoverSturentsAccounts([...summary, { landlord: 'X', company: 'other' }], 'company', ['A', 'OLD'])
+  assert.deepEqual(result.landlord_ids, ['A', 'B', 'C'])
+  assert.deepEqual(result.added, ['B', 'C'])
+  assert.deepEqual(result.missing, ['OLD'])
+  assert.throws(() => discoverSturentsAccounts([...summary, summary[0]], 'company'), /Duplicate/)
+})
+
+test('discovery creates a review-only snapshot and leaves the accepted checkpoint untouched', async t => {
+  const root = await directory(t)
+  const run = join(root, 'discovery')
+  const baseline = join(root, 'baseline.json')
+  const operatorPath = join(root, 'operator.json')
+  await mkdir(run)
+  await writeFile(baseline, JSON.stringify({ properties: [] }))
+  await writeFile(operatorPath, JSON.stringify({ partner, company_id: 'company', landlord_ids: ['A'],
+    discover_landlords: true, maximum_count: 5, maximum_requests: 4, buildings: [] }))
+  const requests = []
+  const options = { mode: 'dry-run', partner, baseline, config: configPath.pathname, operatorPath, root, run,
+    env: { STURENTS_CHANNEL_ID: 'channel', STURENTS_CHANNEL_KEY: 'key' }, now: () => Date.parse(observed),
+    fetcher: async url => {
+      requests.push(url.pathname)
+      return Response.json(url.pathname.endsWith('/summary') ? summary : page([listing(url.searchParams.get('landlord'))]))
+    },
+  }
+  assert.equal(await syncSturents(options), 0)
+  assert.equal(requests.filter(path => path.endsWith('/summary')).length, 1)
+  assert.equal(requests.length, 4)
+  const manifest = JSON.parse(await readFile(join(run, 'manifest.json'), 'utf8'))
+  assert.equal(manifest.review_only, true)
+  assert.equal(JSON.parse(await readFile(join(run, 'discovery-holds.json'), 'utf8')).unmapped_pbsa.length, 3)
+  const { stageManifest } = await import('./cli.mjs')
+  await assert.rejects(stageManifest(manifest, { properties: [] }, config, {}, () => { throw Error('unexpected DB call') }), /cannot be staged/)
+  await assert.rejects(readFile(join(root, partner + '-sturents-state.json')), { code: 'ENOENT' })
+  await assert.rejects(syncSturents({ ...options, mode: 'stage', env: { ...options.env,
+    HEARTHAWAY_IMPORT_SUPABASE_URL: 'https://abcdefghijklmnopqrst.supabase.co',
+    HEARTHAWAY_IMPORT_PROJECT_REF: 'abcdefghijklmnopqrst', HEARTHAWAY_IMPORT_SERVER_KEY: 'sb_secret_test_only' } }), /dry-run review only/)
 })

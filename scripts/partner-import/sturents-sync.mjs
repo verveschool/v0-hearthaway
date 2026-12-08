@@ -2,7 +2,7 @@ import { mkdir, rmdir } from 'node:fs/promises'
 import { basename, join } from 'node:path'
 import { canonicalHash } from './core.mjs'
 import { main, supabaseSettings } from './cli.mjs'
-import { captureSturents, readJson, saveJson, sturentsClient } from './adapters/sturents-client.mjs'
+import { captureSturents, discoverSturentsAccounts, readJson, saveJson, sturentsClient } from './adapters/sturents-client.mjs'
 import { sturentsChanges, sturentsManifest } from './adapters/sturents.mjs'
 
 function snapshotReview(accounts, report, withdrawnProperties, previous, observedAt) {
@@ -84,14 +84,38 @@ export async function syncSturents({ mode, partner, baseline, config, operatorPa
     })
     const operator = await readJson(operatorPath)
     if (operator?.partner !== partner) throw new Error('StuRents operator configuration must match the selected partner')
+    let captureOperator = operator
+    let discovery = null
+    if (operator.discover_landlords === true) {
+      if (mode !== 'dry-run') throw new Error('Account discovery is for dry-run review only')
+      if (!Number.isSafeInteger(operator.maximum_requests) || operator.maximum_requests < 2 || !Number.isSafeInteger(operator.maximum_count) || operator.maximum_count < 1) {
+        throw new Error('Discovery requires reviewed request and property limits')
+      }
+      const summary = await client.summary()
+      discovery = discoverSturentsAccounts(summary, operator.company_id, operator.landlord_ids ?? [])
+      await saveJson(join(run, 'discovery.json'), discovery)
+      if (discovery.missing.length) throw new Error('Previously reviewed accounts are missing; review discovery.json')
+      captureOperator = { ...operator, landlord_ids: discovery.landlord_ids, expected_count: undefined }
+    }
     const checkpoint = join(root, partner + '-sturents-state.json')
-    const scope = canonicalHash([operator.company_id, [...(operator.landlord_ids ?? [])].sort()])
+    const scope = canonicalHash([operator.company_id, [...(captureOperator.landlord_ids ?? [])].sort()])
     const saved = await readJson(checkpoint)
     const previous = saved?.scope === scope ? saved : {}
     const observedAt = new Date(now()).toISOString()
-    const accounts = await captureSturents(client, operator)
+    const accounts = await captureSturents(client, captureOperator)
     await saveJson(join(run, 'sturents-source.json'), accounts)
-    const manifest = sturentsManifest(accounts, partner, observedAt, operator.expected_count, operator.buildings)
+    const sourceCount = accounts.reduce((sum, account) => sum + account.pages.reduce((n, page) => n + page.properties.length, 0), 0)
+    const manifest = sturentsManifest(accounts, partner, observedAt, sourceCount, operator.buildings)
+    if (discovery) {
+      manifest.review_only = true
+      // Unmapped PBSA records are room-type listings, not reviewed building identities.
+      const mapped = new Set((operator.buildings ?? []).map(building => building.landlord))
+      const held = accounts.flatMap(({ landlord, pages }) => pages.flatMap(({ properties }) =>
+        properties.filter(property => property.designation === 'pbsa' && !mapped.has(landlord))
+          .map(property => ({ landlord, property_id: property.property_id, address: property.address }))))
+      await saveJson(join(run, 'discovery-holds.json'), { unmapped_pbsa: held,
+        note: 'Review building grouping, catalogue matches and stable slugs before any staging.' })
+    }
     const input = join(run, 'manifest.json')
     await saveJson(input, manifest)
     const review = join(run, 'review.json')
@@ -119,6 +143,7 @@ export async function syncSturents({ mode, partner, baseline, config, operatorPa
       console.error('StuRents snapshot contains withdrawn inventory; review snapshot-review.json')
       return 1
     }
+    if (discovery) return 0 // Never stage or advance the accepted comparison checkpoint.
     let stage = previous.stage
     if (mode === 'stage' && !reuseStage) {
       // Keep the exact input available for the existing CLI's --resume path.
