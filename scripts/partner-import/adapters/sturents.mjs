@@ -47,12 +47,13 @@ function propertyManifest(landlord, property, observedAt) {
     room_name: available === null ? name : type,
   }]
   const rooms = units.map(room => {
-    if (roomDetails.length && (typeof room.room_id !== 'string' || !room.room_id.trim())) {
+    const roomId = Number.isSafeInteger(room.room_id) && room.room_id > 0 ? String(room.room_id) : room.room_id
+    if (roomDetails.length && (typeof roomId !== 'string' || !roomId.trim())) {
       throw new Error('StuRents room is missing a stable ID')
     }
     if (!room.room_name?.trim()) throw new Error('StuRents rentable unit is missing its name')
     return {
-      external_id: room.room_id == null ? 'listing-unit' : 'room:' + room.room_id,
+      external_id: roomId == null ? 'listing-unit' : 'room:' + roomId,
       name: room.room_name,
       description: [
         room.floor && 'Floor: ' + room.floor,
