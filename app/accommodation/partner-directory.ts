@@ -15,14 +15,14 @@ export const accommodationPartners: AccommodationPartner[] = [
     name: 'Amber Student',
     kind: 'marketplace',
     website: 'https://amberstudent.com/',
-    about: 'Amber is a student housing marketplace where students can search rooms from different accommodation providers.',
+    about: "Amber is a student accommodation marketplace that brings together rooms from different housing providers in university cities around the world. Students can explore residences, shared apartments and studios in one place.",
   },
   {
     slug: 'study-inn',
     name: 'Study Inn',
     kind: 'operator',
     website: 'https://studyinn.com/',
-    about: 'Study Inn runs student residences in UK university cities including Birmingham, Leeds and Nottingham. Its accommodation includes housekeeping and shared social spaces.',
+    about: "Study Inn operates student residences in university cities across the UK, including Birmingham, Leeds and Nottingham. Its accommodation combines private student rooms with shared spaces designed for studying and socialising.",
     logo: 'Study_Inn.png',
   },
   {
@@ -30,7 +30,7 @@ export const accommodationPartners: AccommodationPartner[] = [
     name: 'Neon Wood',
     kind: 'operator',
     website: 'https://neonwood.com/',
-    about: 'Neon Wood offers student apartments in Germany. HearthAway groups its properties with Tannhaus, so you can compare both brands by city.',
+    about: "Neon Wood offers furnished student apartments in Germany, with residences designed around independent living and shared community spaces. Its properties are located in cities including Berlin.",
     logo: 'Neon_Wood.png',
     catalogueKey: 'neonwood',
     note: 'Neon Wood and Tannhaus properties',
@@ -40,7 +40,7 @@ export const accommodationPartners: AccommodationPartner[] = [
     name: 'Vita Student',
     kind: 'operator',
     website: 'https://www.vitastudent.com/en/',
-    about: 'Vita Student operates student residences in the UK and Spain. Compare the buildings in your university city to see which room layouts, facilities and campus journeys suit you.',
+    about: "Vita Student operates student residences in the UK and Spain, offering furnished accommodation in university cities. Its buildings bring private living spaces together with shared areas for studying and meeting other residents.",
     logo: 'Vita-Student.png',
   },
   {
@@ -48,7 +48,7 @@ export const accommodationPartners: AccommodationPartner[] = [
     name: 'The Social Hub',
     kind: 'operator',
     website: 'https://www.thesocialhub.co/',
-    about: 'The Social Hub offers student stays in European cities. Students live alongside hotel guests and have access to shared spaces and community events.',
+    about: "The Social Hub combines student accommodation with hotel stays, coworking and social spaces in cities across Europe. Its buildings bring students, travellers and local communities together under one roof.",
     logo: 'The-Social-Hub.png',
   },
   {
@@ -56,7 +56,7 @@ export const accommodationPartners: AccommodationPartner[] = [
     name: 'Homes for Students',
     kind: 'operator',
     website: 'https://homesforstudents.co.uk/',
-    about: 'Homes for Students manages student accommodation across the UK and Ireland, working with a range of property owners.',
+    about: "Homes for Students manages student accommodation across the UK and Ireland, working with property owners to provide homes in university cities. Its portfolio includes purpose-built residences as well as houses for students.",
     logo: 'Homes_for_Students.png',
   },
   {
@@ -64,7 +64,7 @@ export const accommodationPartners: AccommodationPartner[] = [
     name: 'Autumn Rooms',
     kind: 'operator',
     website: 'https://autumnrooms.com/',
-    about: 'Autumn Rooms helps international students and working professionals find rental accommodation.',
+    about: "Autumn Rooms helps students and professionals find rental accommodation, including options for people moving from abroad. Its focus is on helping residents find a furnished place to live.",
     logo: 'Autumn-Rooms.png',
   },
   {
@@ -72,7 +72,7 @@ export const accommodationPartners: AccommodationPartner[] = [
     name: 'Housing Anywhere',
     kind: 'marketplace',
     website: 'https://housinganywhere.com/',
-    about: 'HousingAnywhere is a marketplace for medium- and long-term rentals. Students can compare rooms and apartments offered by different landlords.',
+    about: "HousingAnywhere is a rental marketplace for medium- and long-term stays, connecting people looking for a home with landlords and property managers. Its listings include rooms, studios and apartments in cities across different countries.",
     logo: 'Housing-Anywhere.png',
   },
   {
@@ -80,7 +80,7 @@ export const accommodationPartners: AccommodationPartner[] = [
     name: 'Uniplaces',
     kind: 'marketplace',
     website: 'https://www.uniplaces.com/',
-    about: 'Uniplaces is a rental marketplace where students can look for rooms in shared homes, studios and entire apartments.',
+    about: "Uniplaces is a housing marketplace that helps students and other renters find accommodation in cities across Europe. Its listings can include private bedrooms in shared homes, studios and entire apartments.",
     logo: 'Uniplaces.png',
   },
   {
@@ -88,7 +88,7 @@ export const accommodationPartners: AccommodationPartner[] = [
     name: 'Studapart',
     kind: 'marketplace',
     website: 'https://www.studapart.com/',
-    about: 'Studapart is a housing platform that connects students with landlords and residences, including through university housing portals.',
+    about: "Studapart is a housing platform that connects students with landlords and residences, including through housing portals for universities and other institutions. Its search covers different types of accommodation for students.",
     logo: 'Studapart.png',
   },
   {
@@ -96,7 +96,7 @@ export const accommodationPartners: AccommodationPartner[] = [
     name: 'Scraye',
     kind: 'marketplace',
     website: 'https://www.scraye.com/',
-    about: 'Scraye is a rental platform that brings together homes listed by landlords and agents. Its HearthAway listings include London rentals, where the journey to campus can vary considerably between neighbourhoods.',
+    about: "Scraye is a rental platform that brings together homes offered by landlords and agents. On HearthAway, its listings include apartments and houses across London neighbourhoods.",
     logo: 'Scraye.png',
   },
   {
@@ -104,7 +104,7 @@ export const accommodationPartners: AccommodationPartner[] = [
     name: 'Iglu',
     kind: 'operator',
     website: 'https://iglu.com.au/',
-    about: 'Iglu operates student accommodation in Sydney, Melbourne and Brisbane. Students can compare rooms in shared apartments with private studios.',
+    about: "Iglu operates purpose-built student accommodation in Sydney, Melbourne and Brisbane. Its residences offer a choice of private studios and bedrooms in shared apartments in locations close to city amenities and transport.",
     logo: 'Iglu.png',
   },
   {
@@ -112,7 +112,7 @@ export const accommodationPartners: AccommodationPartner[] = [
     name: 'Cloud Student Homes',
     kind: 'operator',
     website: 'https://cloudstudenthomes.com/',
-    about: 'Cloud Student Homes runs purpose-built student residences in UK university towns and cities, with room types including en-suite bedrooms and studios.',
+    about: "Cloud Student Homes operates student residences in university towns and cities across the UK. Its accommodation includes en-suite bedrooms in shared apartments and self-contained studios.",
     logo: 'Cloud_Student_Homes.png',
   },
   {
@@ -120,7 +120,7 @@ export const accommodationPartners: AccommodationPartner[] = [
     name: 'Campus Living Villages',
     kind: 'operator',
     website: 'https://campuslivingvillages.com/',
-    about: 'Campus Living Villages operates student villages in partnership with universities. The village you choose determines the campus, room types and shared facilities available.',
+    about: "Campus Living Villages operates student accommodation in the UK and Australia, often working in partnership with universities. Its villages include residences on or near university campuses as well as homes in student cities.",
     logo: 'Campus_Living_Villages.png',
   },
   {
@@ -128,7 +128,7 @@ export const accommodationPartners: AccommodationPartner[] = [
     name: 'Nexity Studéa',
     kind: 'operator',
     website: 'https://www.nexity-studea.com/',
-    about: 'Nexity Studéa offers student residences in France. Its furnished apartments are designed for students living independently.',
+    about: "Nexity Studéa offers student residences across France, with furnished apartments designed for independent student living. Its residences are located in cities with universities and higher education institutions.",
     logo: 'Nexity_Studea.png',
   },
   {
@@ -136,7 +136,7 @@ export const accommodationPartners: AccommodationPartner[] = [
     name: 'Strategic Housing Group',
     kind: 'operator',
     website: 'https://strategichousinggroup.com/',
-    about: 'Strategic Housing Group develops and operates residential and hospitality projects, including student communities.',
+    about: "Strategic Housing Group is a Dubai-based real estate company focused on residential hospitality, co-living and student communities. Its work includes developing and operating accommodation designed around shared amenities.",
     logo: 'Strategic_Housing_Group.png',
   },
   {
@@ -144,7 +144,7 @@ export const accommodationPartners: AccommodationPartner[] = [
     name: 'The Myriad',
     kind: 'operator',
     website: 'https://www.themyriad.com/',
-    about: 'The Myriad offers student accommodation in Dubai, with bedrooms and communal spaces designed for student life.',
+    about: "The Myriad is a student living brand with accommodation in Dubai and Muscat. Its residences are designed as student communities, bringing bedrooms and shared facilities together in one place.",
     logo: 'The-Myriad.png',
   },
   {
@@ -152,7 +152,7 @@ export const accommodationPartners: AccommodationPartner[] = [
     name: 'University of Malta',
     kind: 'institutional',
     website: 'https://www.um.edu.mt/',
-    about: 'The University of Malta is a higher education institution. Students considering accommodation for their studies should check the location of their faculty when comparing options.',
+    about: "The University of Malta is a higher education institution in Malta with students across a range of academic disciplines. Its main campus is in Msida, with other facilities and locations around the islands.",
     logo: 'University-of-Malta.png',
   },
   {
@@ -160,7 +160,7 @@ export const accommodationPartners: AccommodationPartner[] = [
     name: 'PfP Students',
     kind: 'operator',
     website: 'https://www.pfpstudents.co.uk/',
-    about: 'PfP Students manages student residences and campus services in UK university communities, including Cambridge, Sheffield and Glasgow.',
+    about: "PfP Students manages student accommodation and campus services in UK university communities, including Cambridge, Sheffield and Glasgow. It works with universities and accommodation owners to support student living.",
     logo: 'PfP_Students.png',
   },
   {
@@ -168,7 +168,7 @@ export const accommodationPartners: AccommodationPartner[] = [
     name: 'ESAW',
     kind: 'operator',
     website: 'https://www.esaw.com/',
-    about: 'ESAW provides student accommodation in Dubai. Check the journey between the residence and your university when comparing rooms.',
+    about: "ESAW provides furnished student accommodation in Dubai, with rooms and shared facilities designed for students moving to the city. Its accommodation includes private and shared room options.",
     logo: 'ESAW.png',
   },
   {
@@ -176,7 +176,7 @@ export const accommodationPartners: AccommodationPartner[] = [
     name: 'Endsleigh Park',
     kind: 'operator',
     website: 'https://www.endsleighpark.co.uk/',
-    about: 'Endsleigh Park offers flexible accommodation near the University of Hull for students and other guests.',
+    about: "Endsleigh Park offers accommodation in Hull, close to the University of Hull. It welcomes students as well as other guests looking for a place to stay in the area.",
     logo: 'Endsleigh_Park.png',
   },
   {
@@ -184,7 +184,7 @@ export const accommodationPartners: AccommodationPartner[] = [
     name: 'EOS Residence',
     kind: 'operator',
     website: 'https://eosresidence.com/',
-    about: 'EOS Residence is a student housing option listed by IMU University in Malaysia.',
+    about: "EOS Residence is a student accommodation option in Malaysia associated with IMU University. It provides a place to live for students looking for housing while studying in the area.",
     logo: 'EOS-Residence.png',
   },
   {
@@ -192,7 +192,7 @@ export const accommodationPartners: AccommodationPartner[] = [
     name: 'KSK Homes',
     kind: 'operator',
     website: 'https://kskhomes.com/',
-    about: 'KSK Homes is a student residence in Dubai. It offers accommodation built for students and shared spaces for residents.',
+    about: "KSK Homes is a student residence in Dubai International Academic City, an area home to several higher education institutions. It offers accommodation designed for students living and studying in Dubai.",
     logo: 'KSK_Homes.png',
   },
   {
@@ -200,7 +200,7 @@ export const accommodationPartners: AccommodationPartner[] = [
     name: 'Misu Housing',
     kind: 'operator',
     website: 'https://misuhousing.com/',
-    about: 'Misu Housing offers student rentals in London, including studios and flats in Wembley Park.',
+    about: "Misu Housing offers student accommodation in London, including furnished rentals in Wembley Park. Its homes include studios and apartments for students looking for a base in the city.",
     logo: 'Misu_Housing.png',
   },
   {
@@ -208,7 +208,7 @@ export const accommodationPartners: AccommodationPartner[] = [
     name: 'Lota Heights',
     kind: 'operator',
     website: 'https://lotaheights.com/',
-    about: 'Lota Heights offers furnished student apartments in Coventry near the city centre and Coventry University.',
+    about: "Lota Heights offers furnished student apartments in Coventry, close to the city centre and Coventry University. It provides accommodation for students who want an independent base in the city.",
     logo: 'Lota_Heights.png',
   },
   {
@@ -216,7 +216,7 @@ export const accommodationPartners: AccommodationPartner[] = [
     name: 'STACEY',
     kind: 'operator',
     website: 'https://www.stacey.co/',
-    about: 'STACEY offers furnished private rooms and suites in shared homes. Its coliving locations include Hamburg, Berlin and Vallendar. Browse the properties listed on HearthAway below and check the terms for your room and stay with the provider.',
+    about: "STACEY offers furnished rooms and suites in shared homes in Germany, with locations including Berlin, Hamburg and Vallendar. Its coliving spaces bring private bedrooms together with shared areas for daily life.",
     logo: 'STACEY.png',
   },
   {
@@ -224,7 +224,7 @@ export const accommodationPartners: AccommodationPartner[] = [
     name: 'Vivo Living',
     kind: 'operator',
     website: 'https://vivo-living.com/',
-    about: 'Vivo Living offers student accommodation in the UK for students enrolled at an educational institution.',
+    about: "Vivo Living offers student accommodation across the UK, with residences intended for people enrolled at educational institutions. Its buildings provide furnished spaces for students to live during their studies.",
     logo: 'Vivo_Living.png',
   },
   {
@@ -232,7 +232,7 @@ export const accommodationPartners: AccommodationPartner[] = [
     name: 'Leevin Stay',
     kind: 'operator',
     website: 'https://leevinstay.com/',
-    about: 'Leevin Stay offers student housing in Dublin, Cork and Limerick. Its accommodation also includes shorter stays, with a hostel in Barcelona and a guest house in Faro.',
+    about: "Leevin Stay provides student housing in Dublin, Cork and Limerick, with furnished homes for people studying in Ireland. The wider Leevin collection also includes hostel and guest-house accommodation for shorter stays.",
     logo: 'Leevin-Stay.png',
   },
   {
@@ -240,7 +240,7 @@ export const accommodationPartners: AccommodationPartner[] = [
     name: 'Acomodo',
     kind: 'operator',
     website: 'https://acomodo.co.uk/',
-    about: 'Acomodo furnishes and manages student homes in Dublin, Limerick and London.',
+    about: "Acomodo furnishes and manages homes for students and other renters, with accommodation in Dublin, Limerick and London. Its properties offer a home setting for people moving to a new city.",
     logo: 'Acomodo.png',
   },
   {
@@ -248,7 +248,7 @@ export const accommodationPartners: AccommodationPartner[] = [
     name: 'Michel Student Hostel',
     kind: 'operator',
     website: 'https://michelstudenthostel.com/',
-    about: 'Michel Student Hostel is a hostel provider in the HearthAway accommodation directory. Ask about room occupancy and shared facilities when enquiring about a stay.',
+    about: "Michel Student Hostel offers hostel accommodation for students, bringing bedrooms and shared facilities together in a communal living setting.",
     logo: 'Michel-Student-Hostel.png',
   },
   {
@@ -256,7 +256,7 @@ export const accommodationPartners: AccommodationPartner[] = [
     name: 'The Haven Student Living',
     kind: 'operator',
     website: 'https://thehavenstudentliving.com/',
-    about: 'The Haven Student Living offers student accommodation in Cork, near University College Cork.',
+    about: "The Haven Student Living offers student accommodation in Cork, close to University College Cork. It provides a base for students looking to live near their university and the city.",
     logo: 'The-Haven-Student-Living.png',
   },
 ]
