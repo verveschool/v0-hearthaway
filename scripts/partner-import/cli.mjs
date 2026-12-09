@@ -282,6 +282,7 @@ export async function verifyPartnerImages(entries, { allowedHosts, signal }, fet
 
 export async function stageManifest(manifest, baseline, localConfig, options, rest, settings, mediaWorker = stageImages, leaseOptions = {}, partnerMediaWorker = verifyPartnerImages) {
   if (manifest?.synthetic === true) throw new Error('Synthetic fixtures cannot be uploaded or staged')
+  if (manifest?.review_only === true) throw new Error('Discovery snapshots cannot be staged; review and recapture an approved scope')
   if (!validPartnerSlug(localConfig?.slug) || manifest?.partner !== localConfig.slug) throw new Error('Manifest partner must exactly match the selected supported partner configuration')
   if (!Array.isArray(baseline?.properties)) throw new Error('Staging requires a catalogue baseline export')
   const rows = await rest(`/rest/v1/ha_import_partners?select=*&slug=eq.${filter(localConfig.slug)}`)

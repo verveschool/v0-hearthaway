@@ -1,4 +1,5 @@
 import { canonicalHash } from '../core.mjs'
+import { createHash } from 'node:crypto'
 
 function money(value) {
   if (value == null) return null
@@ -46,12 +47,13 @@ function propertyManifest(landlord, property, observedAt) {
     room_name: available === null ? name : type,
   }]
   const rooms = units.map(room => {
-    if (roomDetails.length && (typeof room.room_id !== 'string' || !room.room_id.trim())) {
+    const roomId = Number.isSafeInteger(room.room_id) && room.room_id > 0 ? String(room.room_id) : room.room_id
+    if (roomDetails.length && (typeof roomId !== 'string' || !roomId.trim())) {
       throw new Error('StuRents room is missing a stable ID')
     }
     if (!room.room_name?.trim()) throw new Error('StuRents rentable unit is missing its name')
     return {
-      external_id: room.room_id == null ? 'listing-unit' : 'room:' + room.room_id,
+      external_id: roomId == null ? 'listing-unit' : 'room:' + roomId,
       name: room.room_name,
       description: [
         room.floor && 'Floor: ' + room.floor,
@@ -62,6 +64,7 @@ function propertyManifest(landlord, property, observedAt) {
       images: [], offers: [],
     }
   })
+  const disabledOffers = new WeakSet()
   for (const [terms, disabled] of [[contracts, false], [property.contracts_disabled ?? [], true]]) {
     for (const contract of terms) {
       if (!Array.isArray(contract.prices) || !contract.prices.length) throw new Error('StuRents contract is missing its prices')
@@ -82,7 +85,7 @@ function propertyManifest(landlord, property, observedAt) {
             .sort(([a], [b]) => a.localeCompare(b, 'en')).map(([utility]) => 'Included: ' + utility),
           ...(contract.restrictions ?? []).map(restriction => restriction.terms).filter(Boolean),
         ].filter(Boolean)
-        room.offers.push({
+        const offer = {
           // V2 does not document a contract ID. Rent, stock and booking URL are mutable.
           external_id: 'term:' + canonicalHash([contract.title?.trim() ?? '', contract.start_date || null,
             contract.end_date || null, contract.min_contract_days ?? null]),
@@ -93,7 +96,27 @@ function propertyManifest(landlord, property, observedAt) {
           status: disabled || property.disabled || available === 0 ? 'unavailable' :
             contract.restricted ? 'restricted' : available !== null && !roomDetails.length ? 'available' : 'unknown',
           conditions,
-        })
+        }
+        if (disabled) disabledOffers.add(offer)
+        room.offers.push(offer)
+      }
+    }
+  }
+
+  // Some feeds repeat a disabled contract with the same dates but different
+  // prices. Preserve both as unavailable without treating either as a live rate.
+  for (const room of rooms) {
+    const groups = new Map()
+    for (const offer of room.offers) groups.set(offer.external_id, [...(groups.get(offer.external_id) ?? []), offer])
+    for (const offers of groups.values()) {
+      if (offers.length < 2 || offers.some(offer => !disabledOffers.has(offer))) continue
+      const seen = new Map()
+      for (const offer of offers) {
+        const { observed_at, ...identity } = offer
+        const hash = createHash('sha256').update(JSON.stringify(identity)).digest('hex').slice(0, 16)
+        const count = seen.get(hash) ?? 0
+        seen.set(hash, count + 1)
+        offer.external_id += ':unavailable:' + hash + ':' + count
       }
     }
   }
@@ -125,12 +148,22 @@ function buildingManifest(landlord, records, building, observedAt) {
   if ([id, name, postcode, road].some(value => typeof value !== 'string' || !value.trim())) {
     throw new Error('StuRents building mapping needs a stable ID, name, postcode and road')
   }
+  // Address alternatives must be reviewed explicitly; a shared postcode alone
+  // does not prove that listings belong to the same building.
+  const aliases = building.address_aliases ?? []
+  if (!Array.isArray(aliases) || aliases.some(alias => !alias ||
+      [alias.postcode, alias.road_name].some(value => typeof value !== 'string' || !value.trim()) ||
+      typeof alias.property_number !== 'string')) {
+    throw new Error('StuRents address aliases require postcode, road and property number')
+  }
+  const addresses = [{ postcode, road_name: road, property_number: number }, ...aliases]
   const sites = new Set(records.map(({ address }) => addressKey(address?.city)))
   const uprns = new Set(records.map(({ address }) => addressKey(address?.uprn)).filter(Boolean))
   if (!records.length || sites.size !== 1 || uprns.size > 1 || records.some(property =>
-    property.designation !== 'pbsa' || addressKey(property.address?.postcode) !== addressKey(postcode) ||
-    addressKey(property.address?.road_name) !== addressKey(road) ||
-    addressKey(property.address?.property_number) !== addressKey(number))) {
+    property.designation !== 'pbsa' || !addresses.some(alias =>
+      addressKey(property.address?.postcode) === addressKey(alias.postcode) &&
+      addressKey(property.address?.road_name) === addressKey(alias.road_name) &&
+      addressKey(property.address?.property_number) === addressKey(alias.property_number)))) {
     throw new Error('StuRents records no longer match the reviewed building address')
   }
   const ordered = [...records].sort((a, b) => Number(a.disabled) - Number(b.disabled) ||

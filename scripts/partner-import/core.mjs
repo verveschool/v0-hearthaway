@@ -301,8 +301,10 @@ export function auditManifest(manifest, { config = {}, baseline = { properties: 
   try { manifestHash = canonicalHash(manifest); } catch { errors.push('manifest: must be finite JSON data without circular references'); }
   const source = isObject(manifest) ? manifest : {};
   if (!isObject(manifest)) errors.push('manifest: an object is required');
-  unknownFields(source, ['schema_version', 'synthetic', 'partner', 'complete', 'expected_count', 'observed_at', 'properties'], 'manifest', errors);
+  unknownFields(source, ['schema_version', 'synthetic', 'review_only', 'partner', 'complete', 'expected_count', 'observed_at', 'properties'], 'manifest', errors);
   if (source.synthetic !== undefined && typeof source.synthetic !== 'boolean') errors.push('manifest.synthetic: expected a boolean offline-fixture marker');
+  if (source.review_only !== undefined && typeof source.review_only !== 'boolean') errors.push('manifest.review_only: expected a boolean');
+  if (source.review_only === true) warnings.push('Discovery snapshot: review only; building identities and catalogue matches require approval before staging');
   if (source.synthetic === true) warnings.push('Synthetic fixture: offline audit only; network staging and publication are forbidden');
   if (source.schema_version !== 1) errors.push('manifest.schema_version: expected 1');
   if (!validPartnerSlug(source.partner)) errors.push('manifest.partner: unsupported partner');

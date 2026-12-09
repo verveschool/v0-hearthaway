@@ -76,6 +76,25 @@ export function sturentsClient({ directory, channel, key, requestGate, timeoutMs
   }
 }
 
+
+// Discovery is scoped to one independently reviewed company. A summary is evidence,
+// not permission to publish or to merge its accounts into existing buildings.
+export function discoverSturentsAccounts(summary, company, reviewed = []) {
+  if (typeof company !== 'string' || !company.trim() || !Array.isArray(reviewed) ||
+      reviewed.some(id => typeof id !== 'string' || !id.trim()) || new Set(reviewed).size !== reviewed.length ||
+      !Array.isArray(summary) || summary.some(a => typeof a?.landlord !== 'string' || !a.landlord.trim() ||
+        typeof a?.company !== 'string' || !a.company.trim())) {
+    throw new Error('Invalid StuRents discovery scope or summary')
+  }
+  const ids = summary.map(a => a.landlord)
+  if (new Set(ids).size !== ids.length) throw new Error('Duplicate StuRents account in summary')
+  const discovered = summary.filter(a => a.company === company).map(a => a.landlord).sort()
+  if (!discovered.length) throw new Error('No accounts found for reviewed StuRents company')
+  return { company_id: company, landlord_ids: discovered,
+    added: discovered.filter(id => !reviewed.includes(id)),
+    missing: reviewed.filter(id => !discovered.includes(id)).sort() }
+}
+
 export async function captureSturents(client, operator) {
   const { company_id: company, landlord_ids: landlords, expected_count: expected, maximum_count: maximum,
     maximum_requests: requestLimit } = operator

@@ -117,3 +117,39 @@ node scripts/partner-import/cli.mjs stage \
 ```
 
 Verify every staged item and assigned canonical ID, room-to-property relationship, image provenance and private object receipt against the reviewed run. Re-run the same command to check idempotency. A failed run may be retried with `--resume` using the same reviewed inputs. The existing CLI has no public publishing command.
+
+## Expanded portfolio discovery (review only)
+
+The operator file may set `discover_landlords: true` for one independently verified
+`company_id` and include the previously reviewed `landlord_ids`. Set positive
+`maximum_count` and `maximum_requests` from the signed licence and an agreed run
+budget; the latter includes the summary and every properties page. Run the usual
+private daily-review command in dry-run mode, once per reviewed company. Do not
+run this alongside the production cron: the local cache and lock are not shared
+with the production database request gate. Coordinate the polling window and
+preserve the same cache so identical requests remain at least 15 minutes apart.
+
+`discovery.json` lists added and missing accounts. A missing reviewed account
+stops capture. `discovery-holds.json` lists unmapped PBSA records for building
+review; `review.json` compares source identities and addresses against the supplied
+catalogue baseline. Its create counts for unmapped PBSA records are provisional
+source rows, not new buildings. `snapshot-review.json` identifies withdrawn
+names and held or missing prices and offers. A changed account scope has no
+comparable previous checkpoint. No absence is treated as a withdrawal.
+
+Discovery manifests are marked review-only and cannot be staged or sent to the
+HFS projection. Existing account building mappings and slugs must be retained;
+review each new building's address, source identity, room relationships and
+potential duplicates against a current read-only catalogue export. The current
+adapter supports one reviewed PBSA building per landlord; multi-building accounts
+need further mapping work. House records follow their existing separate publisher,
+which is not extended by this discovery path. Once scope, rights, mappings and
+request budget are reviewed, production support requires corresponding route and
+SQL snapshot contract changes and a separate approved release and import. Never
+interpret a successful discovery as publication readiness.
+
+A reviewed `buildings` mapping may include `address_aliases`, an array of exact
+`postcode`, `road_name`, and `property_number` triples. Each triple must be
+verified against the same building before it is added. Unknown variants, differing
+cities or conflicting UPRNs still fail closed. The canonical address and building
+ID remain unchanged.

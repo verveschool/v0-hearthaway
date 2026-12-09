@@ -34,3 +34,8 @@ test('unknown buildings and duplicate room identities fail closed', () => {
   duplicate.properties[0].rooms.push(structuredClone(duplicate.properties[0].rooms[0]))
   assert.throws(() => projectHomesForStudents(duplicate, slugs), /Duplicate room identity/)
 })
+
+
+test('discovery snapshots cannot enter the production projection', () => {
+  assert.throws(() => projectHomesForStudents({ ...manifest, review_only: true }, slugs), /complete Homes/)
+})

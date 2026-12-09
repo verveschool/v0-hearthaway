@@ -5,9 +5,10 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import test from 'node:test'
 import { auditManifest } from './core.mjs'
-import { captureSturents, sturentsClient } from './adapters/sturents-client.mjs'
+import { captureSturents, discoverSturentsAccounts, sturentsClient } from './adapters/sturents-client.mjs'
 import { sturentsChanges, sturentsManifest } from './adapters/sturents.mjs'
 import { syncSturents } from './sturents-sync.mjs'
+import { planHfsImport } from './sturents-hfs-plan.mjs'
 
 const partner = 'homes-for-students'
 const configPath = new URL('./configs/homes-for-students.json', import.meta.url)
@@ -171,6 +172,29 @@ const manifest = (records, observedAt = observed) => sturentsManifest(
   records.map(([landlord, ...properties]) => ({ landlord, pages: [page(properties)] })),
   partner, observedAt, records.reduce((sum, [, ...properties]) => sum + properties.length, 0))
 
+test('review plan preserves existing slugs, proposes stable new slugs and holds duplicates', () => {
+  const first = listing('first')
+  const second = listing('second')
+  second.address = { ...second.address, postcode: 'YO2 2BB', road_name: 'Second Road', property_name: 'Second Hall' }
+  const input = manifest([['A', first], ['B', second]])
+  const [one, two] = input.properties
+  const baseline = { properties: [{ id: 'existing-id', slug: 'existing-slug', provider: partner,
+    source_key: one.external_id, name: one.name, city: one.city, country: one.country,
+    address: one.address, postcode: one.postcode }] }
+  const plan = planHfsImport(input, config, baseline, observed)
+  assert.equal(plan.counts.update, 1)
+  assert.equal(plan.counts.create, 1)
+  assert.equal(plan.projected.find(p => p.key === one.external_id).slug, 'existing-slug')
+  assert.equal(plan.projected.find(p => p.key === two.external_id).slug,
+    planHfsImport(input, config, baseline, observed).projected.find(p => p.key === two.external_id).slug)
+  const other = { id: 'other', slug: 'existing-other', provider: 'other', name: two.name,
+    city: two.city, country: two.country, address: two.address, postcode: two.postcode }
+  const conflict = planHfsImport(input, config, { properties: [...baseline.properties, other] }, observed)
+  assert.equal(conflict.counts.held, 1)
+  assert.equal(conflict.projected.length, 1)
+  assert.throws(() => planHfsImport(input, config, {}, observed), /baseline/)
+})
+
 test('maps prices, stock, images and explicit room relationships into the importer', () => {
   const stock = listing('Stock', 0)
   stock.contracts[0].prices = [{ price_per_person_per_week: '180.25', deposit_per_person: '0.00', fee_per_person: '10.00' }]
@@ -196,6 +220,31 @@ test('maps prices, stock, images and explicit room relationships into the import
   assert.throws(() => manifest([['B', named]]), /exactly one/)
 })
 
+test('keeps conflicting disabled terms separate without treating them as available', () => {
+  const item = listing('closed')
+  item.contracts_disabled = [
+    { ...structuredClone(item.contracts[0]), title: 'Closed year', prices: [{ price_per_person_per_week: 225 }] },
+    { ...structuredClone(item.contracts[0]), title: 'Closed year', prices: [{ price_per_person_per_week: 315 }] },
+  ]
+  const report = auditManifest(manifest([['A', item]]), { config, now: observed })
+  const offers = report.items[0].normalized.rooms[0].offers
+  assert.equal(report.items[0].status, 'ready')
+  assert.equal(new Set(offers.map(offer => offer.external_id)).size, 3)
+  assert.deepEqual(offers.filter(offer => offer.status === 'unavailable').map(offer => offer.price_minor).sort(), [22500, 31500])
+  item.contracts.push(structuredClone(item.contracts[0]))
+  const conflict = auditManifest(manifest([['A', item]]), { config, now: observed })
+  assert.notEqual(conflict.items[0].status, 'ready')
+})
+
+test('numeric room identifiers retain the same identity as strings', () => {
+  const item = listing('with-rooms')
+  item.room_details = [{ room_id: 42, room_name: 'Room 42' }]
+  item.contracts[0].prices[0].room_name = 'Room 42'
+  const numeric = manifest([['A', item]]).properties[0].rooms[0].external_id
+  item.room_details[0].room_id = '42'
+  assert.equal(manifest([['A', item]]).properties[0].rooms[0].external_id, numeric)
+})
+
 test('reviewed PBSA building groups retain room identities and reject address drift', () => {
   const first = listing('type-1')
   const second = listing('type-2')
@@ -218,6 +267,25 @@ test('reviewed PBSA building groups retain room identities and reject address dr
   assert.equal(property.rooms.find(room => room.name === 'Ensuite').offers[0].status, 'unavailable')
   second.address.postcode = 'YO2 2BB'
   assert.throws(() => grouped([first, second]), /reviewed building address/)
+})
+
+test('reviewed address variants retain one building identity and reject new variants', () => {
+  const first = listing('type-1')
+  const second = listing('type-2')
+  first.address = { ...first.address, property_name: 'Example Hall', property_number: '54' }
+  second.address = { ...first.address, road_name: 'Example Lane' }
+  const building = { landlord: 'A', building_id: 'example-hall', name: 'Example Hall',
+    postcode: 'YO1 1AA', road_name: 'Example Road', property_number: '54',
+    address_aliases: [{ postcode: 'YO1 1AA', road_name: 'Example Lane', property_number: '54' }] }
+  const group = entries => sturentsManifest([{ landlord: 'A', pages: [page(entries)] }], partner, observed, 2, [building])
+  const result = group([first, second])
+  assert.equal(result.properties.length, 1)
+  assert.equal(result.properties[0].rooms.length, 2)
+  assert.deepEqual(result, group([second, first]))
+  second.address.road_name = 'Different Street'
+  assert.throws(() => group([first, second]), /reviewed building address/)
+  building.address_aliases = [{ postcode: 'YO1 1AA', road_name: 'Example Lane' }]
+  assert.throws(() => group([first, second]), /address aliases/)
 })
 
 test('content diffs preserve identifiers and existing catalogue UUIDs across hourly captures', () => {
@@ -324,4 +392,44 @@ test('flexible snapshot accepts additions but rejects counts beyond the bound', 
   const result = await captureSturents(client, flexible)
   assert.equal(result[0].pages[0].properties.length, 2)
   await assert.rejects(captureSturents(client, { ...flexible, maximum_count: 1 }), /total changed/)
+})
+
+
+test('discovery scopes accounts to the reviewed company and refuses duplicate identities', () => {
+  const result = discoverSturentsAccounts([...summary, { landlord: 'X', company: 'other' }], 'company', ['A', 'OLD'])
+  assert.deepEqual(result.landlord_ids, ['A', 'B', 'C'])
+  assert.deepEqual(result.added, ['B', 'C'])
+  assert.deepEqual(result.missing, ['OLD'])
+  assert.throws(() => discoverSturentsAccounts([...summary, summary[0]], 'company'), /Duplicate/)
+})
+
+test('discovery creates a review-only snapshot and leaves the accepted checkpoint untouched', async t => {
+  const root = await directory(t)
+  const run = join(root, 'discovery')
+  const baseline = join(root, 'baseline.json')
+  const operatorPath = join(root, 'operator.json')
+  await mkdir(run)
+  await writeFile(baseline, JSON.stringify({ properties: [] }))
+  await writeFile(operatorPath, JSON.stringify({ partner, company_id: 'company', landlord_ids: ['A'],
+    discover_landlords: true, maximum_count: 5, maximum_requests: 4, buildings: [] }))
+  const requests = []
+  const options = { mode: 'dry-run', partner, baseline, config: configPath.pathname, operatorPath, root, run,
+    env: { STURENTS_CHANNEL_ID: 'channel', STURENTS_CHANNEL_KEY: 'key' }, now: () => Date.parse(observed),
+    fetcher: async url => {
+      requests.push(url.pathname)
+      return Response.json(url.pathname.endsWith('/summary') ? summary : page([listing(url.searchParams.get('landlord'))]))
+    },
+  }
+  assert.equal(await syncSturents(options), 0)
+  assert.equal(requests.filter(path => path.endsWith('/summary')).length, 1)
+  assert.equal(requests.length, 4)
+  const manifest = JSON.parse(await readFile(join(run, 'manifest.json'), 'utf8'))
+  assert.equal(manifest.review_only, true)
+  assert.equal(JSON.parse(await readFile(join(run, 'discovery-holds.json'), 'utf8')).unmapped_pbsa.length, 3)
+  const { stageManifest } = await import('./cli.mjs')
+  await assert.rejects(stageManifest(manifest, { properties: [] }, config, {}, () => { throw Error('unexpected DB call') }), /cannot be staged/)
+  await assert.rejects(readFile(join(root, partner + '-sturents-state.json')), { code: 'ENOENT' })
+  await assert.rejects(syncSturents({ ...options, mode: 'stage', env: { ...options.env,
+    HEARTHAWAY_IMPORT_SUPABASE_URL: 'https://abcdefghijklmnopqrst.supabase.co',
+    HEARTHAWAY_IMPORT_PROJECT_REF: 'abcdefghijklmnopqrst', HEARTHAWAY_IMPORT_SERVER_KEY: 'sb_secret_test_only' } }), /dry-run review only/)
 })
