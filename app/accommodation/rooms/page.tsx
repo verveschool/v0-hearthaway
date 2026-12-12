@@ -160,6 +160,12 @@ export default async function RoomsPage({ searchParams }: RoomsPageProps) {
                         <div className="aspect-[4/3] overflow-hidden">
                           <CardGallery cover={cardCover(slug, room.cardCoverUrl)!} gallery={room.images}
                             notice={notice} name={`${room.name} at ${property.name}`} labels={room.imageLabels}
+                            listing={{ kind: room.inventoryKind === 'whole-home' ? 'home' : 'room',
+                              propertyName: property.name, roomName: room.name,
+                              location: property.city,
+                              priceLabel: getRoomPriceDisplay(room) || undefined,
+                              href: `/accommodation/rooms/${slug}`,
+                              linkLabel: room.inventoryKind === 'whole-home' ? 'View home details' : 'View room details' }}
                             sizes="(min-width: 1280px) 392px, (min-width: 640px) 50vw, 100vw" />
                         </div>
                       ) : (

@@ -4,7 +4,7 @@ import { propertyPath } from '../../canonical'
 
 import { cardCover } from '../../card-cover'
 import CardGallery from '@/components/accommodation/card-gallery'
-import { DetailImage, DetailPhotos } from '@/components/accommodation/photo-viewer'
+import { DetailImage, DetailPhotos, OpenPhotoCollection } from '@/components/accommodation/photo-viewer'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound, permanentRedirect } from 'next/navigation'
@@ -146,9 +146,16 @@ export default async function PropertyDetailPage({
   const photos = gallery.map(src => {
     const room = property.roomTypes.find(item => item.images.includes(src))
     return { src, label: room?.imageLabels?.[src] ?? property.galleryLabels?.[src] ?? room?.name,
-      notice: photoNotice(room?.imageDisclaimer) ?? propertyPhotoNotice }
+      notice: photoNotice(room?.imageDisclaimer) ?? propertyPhotoNotice,
+      listing: room ? {
+        kind: (room.inventoryKind === 'whole-home' ? 'home' : 'room') as 'home' | 'room',
+        propertyName: property.name, roomName: room.name, location: property.city,
+        priceLabel: getCardPriceLabel(room.priceLabel) || undefined,
+        href: `/accommodation/rooms/${room.catalogueSlug ?? getAccommodationRoomSlug(property.slug, room.name)}`,
+        linkLabel: room.inventoryKind === 'whole-home' ? 'View home details' : 'View room details',
+      } : undefined }
   })
-  const additionalImages = gallery.slice(1)
+  const additionalImages = gallery.slice(1, 4)
   const provider = getCataloguePartner(property.provider)
   const mapQuery = property.provider === 'leevin-stay' && (!property.address || property.slug === 'leevin-faro-guest-house-faro') ? null : getDisplayAddress(property)
   const cityUniversities = getUniversitiesByCity(property.city)
@@ -213,7 +220,12 @@ export default async function PropertyDetailPage({
     <>
       <Navigation />
 
-      <DetailPhotos photos={photos} name={property.name}>
+      <DetailPhotos photos={photos} name={property.name} listing={{
+        kind: 'property',
+        propertyName: property.name,
+        location: [property.city, property.country].filter(Boolean).join(', '),
+        priceLabel: property.propertyPriceLabel ? `From ${getCardPriceLabel(property.propertyPriceLabel)}` : undefined,
+      }}>
       <main className="bg-[#F7F6F3]">
         <PageBanner
           title={property.name}
@@ -260,7 +272,7 @@ export default async function PropertyDetailPage({
 
           {/* Primary property image */}
           {primaryImage ? (
-            <figure className="overflow-hidden rounded-2xl bg-[#E8E6E1]">
+            <figure className="relative overflow-hidden rounded-2xl bg-[#E8E6E1]">
               <DetailImage
                 src={primaryImage}
                 alt={
@@ -273,6 +285,7 @@ export default async function PropertyDetailPage({
                 fetchPriority="high"
                 decoding="async"
               />
+              <OpenPhotoCollection count={gallery.length} src={primaryImage} className="absolute bottom-4 right-4" />
             </figure>
           ) : (
             <div className="flex aspect-[16/8] max-h-[560px] flex-col items-center justify-center gap-3 rounded-2xl bg-[#E8E6E1] text-[#6B6860]">
@@ -320,7 +333,7 @@ export default async function PropertyDetailPage({
                       return (
                         <figure
                           key={`${image}-${index}`}
-                          className={`${index === 0 ? 'col-span-2 row-span-2' : ''} overflow-hidden rounded-xl bg-[#F7F6F3]`}
+                          className="overflow-hidden rounded-xl bg-[#F7F6F3]"
                         >
                           <DetailImage
                             src={image}
@@ -329,16 +342,14 @@ export default async function PropertyDetailPage({
                                 ? `${photoLabel} at ${property.name}`
                                 : photoLabel
                             }
-                            className={`${index === 0 ? 'aspect-[4/3] h-full' : 'aspect-[4/3]'} w-full object-cover`}
+                            className="aspect-[4/3] w-full object-cover"
                             loading="lazy"
                             decoding="async"
                           />
 
-                          {index > 0 ? (
-                            <figcaption className="px-3 py-2 text-xs font-semibold text-[#4C4A45]">
-                              {photoLabel}
-                            </figcaption>
-                          ) : null}
+                          <figcaption className="px-3 py-2 text-xs font-semibold text-[#4C4A45]">
+                            {photoLabel}
+                          </figcaption>
                         </figure>
                       )
                     })}
@@ -363,7 +374,11 @@ export default async function PropertyDetailPage({
                         >
                           {cover ? (
                             <div className="aspect-[16/10]">
-                              <CardGallery notice={roomPhotoNotice} cover={cover} gallery={room.images} labels={room.imageLabels} name={room.name} sizes="(max-width: 768px) 100vw, 32vw" />
+                              <CardGallery notice={roomPhotoNotice} cover={cover} gallery={room.images} labels={room.imageLabels} name={room.name}
+                                listing={{ kind: wholeHome ? 'home' : 'room', propertyName: property.name, roomName: room.name,
+                                  location: property.city, priceLabel: getCardPriceLabel(room.priceLabel) || undefined,
+                                  href: `/accommodation/rooms/${slug}`, linkLabel: wholeHome ? 'View home details' : 'View room details' }}
+                                sizes="(max-width: 768px) 100vw, 32vw" />
                             </div>
                           ) : (
                             <div className="flex aspect-[16/10] items-center justify-center bg-[#F7F6F3] px-4 text-center text-sm text-[#6B6860]">
