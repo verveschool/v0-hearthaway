@@ -100,9 +100,16 @@ export const providerGuides: Partial<Record<string, ProviderGuide>> = {
     ],
   },
   'nexity-studea': {
+    heading: 'Nexity Studéa student accommodation in France',
+    pageTitle: 'Nexity Studéa student residences in France',
     introduction: [
-      "Nexity Studéa runs furnished student residences in France. Its apartments are designed for independent living, with a private space for day-to-day routines and services that vary by building.",
-      "Its network stretches across French university cities, including Paris and its suburbs, Lyon and Toulouse.",
+      "Nexity Studéa offers furnished student apartments in French university cities, including Paris, Lyon and Toulouse. Two studios in the same residence can have different floor areas, rents and move-in dates.",
+      "Start with the date you need the keys. If a flat is occupied until a particular date, ask when you can move in. Compare the monthly rent and the amount you’ll need upfront for the deposit and application fee.",
+    ],
+    checks: [
+      'Which charges does the monthly rent cover?',
+      'Do the photos show the specific apartment or another flat in the residence?',
+      'What documents and guarantor details do you need to apply?',
     ],
   },
   'strategic-housing-group': {
@@ -118,9 +125,16 @@ export const providerGuides: Partial<Record<string, ProviderGuide>> = {
     ],
   },
   'university-of-malta': {
+    heading: 'Campus Hub at the University of Malta',
+    pageTitle: 'Campus Hub student accommodation in Msida, Malta',
     introduction: [
-      "The University of Malta is a higher education institution. For incoming students, knowing where classes take place is the first step in choosing accommodation and planning the commute.",
-      "Its main campus is in Msida. The university also operates sites elsewhere in Malta, so the best location for a room depends on the campus where your programme is taught.",
+      "Campus Hub is on the University of Malta’s Msida campus. You can choose a single room, share a twin room or have your own kitchen and bathroom in a studio.",
+      "Check the dates before comparing prices. The academic year and semester rates cover fixed periods. If you arrive late or leave early, ask for a quote for your exact stay, including the booking fee and any summer supplement.",
+    ],
+    checks: [
+      'Is the quote for one bed or the whole room?',
+      'Will you share the bathroom or kitchen, and with how many people?',
+      'How much is due when you book, and when is the damage deposit returned?',
     ],
   },
   'pfp-students': {
