@@ -8,6 +8,19 @@ export type ProviderGuide = {
 }
 
 export const providerGuides: Partial<Record<string, ProviderGuide>> = {
+  'live-comfy': {
+    heading: 'Live Comfy student accommodation',
+    pageTitle: 'Live Comfy student accommodation in Australia',
+    introduction: [
+      "Live Comfy manages shared homes where you can rent a private bedroom without taking on a whole apartment. Two rooms at the same address can have different rents and move-in dates, and you can choose between a shared bathroom, a private bathroom and an en suite where available.",
+      "On HearthAway, you’ll find Live Comfy rooms in Melbourne, Sydney, Canberra, Adelaide and Perth. Melbourne has the widest selection, including homes on Sutherland Street and near the Docklands waterfront. Minimum stays vary by room, from a month to a full year.",
+    ],
+    checks: [
+      'Confirm which bedroom is available and ask for photos of that room.',
+      'Check whether the bathroom is shared, private or en suite.',
+      'Confirm the minimum stay, weekly rent and which bills are included.',
+    ],
+  },
   'homes-for-students': {
     introduction: [
       "Homes for Students manages both purpose-built student residences and shared houses. That gives students a choice between a room in a residential neighbourhood and a building with on-site facilities and a larger student community.",
