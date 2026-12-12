@@ -128,7 +128,7 @@ export const accommodationPartners: AccommodationPartner[] = [
     name: 'Nexity Studéa',
     kind: 'operator',
     website: 'https://www.nexity-studea.com/',
-    about: "Nexity Studéa offers student residences across France, with furnished apartments designed for independent student living. Its residences are located in cities with universities and higher education institutions.",
+    about: "Compare furnished student apartments at Nexity Studéa residences in France by floor area, monthly rent, deposit and move-in date.",
     logo: 'Nexity_Studea.png',
   },
   {
@@ -149,10 +149,11 @@ export const accommodationPartners: AccommodationPartner[] = [
   },
   {
     slug: 'university-of-malta',
-    name: 'University of Malta',
+    name: 'Campus Hub at the University of Malta',
+    catalogueKey: 'campus-hub-um',
     kind: 'institutional',
-    website: 'https://www.um.edu.mt/',
-    about: "The University of Malta is a higher education institution in Malta with students across a range of academic disciplines. Its main campus is in Msida, with other facilities and locations around the islands.",
+    website: 'https://campushubmalta.com/locations/campus-hub-um',
+    about: "Compare single rooms, twin rooms and studios at Campus Hub in Msida. Check bathroom arrangements, contract dates and booking fees before choosing a room.",
     logo: 'University-of-Malta.png',
   },
   {
