@@ -1,5 +1,8 @@
 'use server'
 
+import { studentUser } from '@/lib/student-auth'
+import { uploadDocument } from '@/lib/student-documents'
+import { recordDocument, requestService, useStudentStore, saveContact, attemptWrite, changePreference, intake } from '@/lib/student-store'
 import { createClient } from '@/lib/supabase/server'
 import { catalogueRoom } from '@/app/accommodation/catalogue-server'
 
@@ -10,7 +13,7 @@ type ActionState = {
 
 async function getAuthenticatedClient() {
   const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await studentUser()
   return { supabase, user }
 }
 
@@ -26,7 +29,7 @@ export async function saveProfileAction(_previous: ActionState, formData: FormDa
   const lastName = textValue(formData, 'last_name', 80)
   if (!firstName || !lastName) return { status: 'error', message: 'Enter your first and last name.' }
 
-  const { error } = await supabase.from('profiles').upsert({
+  const fields = {
     id: user.id,
     first_name: firstName,
     last_name: lastName,
@@ -38,7 +41,8 @@ export async function saveProfileAction(_previous: ActionState, formData: FormDa
     move_in_window: textValue(formData, 'move_in_window', 100) || null,
     budget_range: textValue(formData, 'budget_range', 100) || null,
     accommodation_preference: textValue(formData, 'accommodation_preference', 100) || null,
-  }, { onConflict: 'id' })
+  }
+  const { error } = useStudentStore ? await attemptWrite(saveContact(user, fields)) : await supabase.from('profiles').upsert(fields, { onConflict: 'id' })
 
   return error
     ? { status: 'error', message: 'Your profile could not be saved. Please try again.' }
@@ -51,7 +55,7 @@ export async function saveRoomAction(_previous: ActionState, formData: FormData)
   if (!user) return { status: 'error', message: 'Sign in to save a room.' }
   if (!(await catalogueRoom(roomSlug))) return { status: 'error', message: 'This room is no longer available.' }
 
-  const { error } = await supabase.from('saved_rooms').insert({ student_id: user.id, room_slug: roomSlug })
+  const { error } = useStudentStore ? await attemptWrite(changePreference(user,{op:'save',slug:roomSlug})) : await supabase.from('saved_rooms').insert({ student_id: user.id, room_slug: roomSlug })
   if (error?.code === '23505') return { status: 'success', message: 'This room is already in your saved rooms.' }
   return error
     ? { status: 'error', message: 'We could not save this room. Please try again.' }
@@ -63,7 +67,7 @@ export async function removeSavedRoomAction(_previous: ActionState, formData: Fo
   const roomSlug = textValue(formData, 'room_slug', 240)
   if (!user) return { status: 'error', message: 'Please sign in again to update saved rooms.' }
 
-  const { error } = await supabase.from('saved_rooms').delete().eq('student_id', user.id).eq('room_slug', roomSlug)
+  const { error } = useStudentStore ? await attemptWrite(changePreference(user,{op:'remove',slug:roomSlug})) : await supabase.from('saved_rooms').delete().eq('student_id', user.id).eq('room_slug', roomSlug)
   return error
     ? { status: 'error', message: 'This room could not be removed.' }
     : { status: 'success', message: 'Room removed from saved rooms.' }
@@ -75,7 +79,7 @@ export async function createShortlistAction(_previous: ActionState, formData: Fo
   if (!user) return { status: 'error', message: 'Sign in to create a shortlist.' }
   if (!name) return { status: 'error', message: 'Enter a name for your shortlist.' }
 
-  const { error } = await supabase.from('shortlists').insert({ student_id: user.id, name })
+  const { error } = useStudentStore ? await attemptWrite(changePreference(user,{op:'create',name})) : await supabase.from('shortlists').insert({ student_id: user.id, name })
   if (error?.code === '23505') return { status: 'error', message: 'You already have a shortlist with that name.' }
   return error
     ? { status: 'error', message: 'Your shortlist could not be created.' }
@@ -89,7 +93,7 @@ export async function addRoomToShortlistAction(_previous: ActionState, formData:
   if (!user) return { status: 'error', message: 'Sign in to update your shortlist.' }
   if (!(await catalogueRoom(roomSlug)) || !shortlistId) return { status: 'error', message: 'Choose a valid room and shortlist.' }
 
-  const { error } = await supabase.from('shortlist_items').insert({ shortlist_id: shortlistId, room_slug: roomSlug })
+  const { error } = useStudentStore ? await attemptWrite(changePreference(user,{op:'add',slug:roomSlug,list:shortlistId})) : await supabase.from('shortlist_items').insert({ shortlist_id: shortlistId, room_slug: roomSlug })
   if (error?.code === '23505') return { status: 'success', message: 'This room is already in that shortlist.' }
   return error
     ? { status: 'error', message: 'This room could not be added to the shortlist.' }
@@ -102,7 +106,7 @@ export async function removeShortlistItemAction(_previous: ActionState, formData
   const roomSlug = textValue(formData, 'room_slug', 240)
   if (!user) return { status: 'error', message: 'Please sign in again to update your shortlist.' }
 
-  const { error } = await supabase.from('shortlist_items').delete().eq('shortlist_id', shortlistId).eq('room_slug', roomSlug)
+  const { error } = useStudentStore ? await attemptWrite(changePreference(user,{op:'drop',slug:roomSlug,list:shortlistId})) : await supabase.from('shortlist_items').delete().eq('shortlist_id', shortlistId).eq('room_slug', roomSlug)
   return error
     ? { status: 'error', message: 'This room could not be removed from the shortlist.' }
     : { status: 'success', message: 'Room removed from shortlist.' }
@@ -113,7 +117,7 @@ export async function deleteShortlistAction(_previous: ActionState, formData: Fo
   const shortlistId = textValue(formData, 'shortlist_id', 80)
   if (!user) return { status: 'error', message: 'Please sign in again to manage shortlists.' }
 
-  const { error } = await supabase.from('shortlists').delete().eq('id', shortlistId).eq('student_id', user.id)
+  const { error } = useStudentStore ? await attemptWrite(changePreference(user,{op:'delete',list:shortlistId})) : await supabase.from('shortlists').delete().eq('id', shortlistId).eq('student_id', user.id)
   return error
     ? { status: 'error', message: 'This shortlist could not be deleted.' }
     : { status: 'success', message: 'Shortlist deleted.' }
@@ -126,7 +130,7 @@ export async function requestRoomBookingAction(_previous: ActionState, formData:
   if (!user) return { status: 'error', message: 'Sign in to request a booking.' }
   if (!(await catalogueRoom(roomSlug))) return { status: 'error', message: 'This room is no longer available.' }
 
-  const { error } = await supabase.from('booking_requests').insert({ student_id: user.id, room_slug: roomSlug, message })
+  const { error } = useStudentStore ? await attemptWrite(intake('booking',user,{room_slug:roomSlug,message})) : await supabase.from('booking_requests').insert({ student_id: user.id, room_slug: roomSlug, message })
   return error
     ? { status: 'error', message: 'Your booking request could not be sent. Please try again.' }
     : { status: 'success', message: 'Booking request sent. Your advisor will follow up with current availability and terms.' }
@@ -141,7 +145,7 @@ export async function requestServiceAction(_previous: ActionState, formData: For
   const { data: service } = await supabase.from('service_catalog').select('slug').eq('slug', serviceSlug).eq('active', true).maybeSingle()
   if (!service) return { status: 'error', message: 'This service is not currently available.' }
 
-  const { error } = await supabase.from('service_requests').insert({ student_id: user.id, service_slug: serviceSlug, message })
+  const { error } = useStudentStore ? await attemptWrite(requestService(user,serviceSlug,message)) : await supabase.from('service_requests').insert({ student_id: user.id, service_slug: serviceSlug, message })
   return error
     ? { status: 'error', message: 'Your service request could not be sent.' }
     : { status: 'success', message: 'Service request sent.' }
@@ -170,6 +174,10 @@ export async function uploadStudentDocumentAction(_previous: ActionState, formDa
   if (!isValidSignature) return { status: 'error', message: 'The file contents do not match the selected document type.' }
 
   const safeName = file.name.split(/[\\/]/).pop()?.replace(/[^a-zA-Z0-9._-]/g, '_').slice(0, 120) || 'document'
+  if (useStudentStore) {
+    const result=await attemptWrite(uploadDocument(user.id,safeName,file,object_path=>recordDocument(user,{object_path,file_name:safeName,content_type:file.type,byte_size:file.size})))
+    return result.error ? {status:'error',message:'The document could not be uploaded.'} : {status:'success',message:'Document uploaded securely.'}
+  }
   const objectPath = `${user.id}/${crypto.randomUUID()}-${safeName}`
   const { error: uploadError } = await supabase.storage.from('student-documents').upload(objectPath, file, {
     contentType: file.type,

@@ -1,5 +1,6 @@
 'use server'
 
+import { firebaseLogin, loginStudent, logoutStudent, resetStudent, registerStudent } from '@/lib/student-auth'
 import { createClient } from '@/lib/supabase/server'
 import { headers } from 'next/headers'
 import { redirect } from 'next/navigation'
@@ -23,6 +24,12 @@ export async function signInAction(formData: FormData): Promise<void> {
   const next = safeNextPath(String(formData.get('next') ?? '/account'))
   if (!email || !password) redirect('/sign-in?error=details')
 
+  if (firebaseLogin) {
+    const ok = await loginStudent(email, password).catch(() => null)
+    if (ok === null) redirect('/sign-in?error=credentials')
+    if (!ok) redirect('/sign-in?message=check-email')
+    redirect(next)
+  }
   const supabase = await createClient()
   const { error } = await supabase.auth.signInWithPassword({ email, password })
   if (error) redirect('/sign-in?error=credentials')
@@ -41,6 +48,11 @@ export async function signUpAction(formData: FormData): Promise<void> {
     redirect('/sign-up?error=details')
   }
 
+  if (firebaseLogin) {
+    try { await registerStudent(email, password, firstName, lastName, phone) }
+    catch { redirect('/sign-up?error=signup') }
+    redirect('/sign-in?message=check-email')
+  }
   const supabase = await createClient()
   const { data, error } = await supabase.auth.signUp({
     email,
@@ -60,6 +72,10 @@ export async function requestPasswordResetAction(formData: FormData): Promise<vo
   const email = String(formData.get('email') ?? '').trim().toLowerCase()
   if (!email) redirect('/forgot-password?sent=1')
 
+  if (firebaseLogin) {
+    await resetStudent(email).catch(() => undefined)
+    redirect('/forgot-password?sent=1')
+  }
   const supabase = await createClient()
   await supabase.auth.resetPasswordForEmail(email, {
     redirectTo: `${await getOrigin()}/auth/callback?next=${encodeURIComponent('/reset-password')}`,
@@ -72,6 +88,7 @@ export async function updatePasswordAction(formData: FormData): Promise<void> {
   const confirmation = String(formData.get('confirm_password') ?? '')
   if (password.length < 12 || password !== confirmation) redirect('/reset-password?error=details')
 
+  if (firebaseLogin) redirect('/forgot-password')
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) redirect('/forgot-password?sent=1')
@@ -81,6 +98,10 @@ export async function updatePasswordAction(formData: FormData): Promise<void> {
 }
 
 export async function signOutAction(): Promise<void> {
+  if (firebaseLogin) {
+    await logoutStudent()
+    redirect('/sign-in?message=signed-out')
+  }
   const supabase = await createClient()
   await supabase.auth.signOut()
   redirect('/sign-in?message=signed-out')
