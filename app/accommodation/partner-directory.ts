@@ -188,6 +188,13 @@ export const accommodationPartners: AccommodationPartner[] = [
     logo: 'EOS-Residence.png',
   },
   {
+    slug: 'live-comfy',
+    name: 'Live Comfy',
+    kind: 'operator',
+    website: 'https://livecomfy.com.au/',
+    about: 'Explore private rooms in shared homes across Melbourne, Sydney, Canberra, Adelaide and Perth. Compare weekly rent, bathroom arrangements and minimum stays.',
+  },
+  {
     slug: 'ksk-homes',
     name: 'KSK Homes',
     kind: 'operator',
