@@ -20,7 +20,7 @@ const PFP_SOCIAL_IMAGE = 'https://pfpstudents.co.uk/media/z40emn2y/virginia-hous
 
 const MISU_SOCIAL_IMAGE = 'https://static.wixstatic.com/media/fda3f7_4ff54b72408246e695da28c4ceff85f1~mv2.jpg/v1/fill/w_956,h_602,q_90,enc_avif,quality_auto/fda3f7_4ff54b72408246e695da28c4ceff85f1~mv2.jpg'
 
-const LIVE_COMFY_SOCIAL_IMAGE = 'https://www.hearthaway.com/live-comfy-docklands.jpg'
+const LIVE_COMFY_SOCIAL_IMAGE = 'https://www.hearthaway.com/live-comfy-docklands.jpg?v=2'
 const KSK_SOCIAL_IMAGE = 'https://www.birmingham.ac.uk/media-library/dubai/accommodation/ksk-pool.x01d43660.jpg?f=webp&fit=crop&height=692&q=80&width=1152'
 
 export const dynamic = 'force-dynamic'
@@ -96,7 +96,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
             url: 'https://www.hearthaway.com/providers/live-comfy',
             siteName: 'HearthAway',
             type: 'website',
-            images: [{ url: LIVE_COMFY_SOCIAL_IMAGE, width: 1200, height: 630, alt: 'Waterfront view from a Live Comfy apartment in Docklands, Melbourne' }],
+            images: [{ url: LIVE_COMFY_SOCIAL_IMAGE, type: 'image/jpeg', width: 1200, height: 630, alt: 'Waterfront view from a Live Comfy apartment in Docklands, Melbourne' }],
           },
           twitter: {
             card: 'summary_large_image',
