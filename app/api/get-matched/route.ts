@@ -1,5 +1,7 @@
+import { studentUser } from '@/lib/student-auth'
 import { NextResponse } from 'next/server'
 import { createClient as createSupabaseClient } from '@supabase/supabase-js'
+import { intake, useStudentStore } from '@/lib/student-store'
 import { createClient } from '@/lib/supabase/server'
 import { getEnquiryContext } from '@/app/accommodation/enquiry-context'
 
@@ -119,7 +121,7 @@ export async function POST(request: Request) {
   }
 
   const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await studentUser()
   const input = body as Record<string, unknown>
   const readText = (key: string) => typeof input[key] === 'string' ? String(input[key]).trim() : ''
   let context: Awaited<ReturnType<typeof getEnquiryContext>>
@@ -165,6 +167,16 @@ export async function POST(request: Request) {
     priorities,
     message: message || null,
     source: 'website',
+  }
+
+  if (useStudentStore) {
+    try {
+      const transcript = input.source === 'housing-chat' ? readText('chatTranscript').slice(0, 4000) : ''
+      await intake('enquiry', user, { ...enquiry, message: transcript || enquiry.message })
+      return NextResponse.json({ success: true })
+    } catch {
+      return NextResponse.json({ error: 'We could not save your enquiry. Please try again.' }, { status: 503 })
+    }
   }
 
   if (input.source === 'housing-chat') {

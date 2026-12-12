@@ -1,10 +1,10 @@
+import { studentUser } from '@/lib/student-auth'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import Navigation from '@/components/navigation'
 import Footer from '@/components/footer'
 import { signInAction } from '@/app/auth/actions'
-import { createClient } from '@/lib/supabase/server'
 
 export const metadata: Metadata = {
   robots: { index: false, follow: true },
@@ -17,8 +17,7 @@ type SignInPageProps = {
 }
 
 export default async function SignInPage({ searchParams }: SignInPageProps) {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await studentUser()
   if (user) redirect('/account')
   const { error, message, next } = await searchParams
   const safeNext = next?.startsWith('/') && !next.startsWith('//') && !next.includes('\\') ? next : '/account'

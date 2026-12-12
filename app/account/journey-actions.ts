@@ -1,6 +1,8 @@
 'use server'
 
+import { studentUser } from '@/lib/student-auth'
 import { revalidatePath } from 'next/cache'
+import { accountData, useStudentStore, attemptWrite, intake } from '@/lib/student-store'
 import { createClient } from '@/lib/supabase/server'
 
 export type JourneyActionState = {
@@ -18,7 +20,7 @@ export async function submitJourneyRequestAction(
   formData: FormData,
 ): Promise<JourneyActionState> {
   const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await studentUser()
   if (!user) return { status: 'error', message: 'Please sign in to send a request.' }
 
   const journeyType = readText(formData, 'journey_type', 24)
@@ -26,7 +28,7 @@ export async function submitJourneyRequestAction(
     return { status: 'error', message: 'Choose a valid request type.' }
   }
 
-  const { data: profile } = await supabase.from('profiles')
+  const { data: profile } = useStudentStore ? {data:(await accountData(user)).profile} : await supabase.from('profiles')
     .select('first_name,last_name,phone,city')
     .eq('id', user.id)
     .maybeSingle()
@@ -84,7 +86,7 @@ export async function submitJourneyRequestAction(
     return { status: 'error', message: 'Choose a valid request type.' }
   }
 
-  const { error } = await supabase.from('enquiries').insert({
+  const enquiry = {
     student_id: user.id,
     contact_email: user.email || null,
     first_name: firstName.slice(0, 120),
@@ -102,7 +104,8 @@ export async function submitJourneyRequestAction(
     priorities: [],
     message: message.slice(0, 1200),
     source: 'website',
-  })
+  }
+  const { error } = useStudentStore ? await attemptWrite(intake('enquiry',user,enquiry)) : await supabase.from('enquiries').insert(enquiry)
 
   if (error) {
     return { status: 'error', message: 'We could not send your request. Please try again.' }

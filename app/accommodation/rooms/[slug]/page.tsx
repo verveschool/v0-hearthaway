@@ -1,3 +1,4 @@
+import { studentUser } from '@/lib/student-auth'
 import { cardCover } from '../../card-cover'
 import RoomTerms from '@/components/accommodation/room-terms'
 import { catalogueRoom } from '../../catalogue-server'
@@ -10,7 +11,6 @@ import Navigation from '@/components/navigation'
 import PageBanner from '@/components/page-banner'
 import Footer from '@/components/footer'
 import { SaveRoomButton } from '@/components/account/forms'
-import { createClient } from '@/lib/supabase/server'
 import { getAccommodationProviderName } from '@/app/accommodation/listing-data'
 import { PRICE_AVAILABILITY_NOTICE, getRoomPriceDisplay, photoNotice } from '@/app/accommodation/presentation'
 
@@ -51,7 +51,7 @@ export default async function RoomDetailPage({ params }: RoomPageProps) {
     { label: 'Study facilities', values: room.studyFacilities },
   ].filter((group) => Boolean(group.values?.length))
   const preview = slug.startsWith('scraye-review-')
-  const user = preview ? null : (await (await createClient()).auth.getUser()).data.user
+  const user = preview ? null : await studentUser()
 
   const hero = room.image ?? room.images[0] ?? cardCover(entry.slug, room.cardCoverUrl)
   const notice = photoNotice(room.imageDisclaimer)

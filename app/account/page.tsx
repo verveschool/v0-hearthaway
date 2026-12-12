@@ -1,4 +1,6 @@
 
+import { studentDocumentUrl } from '@/lib/student-documents'
+import { studentUser } from '@/lib/student-auth'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
@@ -16,6 +18,7 @@ import {
   StudentDocumentUploadForm,
   type ProfileFormValues,
 } from '@/components/account/forms'
+import { accountData, useStudentStore } from '@/lib/student-store'
 import { createClient } from '@/lib/supabase/server'
 import { StudentJourneyForms } from '@/components/account/student-journey-forms'
 import { catalogueRoom } from '@/app/accommodation/catalogue-server'
@@ -99,13 +102,12 @@ export default async function AccountPage({
 }: AccountPageProps) {
   const supabase = await createClient()
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
+  const user = await studentUser()
 
   if (!user) redirect('/sign-in?next=%2Faccount')
 
-  await supabase.rpc('link_my_unclaimed_enquiries')
+  const account = useStudentStore ? await accountData(user) : null
+  if (!account) await supabase.rpc('link_my_unclaimed_enquiries')
 
   const [
     profileResult,
@@ -122,7 +124,7 @@ export default async function AccountPage({
     advisorResult,
     teamMemberResult,
   ] = await Promise.all([
-    supabase
+    account ? {data:account.profile} : supabase
       .from('profiles')
       .select(
         'first_name,last_name,phone,country,city,university,study_level,move_in_window,budget_range,accommodation_preference'
@@ -130,24 +132,24 @@ export default async function AccountPage({
       .eq('id', user.id)
       .maybeSingle(),
 
-    supabase
+    account ? {data:account.saved} : supabase
       .from('saved_rooms')
       .select('room_slug,created_at')
       .eq('student_id', user.id)
       .order('created_at', { ascending: false }),
 
-    supabase
+    account ? {data:account.lists} : supabase
       .from('shortlists')
       .select('id,name,created_at')
       .eq('student_id', user.id)
       .order('created_at', { ascending: false }),
 
-    supabase
+    account ? {data:account.items} : supabase
       .from('shortlist_items')
       .select('shortlist_id,room_slug,created_at')
       .order('created_at', { ascending: false }),
 
-    supabase
+    account ? {data:account.enquiries} : supabase
       .from('enquiries')
       .select(
         'id,enquiry_type,room_slug,status,city,university,message,created_at'
@@ -155,13 +157,13 @@ export default async function AccountPage({
       .eq('student_id', user.id)
       .order('created_at', { ascending: false }),
 
-    supabase
+    account ? {data:account.bookings} : supabase
       .from('booking_requests')
       .select('id,room_slug,status,message,created_at,updated_at')
       .eq('student_id', user.id)
       .order('created_at', { ascending: false }),
 
-    supabase
+    account ? {data:account.payments} : supabase
       .from('payment_records')
       .select(
         'id,booking_request_id,amount_minor,currency,status,provider,created_at'
@@ -175,27 +177,27 @@ export default async function AccountPage({
       .eq('active', true)
       .order('sort_order', { ascending: true }),
 
-    supabase
+    account ? {data:account.services} : supabase
       .from('service_requests')
       .select('id,service_slug,status,message,created_at,updated_at')
       .eq('student_id', user.id)
       .order('created_at', { ascending: false }),
 
-    supabase
+    account ? {data:account.suggestions} : supabase
       .from('room_recommendations')
       .select('id,room_slug,note,created_at')
       .eq('student_id', user.id)
       .order('created_at', { ascending: false }),
 
-    supabase
+    account ? {data:account.documents} : supabase
       .from('student_documents')
       .select('id,file_name,object_path,content_type,byte_size,created_at')
       .eq('student_id', user.id)
       .order('created_at', { ascending: false }),
 
-    supabase.rpc('get_my_sales_owner'),
+    account ? {data:[]} : supabase.rpc('get_my_sales_owner'),
 
-    supabase
+    account ? {data:null} : supabase
       .from('sales_team_members')
       .select('role')
       .eq('user_id', user.id)
@@ -267,7 +269,7 @@ export default async function AccountPage({
 
   const documents = await Promise.all(
     documentRows.map(async (document) => {
-      const { data } = await supabase.storage
+      const { data } = account ? await studentDocumentUrl(user.id,document.object_path) : await supabase.storage
         .from('student-documents')
         .createSignedUrl(document.object_path, 300)
 

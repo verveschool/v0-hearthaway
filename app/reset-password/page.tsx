@@ -1,9 +1,9 @@
+import { studentUser } from '@/lib/student-auth'
 import type { Metadata } from 'next'
 import { redirect } from 'next/navigation'
 import Navigation from '@/components/navigation'
 import Footer from '@/components/footer'
 import { updatePasswordAction } from '@/app/auth/actions'
-import { createClient } from '@/lib/supabase/server'
 
 export const metadata: Metadata = {
   title: 'Choose a new password | HearthAway',
@@ -15,8 +15,7 @@ type ResetPasswordPageProps = {
 }
 
 export default async function ResetPasswordPage({ searchParams }: ResetPasswordPageProps) {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await studentUser()
   if (!user) redirect('/forgot-password?sent=1')
   const { error } = await searchParams
 
